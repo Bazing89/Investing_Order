@@ -1,0 +1,9 @@
+{
+  "autoDocstring.docstringFormat": "google-notypes",
+  "autoDocstring.startOnNewLine": false,
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/backend",
+    "${workspaceFolder}/retrieval"
+  ]
+}

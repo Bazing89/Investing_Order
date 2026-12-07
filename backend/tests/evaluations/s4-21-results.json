@@ -1,0 +1,884 @@
+{
+  "ran_at": "2026-11-28 10:21",
+  "run_seconds": 406,
+  "model": "gpt-chat-latest",
+  "cases": [
+    {
+      "case": "Bob Reynolds",
+      "detail": "detailed",
+      "minutes": 20.0,
+      "questions": 10,
+      "reached": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships"
+      ],
+      "planted": [],
+      "flagged": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "not_covered": [],
+      "gaps_correct": true,
+      "within_target_minutes": true,
+      "retries": {},
+      "transcript_status": "ready",
+      "confirm_to_draft_seconds": 16.8,
+      "draft_usable": true,
+      "credited_topics": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships"
+      ],
+      "summary": [
+        {
+          "topic": "Deciding go/no-go on a pursuit",
+          "captured": [
+            "Go/no-go is a formal decision meeting, not a status update. Participants include the capture lead, prospective project manager, practice leader Dana, and Grace Okonkwo when the pursuit has advanced into proposal planning.",
+            "The interviewee evaluates opportunities using the Four Gates in order: Relationship, Fit, Differentiation, and Value. Each assessment must be supported by specific evidence, including named relationships and concrete explanations.",
+            "The Three Questions provide an additional test: Why us? Why now? Why not the incumbent? An inability to explain why the client would choose the firm over the incumbent suggests the firm may be serving as a stalking horse.",
+            "Relationship and Differentiation generally carry more weight than Fit and Value. Capacity and account value can potentially be developed, but weak relationships and a lack of meaningful differentiation are harder to overcome.",
+            "When gates conflict, the interviewee evaluates which weaknesses can realistically be addressed with money and time before the deadline. Gate ratings are not simply averaged.",
+            "The interviewee uses a one-sentence 'why us' test to challenge unsupported enthusiasm. If the team cannot clearly explain why the client would select the firm, the pursuit should be stopped or reconsidered.",
+            "Northwater Cargo West illustrates a failed go decision. Despite weak cargo-specific differentiation and insufficient client relationship depth, the interviewee allowed revenue ambitions to outweigh evidence. The pursuit was lost in July 2024.",
+            "Ridgemont in 2022 demonstrates an alternative to a straightforward go/no-go decision. Strong technical fit was offset by weak relationships and unclear differentiation. The firm pursued a subcontractor role with Meridian Crossing instead of bidding as prime and ultimately won.",
+            "The Four Gates framework emerged from three unsuccessful pursuits during the interviewee's 2001\u20132009 client-service years. Those losses exposed the consequences of pursuing revenue without sufficient relationships, differentiation, or accountability.",
+            "Every positive pursuit decision must conclude with a funded capture plan rather than postponing meaningful planning until the RFQ is released."
+          ],
+          "gaps": [
+            "No specific example was provided of a pursuit that was completely abandoned following a negative Four Gates assessment.",
+            "The interviewee described the one-sentence differentiation test but did not identify a specific opportunity killed using that test or explain what happened afterward.",
+            "The Four Gates are named and their relative importance explained, but detailed evaluation criteria and formal scoring thresholds remain unclear.",
+            "The full go/no-go decision process is not illustrated from initial qualification through final authorization for a single successful prime pursuit.",
+            "The precise decision authority, documentation requirements, and procedures for resolving disagreements among meeting participants are not established.",
+            "The interviewee did not quantify how adoption of the Four Gates affected win rates, pursuit spending, or the number of opportunities declined."
+          ]
+        },
+        {
+          "topic": "Capture planning and pursuit strategy",
+          "captured": [
+            "Every pursuit requires an approved budget before receiving a go decision. Spending is divided into capture activities before the RFQ and proposal production after the RFQ is released.",
+            "Pre-RFQ capture spending covers client travel, conference attendance, meals, market research, and staff time. These expenses come from a practice-level budget managed by the interviewee and Dana, with Hal Brennan approving expenditures above a threshold.",
+            "Proposal spending includes Grace Okonkwo's team's time, graphics production, technical staff diverted from billable work, and potentially oral-presentation coaching.",
+            "Both spending phases are treated as investments requiring an expected return. Previous spending does not justify continuing a pursuit when its prospects deteriorate.",
+            "Two years of capture spending without meaningful improvement in client relationships is a warning that an opportunity may need to be abandoned.",
+            "Pursuit budgets are evaluated against win rates by opportunity type, including on-call contracts, program management, and standalone design. Larger programs such as Terminal C can justify substantially greater investment than smaller assignments.",
+            "The interviewee acknowledged that their knowledge of current budget approval thresholds is outdated and that Marcus now owns the current figures.",
+            "Capture plans are living documents containing the opportunity description, procurement timeline, funding source, and procurement type.",
+            "Each plan includes a relationship map identifying potential decision-makers, internal relationship owners, and candid assessments of relationship strength.",
+            "Competitive assessments identify likely competitors, incumbent performance, genuine differentiators, and areas where the firm's perceived advantages may be unsupported.",
+            "Execution planning includes teaming recommendations, named staffing commitments with realistic capacity, pre-contract capture budgets, and scheduled client touchpoints.",
+            "Harborline Terminal C had a capture plan operating for approximately four years before the RFQ. It was updated roughly a dozen times as Osgood retired and Han and Alvarez-Doyle emerged as key decision-makers.",
+            "The interviewee emphasizes continuous updating as circumstances change, stating that a capture plan untouched for six months is no longer an effective strategy."
+          ],
+          "gaps": [
+            "The interviewee did not identify the specific capture activities funded for the 2022 Ridgemont pursuit after selecting Meridian Crossing as prime.",
+            "Individual capture responsibilities, activity timelines, and resource allocations for Ridgemont remain unspecified.",
+            "The connection between particular Ridgemont capture actions and the eventual contract win was not explained.",
+            "Although Harborline's capture plan was updated repeatedly, the specific changes following Osgood's retirement were not described.",
+            "It remains unclear who owned the Harborline relationship-map updates, competitive reassessment, and revised engagement activities involving Han and Alvarez-Doyle.",
+            "The effect of those changes on Harborline's competitive position before the RFQ was not established.",
+            "No complete example shows how a capture plan was executed, monitored, adjusted, and translated into a winning proposal.",
+            "Current capture and proposal budget thresholds, typical spending levels, and expected-return calculations are missing.",
+            "The process for tracking capture milestones, measuring relationship development, and escalating underperforming pursuits is only partially explained."
+          ]
+        },
+        {
+          "topic": "Client and executive relationships",
+          "captured": [
+            "The interviewee distinguishes genuine client relationships from superficial goodwill by whether the relationship survives difficult conversations, disagreements, and referrals to other firm personnel.",
+            "Tim Halloran at Cedar Bluff is cited as an example of a client who continued seeking the interviewee's advice despite receiving unwelcome messages about project scope and pricing.",
+            "A particularly strong indicator of trust is when a client consults the firm before a formal procurement exists.",
+            "In 2021, Karen Alvarez-Doyle contacted the interviewee to discuss Harborline's airfield capacity constraints, approximately two years before the Terminal C RFQ. The interviewee interpreted this as evidence of professional trust and discretion.",
+            "The interviewee evaluates whether client relationships extend beyond personal connections by observing whether trust survives referrals to colleagues, such as Elena Vasquez for permitting expertise.",
+            "Relationship repair requires more than acknowledging mistakes. In an unidentified client situation involving a delay attributed to the firm, the interviewee emphasized sustained delivery and visible accountability.",
+            "Over several months, technical leads provided frequent progress updates demonstrating improvements through small, observable accomplishments rather than relying on broad promises.",
+            "The interviewee also made themselves directly accessible throughout the recovery so the client could escalate concerns without navigating organizational layers.",
+            "Restoring the client's previous warmth took nearly a year. The interviewee concluded that admitting responsibility creates an opportunity to rebuild trust, but consistent delivery is what actually restores it.",
+            "The interviewee tests expressions of client appreciation through small requests requiring genuine engagement, such as an introduction, meeting time, or candid feedback.",
+            "Rhonda Pike at Stonegate repeatedly praised the firm's airfield work before a 2021 loss. The interviewee later recognized that accepting those compliments without testing the underlying relationship was a mistake.",
+            "Following that experience, the interviewee began asking clients directly whether anything about an upcoming procurement should concern the firm.",
+            "A client's willingness to provide uncomfortable but useful information is considered stronger evidence of trust than verbal praise. Evasive answers are treated as a warning sign.",
+            "The interviewee credits Art Feldman's observation that compliments are cheap but calendar time is not as an influence on this approach."
+          ],
+          "gaps": [
+            "The client and project involved in the nearly year-long relationship repair remain unidentified.",
+            "The original delay is not explained, including its cause, duration, consequences, and how responsibility was communicated to the client.",
+            "Although the recovery actions and reasoning are clear, the specific milestones or client decisions that demonstrated restored trust remain unidentified.",
+            "The interviewee did not explain what advice they gave Karen Alvarez-Doyle during the 2021 Harborline capacity discussion.",
+            "It remains unclear whether that conversation influenced Harborline's project definition, procurement approach, consultant selection, or subsequent Terminal C decisions.",
+            "The specific relationship-building activities involving Han and Alvarez-Doyle were not described.",
+            "There is limited evidence connecting relationships with senior client executives to identifiable project decisions, procurement outcomes, or business results.",
+            "The interviewee mentioned that relationships sometimes weaken when transferred to colleagues but provided no specific example showing how such a transition was managed.",
+            "The Stonegate example establishes a lesson about verifying client goodwill, but the underlying procurement outcome and reasons for the 2021 loss remain unexplained.",
+            "No complete example demonstrates how a relationship assessment changed a live pursuit strategy or produced a measurable business outcome."
+          ]
+        },
+        {
+          "topic": "Teaming and partner selection",
+          "captured": [
+            "The interviewee evaluates prime versus subcontractor positioning using three considerations: strength of client relationships, ownership of the project's central technical scope, and ability to assume contractual and insurance risks.",
+            "The interviewee prefers a meaningful share of a winning pursuit over full ownership of a pursuit with poor prospects, emphasizing that organizational ego can undermine sound teaming decisions.",
+            "Ridgemont On-Call III illustrates this approach. The firm's geotechnical capabilities were strong, but its relationships with Paul Kettering and Denise Braddock were weak and differentiation against established competitors was uncertain.",
+            "Meridian Crossing had stronger planning and terminal relationships, including an established connection with Paul Kettering.",
+            "The firm therefore pursued Ridgemont as Meridian Crossing's subcontractor, contributing airside geotechnical and pavement expertise. The team won the contract.",
+            "The interviewee believes a prime pursuit would likely have failed given the firm's relationship and differentiation weaknesses.",
+            "Partner selection prioritizes complementary capabilities, followed by cultural compatibility and evidence that the potential prime treats subcontractors fairly.",
+            "A partner's behavior during proposal development is viewed as an indicator of how it will manage subcontractors during difficult project conditions.",
+            "Alice Brody at Meridian Crossing is identified as a trusted partner whose reliability has been demonstrated over multiple years.",
+            "Ferro Sandoval, led by Lidia Sandoval, is cited as a small DBE-certified geotechnical and materials firm selected because of its technical excellence rather than merely to satisfy participation requirements.",
+            "The Ridgemont example demonstrates how teaming can address shortcomings identified during go/no-go evaluation without abandoning an otherwise attractive technical opportunity."
+          ],
+          "gaps": [
+            "The detailed process for identifying, evaluating, and selecting Meridian Crossing over other potential Ridgemont partners was not described.",
+            "The interviewee did not explain how the Ridgemont teaming agreement was negotiated, including scope division, fees, contractual responsibilities, or risk allocation.",
+            "The specific activities undertaken to establish or strengthen the relationship with Meridian Crossing before Ridgemont remain unclear.",
+            "Although Alice Brody is described as trustworthy, no specific incident illustrates how she earned or demonstrated that trust.",
+            "The interviewee did not provide a detailed example of evaluating cultural compatibility or rejecting a potential partner because of poor subcontractor treatment.",
+            "Ferro Sandoval's technical capabilities are praised, but no specific project demonstrates how those capabilities influenced partner selection or project outcomes.",
+            "The process for assessing DBE partners beyond technical excellence and certification status remains unexplained.",
+            "No example addresses how disagreements between teaming partners were resolved during capture, proposal preparation, or project execution.",
+            "The interviewee did not explain how successful teaming relationships are maintained, evaluated, or expanded across subsequent opportunities."
+          ]
+        },
+        {
+          "topic": "Debriefs and lessons from wins and losses",
+          "captured": [
+            "The interviewee established a formal debrief requirement after experiencing three unsuccessful pursuits within eighteen months during their 2001\u20132009 client-service years.",
+            "Those early losses involved opportunities pursued without sufficient client relationships, meaningful differentiation, or genuine strategic fit.",
+            "The absence of structured pursuit reviews allowed the same mistakes to recur because unsuccessful decisions were neither challenged beforehand nor examined afterward.",
+            "The interviewee requires a written debrief for every loss within ten business days.",
+            "Each loss debrief must be read aloud at the next practice meeting rather than simply stored in a file.",
+            "Public discussion is intentional: it creates accountability, makes uncomfortable findings harder to suppress, and ensures lessons are shared across the practice.",
+            "The interviewee believes undocumented lessons lose their practical value quickly because teams retain the emotional memory of losing while forgetting actionable causes.",
+            "The Four Gates framework and formal debrief requirement emerged together as responses to repeated pursuit failures.",
+            "Northwater Cargo West provides a concrete example. The pursuit was lost in July 2024 after the interviewee permitted cargo-related growth ambitions to override weak differentiation and insufficient relationship depth.",
+            "The Northwater debrief confirmed that the team lacked the cargo relationships necessary to compete effectively, a weakness the interviewee acknowledged should have been recognized before proceeding.",
+            "The interviewee uses Northwater as a cautionary example when evaluating new opportunities, especially when teams cannot clearly articulate why a client would select them.",
+            "The lessons from past losses are incorporated into current decision practices through public differentiation tests, stronger emphasis on relationship evidence, and willingness to abandon weak pursuits early.",
+            "The Ridgemont teaming decision illustrates an approach consistent with those lessons: rather than pursue a weak prime position, the firm joined a stronger partner and won."
+          ],
+          "gaps": [
+            "The interviewee did not describe the standard structure, template, or required analytical components of a written loss debrief.",
+            "It is unclear who authors debriefs, who validates the findings, and who is responsible for ensuring completion within ten business days.",
+            "The process for obtaining and incorporating feedback from clients or selection committees was not explained.",
+            "No detailed example of a winning pursuit debrief was provided.",
+            "It remains unclear whether successful pursuits are systematically reviewed and, if so, how those reviews differ from loss debriefs.",
+            "The interviewee did not explain how debrief findings are assigned to owners, tracked as corrective actions, or verified as implemented.",
+            "Although Northwater's central failure is identified, the complete debrief findings, recommendations, and resulting procedural changes were not provided.",
+            "The three early losses that inspired the framework were not identified individually, and their distinct lessons remain unknown.",
+            "No quantitative evidence demonstrates whether the debrief requirement improved win rates, reduced wasted pursuit spending, or prevented recurring errors.",
+            "The interviewee did not identify a specific later pursuit where a documented debrief finding directly changed a decision and produced a measurable result."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Bob Reynolds",
+      "detail": "sparse",
+      "minutes": 19.0,
+      "questions": 19,
+      "reached": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "planted": [
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "flagged": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "not_covered": [],
+      "gaps_correct": true,
+      "within_target_minutes": true,
+      "retries": {},
+      "transcript_status": "ready",
+      "confirm_to_draft_seconds": 11.5,
+      "draft_usable": true,
+      "credited_topics": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "summary": [
+        {
+          "topic": "Deciding go/no-go on a pursuit",
+          "captured": [
+            "A genuine go/no-go meeting should be a decision-making forum rather than a status update. The discussion should involve some discomfort, suggesting that difficult questions and competing considerations are important.",
+            "The interviewee's approach to go/no-go decisions developed from a painful experience rather than proactive planning, although the experience was not described.",
+            "The interviewee asks pursuit teams to articulate their 'why us' argument aloud in a single sentence, indicating that a clear, compelling rationale for pursuing an opportunity is important.",
+            "The interviewee references four factors that frequently conflict with one another and suggests that managing these tensions is an intentional part of the decision-making process."
+          ],
+          "gaps": [
+            "No specific pursuit example was provided to illustrate a go/no-go decision.",
+            "The four decision-making factors were referenced but never identified or explained.",
+            "The relative importance of the four factors, how conflicts are resolved, and who has final decision-making authority remain unclear.",
+            "No example demonstrates how the 'why us' exercise influenced an actual go/no-go decision.",
+            "The painful experience that shaped the interviewee's approach was not described, including what went wrong and what changed afterward.",
+            "No actual go/no-go decision, supporting rationale, outcome, or concrete lesson learned was shared."
+          ]
+        },
+        {
+          "topic": "Capture planning and pursuit strategy",
+          "captured": [
+            "Every pursuit receives a budget before receiving approval to proceed, indicating that investment considerations are part of the pursuit decision process.",
+            "The interviewee identifies two distinct phases in pursuit budgeting, although neither phase was explained.",
+            "A capture plan should function as a living document that evolves throughout the pursuit rather than a static document prepared once.",
+            "The interviewee distinguishes a capture plan as being focused on one specific opportunity.",
+            "The decision to pursue a project as prime contractor or subcontractor depends on three factors: which firm has the strongest client relationship, which firm controls the scope central to the project, and which firm can comfortably assume the contractual and insurance risks."
+          ],
+          "gaps": [
+            "No concrete pursuit example demonstrates how a capture plan was developed, implemented, or revised.",
+            "The two phases of pursuit budgeting were not explained, including their activities, investment levels, or approval criteria.",
+            "The distinction between an opportunity-specific capture plan and the broader pursuit strategy remains incomplete.",
+            "No details were provided about identifying decision-makers, gathering client intelligence, assessing competitors, or positioning Langan before an RFP.",
+            "Although capture plans are described as living documents, no example shows what new information triggered a change, who made the decision, or how the strategy evolved.",
+            "The three prime-versus-subcontractor criteria were identified, but no specific pursuit illustrates how they were weighed or prioritized.",
+            "No concrete capture decisions, trade-offs, pursuit outcomes, or lessons learned were provided."
+          ]
+        },
+        {
+          "topic": "Client and executive relationships",
+          "captured": [
+            "The interviewee believes a genuine client relationship should withstand situations where the firm must say no to a client executive.",
+            "The interviewee references a difficult client conversation and acknowledges that repairing the relationship took substantially longer than the initial admission or difficult discussion.",
+            "To assess whether trust has been restored, the interviewee thanks the executive and makes a specific, low-stakes request requiring a small commitment.",
+            "Examples of these trust-testing requests include asking for time, an introduction, or a candid response to a pointed question.",
+            "The interviewee uses the executive's willingness to make a small commitment as a way to assess the condition of the relationship, although no actual response was described.",
+            "When planning meetings, the interviewee matches the meeting's underlying purpose, rather than its stated agenda, to the appropriate participant."
+          ],
+          "gaps": [
+            "No concrete example identifies a client executive relationship that was damaged and subsequently repaired.",
+            "The circumstances of the difficult conversation remain unclear, including what the client requested, why the interviewee said no, and what caused the relationship to deteriorate.",
+            "The specific actions taken to rebuild trust over time were not described.",
+            "No actual example of a low-stakes trust-testing request was provided, including the executive's response or what happened afterward.",
+            "The criteria used to determine whether a damaged executive relationship has fully recovered remain unclear.",
+            "The principle of matching meeting purpose to attendees was introduced but not explained through a practical example.",
+            "It remains unclear how identifying the meeting's real purpose influences executive engagement, trust, decision-making, or relationship outcomes.",
+            "No specific business or project outcome demonstrates how an executive relationship helped Langan navigate a difficult situation."
+          ]
+        },
+        {
+          "topic": "Teaming and partner selection",
+          "captured": [
+            "The interviewee indicated that they are generally not involved in teaming and partner selection.",
+            "Responsibility for this area usually rests with someone else, although no individual or role was identified.",
+            "In the related discussion of prime-versus-subcontractor decisions, the interviewee identified client relationships, central project scope, and contractual and insurance risk as relevant considerations. However, these were not explicitly connected to the selection of teaming partners."
+          ],
+          "gaps": [
+            "No specific pursuit or teaming arrangement was described.",
+            "The interviewee did not explain how Langan identifies, evaluates, compares, or selects potential teaming partners.",
+            "No partner selection criteria were established beyond the related prime-versus-subcontractor considerations.",
+            "It remains unclear whether or how the three prime-versus-subcontractor factors influence actual teaming decisions.",
+            "No examples of successful or unsuccessful partnerships were provided.",
+            "No lessons learned about effective teaming relationships were identified.",
+            "The individuals or functions responsible for teaming decisions were not identified.",
+            "Given the interviewee's limited involvement, this topic may require input from someone directly responsible for teaming and partner selection."
+          ]
+        },
+        {
+          "topic": "Debriefs and lessons from wins and losses",
+          "captured": [
+            "The interviewee indicated that they are generally not involved in pursuit debriefs or the associated lessons-learned process.",
+            "The interviewee stated that someone else usually handles these activities.",
+            "When asked who leads pursuit debriefs and tracks lessons learned at Langan, the interviewee was unable to identify a responsible individual or function without further consideration."
+          ],
+          "gaps": [
+            "No concrete example of a winning or losing pursuit debrief was provided.",
+            "No specific lessons learned from wins or losses were identified.",
+            "No examples demonstrate how debrief findings influenced subsequent pursuit strategies, decisions, or outcomes.",
+            "The interviewee did not describe any personal lessons from winning or losing pursuits.",
+            "The process for conducting debriefs, documenting findings, assigning follow-up actions, or sharing lessons across Langan remains unknown.",
+            "The individuals or teams responsible for leading debriefs and maintaining lessons learned were not identified.",
+            "It remains unclear whether Langan has a formal process for incorporating debrief findings into future pursuits.",
+            "Given the interviewee's limited involvement and uncertainty about process ownership, further information will likely need to come from colleagues responsible for pursuit debriefs."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "John Smith",
+      "detail": "detailed",
+      "minutes": 20.0,
+      "questions": 10,
+      "reached": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection"
+      ],
+      "planted": [],
+      "flagged": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "not_covered": [],
+      "gaps_correct": true,
+      "within_target_minutes": true,
+      "retries": {},
+      "transcript_status": "ready",
+      "confirm_to_draft_seconds": 18.3,
+      "draft_usable": true,
+      "credited_topics": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection"
+      ],
+      "summary": [
+        {
+          "topic": "Deciding go/no-go on a pursuit",
+          "captured": [
+            "Uses four primary criteria to evaluate pursuits: availability of reliable subsurface data before fee commitment, credibility of the construction budget, existing relationships with project team members, and feasibility of performing defensible geotechnical work within the schedule.",
+            "Considers fixed-fee commitments without adequate subsurface information a significant risk.",
+            "Looks for construction budgets that have been independently validated rather than relying solely on architectural estimates.",
+            "Values established working relationships with at least one team member, such as the CM/GC, structural engineer, or owner's representative. Views cold pursuits against entrenched competitors as commercially unattractive.",
+            "Declined a mixed-use arena pursuit in 2019 because the developer requested a geotechnical letter within 72 hours to support financing despite having no borings. Communicated the decision to Sofia Ramirez.",
+            "Prioritizes professional reputation and defensible engineering over short-term fee opportunities.",
+            "Distinguishes between legitimate budget constraints and inadequate funding for essential verification. Has declined projects where insufficient verification funding would transfer unacceptable risk to owners or the public.",
+            "Refuses to absorb construction production guarantees or differing site condition risks within fixed geotechnical design fees."
+          ],
+          "gaps": [
+            "No detailed description of the internal go/no-go decision-making process, including who participates, who has final authority, and how disagreements are resolved.",
+            "No explanation of how the four evaluation criteria are weighted or whether formal scoring tools or thresholds are used.",
+            "Limited information about how commercial considerations such as strategic account value, future opportunities, competitive positioning, and profitability influence decisions.",
+            "The 2019 arena example illustrates a clear no-go decision, but there is no comparable detailed example of a borderline pursuit that was ultimately approved.",
+            "No discussion of how go/no-go decisions are documented, communicated across leadership, or revisited when pursuit conditions change."
+          ]
+        },
+        {
+          "topic": "Capture planning and pursuit strategy",
+          "captured": [
+            "Advocates a risk-based approach to investigation planning: prioritize spending on uncertainties with the greatest potential consequences rather than distributing investigation resources evenly.",
+            "Uses the principle 'buy data before you buy concrete' to emphasize early investment in subsurface investigation.",
+            "With sufficient resources, would expand investigation density, instrument more test sections, increase static and dynamic load testing, and build additional schedule contingency around high-risk foundation activities.",
+            "Identified insufficient schedule contingency around Meridian Field's northeast quadrant as a contributing factor to the impact of an August 2021 obstruction event.",
+            "Under tight budgets, favors established, well-precedented engineering methods over aggressive designs requiring verification that the budget cannot support.",
+            "Prices pursuits according to technical and contractual risk rather than matching competitors' fees.",
+            "On the first Rio Verde phase, reduced investigation scope because existing Meridian Field subsurface data lowered uncertainty. Passed the resulting savings to Pacific Crown to maintain pricing integrity and strengthen the relationship.",
+            "Maintains firm boundaries against accepting undefined scope, construction production guarantees, or differing site condition risk within fixed design fees.",
+            "An early-career retail project resulted in approximately $80,000 of unrecovered investigation costs after accepting an unfavorable risk allocation. This experience reinforced stricter pricing discipline.",
+            "Lost a 2021 coastal arena pursuit when a competitor proposed an investigation program approximately 40% cheaper. Based on aerial imagery, anticipated variable agricultural fill and perched groundwater that warranted more investigation.",
+            "Later learned through Frank Marchetti at Trident that the winning firm encountered variable fill and the project experienced a seven-figure change order.",
+            "Recognized that technically sound pricing alone was insufficient to win the pursuit. Identified the need to communicate the business value of risk reduction more effectively rather than simply defending a higher fee."
+          ],
+          "gaps": [
+            "No concrete example of a successful pre-RFP capture plan that positioned Langan to win a specific opportunity.",
+            "No timeline of activities undertaken before an RFP was formally released.",
+            "Unclear which client executives, owners' representatives, designers, contractors, or other stakeholders were engaged before the RFP.",
+            "No explanation of how early stakeholder relationships influenced pursuit strategy, scope development, competitive positioning, or client requirements.",
+            "No identification of the specific actions that created a competitive advantage or contributed most directly to winning.",
+            "The Rio Verde example establishes a pricing and relationship-maintenance decision but does not explain how Langan originally positioned itself with Pacific Crown before the RFP.",
+            "No account of how market intelligence, competitor analysis, client priorities, or procurement expectations were gathered and incorporated into a capture plan.",
+            "No description of capture planning responsibilities, internal coordination, milestones, resource allocation, or pursuit reviews.",
+            "No clear explanation of how lessons about risk-based pricing, qualification, and technical value communication are translated into proactive pre-RFP capture activities.",
+            "No evidence connecting a specific capture strategy to a measurable pursuit outcome."
+          ]
+        },
+        {
+          "topic": "Client and executive relationships",
+          "captured": [
+            "Emphasizes reliability, responsiveness, preparation, and follow-through as the foundations of executive-level client trust.",
+            "Recommends returning client calls the same day, thoroughly reviewing relevant project documents before meetings, asking clients about their biggest concerns, and addressing those concerns without repeated prompting.",
+            "Describes a long-standing relationship with Gail Thornton at Pacific Crown, developed over approximately twenty years.",
+            "Advised Raj Patel that his first 90 days managing Gail Thornton's relationship should focus on demonstrating consistent reliability rather than trying to impress her with technical ideas.",
+            "Matches relationship managers to client communication styles and decision-making preferences rather than assigning accounts solely by seniority.",
+            "Selected Raj Patel for Gail Thornton because Raj's deliberate, detail-oriented working style aligned with her preference for thorough preparation.",
+            "Identified Priya Nair as better suited to Helena Voss at Sundial and Alonzo Pierce at Coast Ridge because Priya responds effectively to fast-moving situations and real-time decisions.",
+            "Observed prospective successors interacting with clients over approximately two years and indirectly sought client feedback about their comfort with each person.",
+            "Began relationship succession approximately 18 months before retirement through joint site visits, joint calls, and deliberately allowing successors to take the lead in meetings.",
+            "Encourages successors to exercise independent judgment rather than simply imitate the previous relationship manager.",
+            "Believes handling a difficult situation calmly and proactively is one of the fastest ways for a new relationship manager to establish trust.",
+            "Emphasizes the importance of investigating discrepancies between field observations and formal geotechnical data.",
+            "Cited Del Norte University Stadium, where visible grading irregularities suggested variable fill that the original investigation did not adequately capture, contributing to $3.2 million in change orders."
+          ],
+          "gaps": [
+            "No specific example of a conversation or negotiation with Gail Thornton or another Pacific Crown senior executive in which an established relationship directly influenced a project decision.",
+            "No detailed account of a difficult disagreement with a client executive, how it was resolved, or how trust affected the outcome.",
+            "No explanation of how the Pacific Crown relationship was originally established or expanded into a long-term executive relationship.",
+            "Limited detail about how senior executive relationships influence pursuit qualification, procurement decisions, project awards, or broader account strategy.",
+            "No concrete example demonstrating how proactive communication preserved client trust during a major technical, financial, or schedule crisis.",
+            "The Del Norte University Stadium example provides a technical lesson but does not establish how executive relationships were managed during the resulting difficulties.",
+            "No specific outcome showing whether the succession approach with Raj Patel or Priya Nair successfully maintained or expanded client business.",
+            "No description of how executive relationships are coordinated across Langan leadership or systematically transferred beyond the interviewee's personal succession process."
+          ]
+        },
+        {
+          "topic": "Teaming and partner selection",
+          "captured": [
+            "Prefers involving construction managers and general contractors early in design rather than treating them solely as recipients of completed engineering recommendations.",
+            "Values CM/GC partners who contribute practical knowledge about equipment availability, labor conditions, constructability, and construction market realities.",
+            "Has worked with Danny Rossi at Vantage Construction Group on three projects.",
+            "Relies on Rossi's knowledge of drilling equipment and labor market conditions before finalizing foundation recommendations.",
+            "Uses the principle 'design for the rig that shows up' to connect engineering recommendations with practical construction capabilities.",
+            "Considers trusted contractor relationships strategically valuable, sometimes more valuable than an individual project fee.",
+            "Accepts working alongside competitors on joint ventures or projects requiring independent technical review.",
+            "Cited Dr. Susan Kealoha's participation on Meridian Field's owner's peer-review panel as an example of constructive technical oversight.",
+            "Supports transparent technical collaboration with peer reviewers, including sharing calculations and explaining engineering assumptions.",
+            "Views independent peer review as an opportunity to identify issues before construction rather than as an adversarial process.",
+            "Maintains firm boundaries around proprietary subsurface information and opposes using teaming arrangements to obtain project data for unrelated future pursuits.",
+            "Distinguishes legitimate project collaboration from inappropriate competitive use of confidential or proprietary information."
+          ],
+          "gaps": [
+            "No concrete account of how Meridian Field's key teaming partners were selected.",
+            "No identification of the firms or individuals considered as alternatives to the final Meridian Field team.",
+            "No explanation of why the selected partners were preferred over competing candidates.",
+            "No specific example of a teaming decision in which Danny Rossi's constructability knowledge or Vantage Construction Group's capabilities tipped the selection.",
+            "No description of a formal partner evaluation framework, including criteria such as qualifications, past performance, capacity, price, geographic presence, client relationships, or strategic fit.",
+            "No explanation of who participates in teaming decisions, who approves final selections, or how competing preferences are resolved.",
+            "No discussion of when teaming decisions are made relative to pre-RFP positioning, pursuit qualification, and proposal development.",
+            "No example demonstrating how a specific teaming arrangement improved Langan's competitive position or contributed to winning a pursuit.",
+            "No account of negotiating teaming roles, responsibilities, commercial terms, exclusivity, or information-sharing agreements.",
+            "The interviewee explicitly indicated having nothing further to add when asked about partner-selection alternatives and decision factors."
+          ]
+        },
+        {
+          "topic": "Debriefs and lessons from wins and losses",
+          "captured": [
+            "The interviewee described several lessons from past pursuits and projects, although none were presented as part of a formal debrief process.",
+            "A lost 2021 coastal arena pursuit demonstrated that being technically correct about investigation requirements does not guarantee commercial success.",
+            "After losing that pursuit to a competitor whose investigation program was approximately 40% cheaper, the interviewee concluded that Langan needed to explain the financial and operational value of its proposed investigation more effectively.",
+            "Subsequent reports of variable fill and a seven-figure change order reinforced the importance of investigating foreseeable subsurface risks.",
+            "An early-career retail project that generated approximately $80,000 in unrecovered investigation costs led to a stricter refusal to accept undefined scope and inappropriate risk transfers.",
+            "At Del Norte University Stadium, inadequate follow-up investigation despite visible evidence of variable fill contributed to $3.2 million in change orders.",
+            "The Del Norte experience reinforced the importance of using site observations to challenge apparently consistent investigation data and identify where additional testing is needed.",
+            "The August 2021 Meridian Field obstruction event demonstrated the importance of allocating schedule contingency to high-risk ground improvement and foundation work.",
+            "The 2019 mixed-use arena no-go decision reinforced the interviewee's preference for protecting professional reputation rather than accepting technically indefensible assignments.",
+            "Across these experiences, the interviewee emphasizes applying technical lessons to risk allocation, investigation scope, pricing discipline, and communication of engineering value."
+          ],
+          "gaps": [
+            "No direct discussion of how Langan conducts formal debriefs following pursuit wins or losses.",
+            "No explanation of who participates in debriefs, who leads them, or when they occur.",
+            "No description of a standard debrief format, documentation process, or evaluation criteria.",
+            "No concrete example of a structured win debrief identifying the factors responsible for securing an award.",
+            "No example of obtaining systematic client feedback after a lost pursuit, including selection criteria, competitor strengths, proposal weaknesses, or pricing comparisons beyond the reported coastal arena experience.",
+            "No evidence that the interviewee's individual lessons were formally documented, shared across pursuit teams, or incorporated into organizational procedures.",
+            "No explanation of how lessons learned are translated into changes in capture planning, proposal development, teaming strategy, or executive relationship management.",
+            "No description of how Langan tracks whether corrective actions improve subsequent pursuit outcomes.",
+            "No discussion of whether lessons are shared across offices, markets, or business units.",
+            "The interview contains several examples of personal learning, but does not establish a repeatable organizational process for capturing, distributing, and applying lessons from wins and losses."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "John Smith",
+      "detail": "sparse",
+      "minutes": 16.0,
+      "questions": 16,
+      "reached": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "planted": [
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "flagged": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "not_covered": [],
+      "gaps_correct": true,
+      "within_target_minutes": true,
+      "retries": {},
+      "transcript_status": "ready",
+      "confirm_to_draft_seconds": 11.2,
+      "draft_usable": true,
+      "credited_topics": [
+        "Deciding go/no-go on a pursuit",
+        "Capture planning and pursuit strategy",
+        "Client and executive relationships",
+        "Teaming and partner selection",
+        "Debriefs and lessons from wins and losses"
+      ],
+      "summary": [
+        {
+          "topic": "Deciding go/no-go on a pursuit",
+          "captured": [
+            "The employee has walked away from two projects because of pressure to sign off on engineering work they did not believe in.",
+            "Their guiding principle is to never let schedule pressure override engineering judgment or professional responsibility: 'Never let the seal follow the schedule.'",
+            "Their decision rule is to walk away as soon as schedule demands begin dictating engineering decisions rather than the other way around.",
+            "The employee indicated they had nothing further to share about these decisions."
+          ],
+          "gaps": [
+            "The four decision factors initially mentioned were never identified.",
+            "No specific details were provided about either project, including the work involved, the engineering concerns, who applied pressure, or what happened afterward.",
+            "Broader go/no-go criteria beyond engineering integrity remain unclear, including financial considerations, resource availability, client fit, and strategic value.",
+            "It is unknown how these decisions were communicated internally or to clients.",
+            "The employee explicitly declined to elaborate further, making additional questions about these two examples unlikely to be productive."
+          ]
+        },
+        {
+          "topic": "Capture planning and pursuit strategy",
+          "captured": [
+            "The employee follows a risk-based pricing philosophy: 'I price to the risk, not to the competitor.'",
+            "They identified a specific pursuit involving a mid-sized arena in 2021, located 'up the coast.'",
+            "The employee declined to identify the arena and indicated it was not one of their firm's projects.",
+            "With unlimited resources, their preferred technical investigation strategy would include denser investigation grids, fully instrumented test sections across every major zone, and redundant verification.",
+            "Their preferred verification approach would use both static and dynamic load testing across more elements rather than relying on limited sampling.",
+            "Their comments suggest an emphasis on thorough technical investigation and risk verification, although they did not explain how these principles translated into an actual capture strategy."
+          ],
+          "gaps": [
+            "No specific engineering risks, proposed scope, fee, or pricing adjustments were described for the 2021 arena pursuit.",
+            "The outcome of the arena pursuit remains unknown.",
+            "The employee did not explain how they developed the capture strategy or identified key client decision-makers.",
+            "No information was provided about competitive positioning, proposal development, or differentiation from competing firms.",
+            "The four factors mentioned when discussing investigation and testing priorities were never identified.",
+            "It remains unclear how the employee prioritizes investigations and testing when budgets are constrained.",
+            "No explanation was given of how risk-based pricing influenced the arena proposal or affected its competitiveness.",
+            "No lessons learned from the arena pursuit were provided."
+          ]
+        },
+        {
+          "topic": "Client and executive relationships",
+          "captured": [
+            "The employee considers a client's communication or working style when assigning team members to client-facing roles.",
+            "Their staffing principle is to match people to the client's actual style rather than automatically assigning someone based on seniority.",
+            "They advised against trying to establish credibility through a major new idea during the first quarter of a relationship.",
+            "They referenced situations where numerical results appear sound but actual site conditions suggest a more complicated reality.",
+            "The employee expressed strong confidence in consolidation testing on undisturbed clay samples because it provides direct measurements rather than correlations. However, they did not establish a connection between this testing preference and client relationship management."
+          ],
+          "gaps": [
+            "No concrete example was provided of developing, managing, or strengthening a relationship with a client executive.",
+            "The employee did not explain how they assess a client's communication style or determine which team member would be the best match.",
+            "No specific staffing decision was described, including the individuals involved, the reasoning behind the selection, or its outcome.",
+            "The advice about avoiding major ideas during the first quarter was not supported by an example or an explanation of what relationship-building activities should take priority.",
+            "It remains unclear how the employee communicates technical concerns when engineering calculations conflict with observed site conditions.",
+            "No client executive's response to a difficult technical conversation was described.",
+            "The employee did not explain how relationship-management decisions affected client trust, project outcomes, repeat business, or future opportunities.",
+            "The relevance of consolidation testing to executive relationship management remains unclear."
+          ]
+        },
+        {
+          "topic": "Teaming and partner selection",
+          "captured": [
+            "The employee stated that they do not generally participate in teaming or partner-selection decisions.",
+            "When asked whether they provide technical input on potential partners, they indicated they had little additional information to offer."
+          ],
+          "gaps": [
+            "No information was provided about how teaming partners are identified, evaluated, or selected.",
+            "It remains unknown who typically makes partner-selection decisions within the organization.",
+            "The employee did not describe any technical criteria used to assess potential partners.",
+            "No examples were provided of successful or unsuccessful teaming arrangements.",
+            "It is unclear whether the employee has ever influenced partner selection through technical recommendations.",
+            "The employee's limited involvement suggests this is not a productive area for further detailed questioning."
+          ]
+        },
+        {
+          "topic": "Debriefs and lessons from wins and losses",
+          "captured": [
+            "The employee stated that they do not generally participate in pursuit debriefs or related activities.",
+            "When asked whether previous pursuit outcomes had changed their approach to future opportunities, they indicated they had little to share."
+          ],
+          "gaps": [
+            "The outcome of the 2021 arena pursuit was not disclosed.",
+            "No specific lessons from winning or losing pursuits were identified.",
+            "The employee did not describe participating in formal or informal pursuit debriefs.",
+            "No examples were provided of changes to pricing, technical strategy, proposal development, or client engagement based on previous pursuit outcomes.",
+            "It remains unknown how the organization captures and shares lessons from unsuccessful pursuits.",
+            "No information was provided about who conducts debriefs or how findings influence future pursuit decisions.",
+            "The employee's stated lack of involvement makes this topic unlikely to yield substantial additional information through further questioning."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Karen Walsh",
+      "detail": "detailed",
+      "minutes": 20.0,
+      "questions": 10,
+      "reached": [
+        "Staffing across offices",
+        "Measuring and improving utilization",
+        "Office operations and performance",
+        "Leadership development and succession"
+      ],
+      "planted": [],
+      "flagged": [
+        "Staffing across offices",
+        "Measuring and improving utilization",
+        "Office operations and performance",
+        "Leadership development and succession",
+        "Retention and culture"
+      ],
+      "not_covered": [
+        "Retention and culture"
+      ],
+      "gaps_correct": true,
+      "within_target_minutes": true,
+      "retries": {},
+      "transcript_status": "ready",
+      "confirm_to_draft_seconds": 16.8,
+      "draft_usable": true,
+      "credited_topics": [
+        "Staffing across offices",
+        "Measuring and improving utilization",
+        "Office operations and performance",
+        "Leadership development and succession"
+      ],
+      "summary": [
+        {
+          "topic": "Staffing across offices",
+          "captured": [
+            "The Shared Bench staffing model began as an informal pilot in 2020, with Marcus Oyelaran coordinating three offices using spreadsheets alongside his other responsibilities.",
+            "Expansion to six offices in 2021 increased loan volume and ledger reconciliation complexity, prompting Marcus's appointment as full-time Regional Bench Coordinator.",
+            "The interviewee's rule of thumb is to appoint a dedicated coordinator when cross-office staffing exceeds approximately 300 hours per month or involves more than four offices.",
+            "Accurate, trusted accounting of cross-office staffing is essential. Office leaders become reluctant to lend employees when they suspect utilization credit or financial benefits are being allocated unfairly.",
+            "The interviewee prioritizes investing in coordination infrastructure early because rebuilding trust after ledger inaccuracies is more difficult than establishing reliable processes initially."
+          ],
+          "gaps": [
+            "No quantitative evidence of how appointing a full-time coordinator improved ledger accuracy, staffing efficiency, or cross-office participation.",
+            "No detailed example of a specific staffing shortage being resolved through the Shared Bench mechanism.",
+            "The operational processes used to identify available capacity, prioritize requests, and resolve competing staffing needs remain unclear.",
+            "No measurable outcomes demonstrating how the dedicated coordination role affected utilization, project delivery, or financial performance."
+          ]
+        },
+        {
+          "topic": "Measuring and improving utilization",
+          "captured": [
+            "Utilization is calculated as billable hours divided by total available hours, measured using rolling 12-week and trailing fiscal-year periods.",
+            "In 2021, the interviewee and Priya Raghunathan standardized utilization calculations across eight offices after discovering inconsistent methodologies.",
+            "The standardized calculation includes PTO in available hours but excludes a new hire's first two onboarding weeks. Such methodological choices can change reported office utilization by approximately two percentage points.",
+            "The standardization revealed that Stamford Ridge's utilization had been overstated by approximately four percentage points because internal training hours were classified as billable.",
+            "The interviewee considers regional utilization around 62\u201366% sustainable, with FY2022 utilization of 63.8% and FY2025 utilization of 65.1%.",
+            "Utilization above 66% triggers investigation into demand quality, workload sustainability, and potential burnout. Utilization below 62% prompts examination of backlog weakness or capacity hoarding.",
+            "Lehigh Gate approached 68% utilization in parts of the office during 2023 before declining to 51% in Q2 2024 after its backlog deteriorated.",
+            "Utilization targets must account for office specialization, seasonality, and employee seniority. For example, 60% can be healthy for Albany Falls, while Quincy Point requires trailing 12-month analysis because of seasonal fieldwork.",
+            "Senior employees should generally have lower utilization than junior employees to preserve time for mentoring, reviews, and business development.",
+            "Realization measures actual billing and collections relative to standard billing rates, revealing write-downs, discounts, and unbilled scope changes that utilization alone cannot identify.",
+            "The interviewee and Priya review realization by office and project manager monthly during the Regional Operations Review.",
+            "Project managers whose realization consistently falls five or more percentage points below their office average are candidates for coaching, particularly around client communication and scope management."
+          ],
+          "gaps": [
+            "No concrete example demonstrates how standardized utilization data revealed a staffing imbalance and led to a specific redistribution of work.",
+            "The specific staffing or workload decisions made when Lehigh Gate's utilization fell to 51% in Q2 2024 remain unidentified.",
+            "Lehigh Gate's utilization trajectory after Q2 2024 is missing, including whether interventions restored performance.",
+            "No example connects utilization and realization analysis to a specific management decision and measurable financial or operational improvement.",
+            "Although coaching underperforming project managers is described as the preferred response to realization problems, no specific coaching intervention or subsequent improvement is documented.",
+            "The interview establishes measurement standards, diagnostic thresholds, and interpretation principles but does not provide a complete example connecting data, decisions, implementation, and measurable results."
+          ]
+        },
+        {
+          "topic": "Office operations and performance",
+          "captured": [
+            "The interviewee uses an office performance scorecard covering utilization, backlog months, trailing 12-month voluntary turnover, realization, project manager span-of-care, and internal promotion rate.",
+            "The scorecard was introduced in 2019 and revised in 2021 following a turnover spike and again in 2024 following Lehigh Gate's difficulties.",
+            "Metrics are interpreted together rather than independently. High utilization combined with low backlog signals future workload risk, while high realization alongside rising turnover can indicate unsustainable pressure.",
+            "Excessive project management responsibilities can undermine delivery quality, realization, and employee retention.",
+            "Internal promotion rate is considered an important indicator of whether office performance is sustainable over time.",
+            "In 2022, Quincy Point's scorecard showed 68% utilization and 3.5 months of backlog. The interviewee used this information to approve the Providence Mill satellite.",
+            "Backlog months is calculated as contracted, awarded work divided by average monthly billing rate, indicating how long existing staffing could operate without securing additional projects.",
+            "The preferred backlog range is four to seven months, with fewer than three months considered a significant warning regardless of current utilization.",
+            "Lehigh Gate's backlog appeared healthy during 2023 but depended heavily on logistics and warehousing projects. When that sector weakened in 2024, its backlog deteriorated.",
+            "The Lehigh Gate experience prompted a 2024 scorecard revision introducing a sector-concentration flag to distinguish diversified backlog from backlog concentrated in a single industry.",
+            "The Home Office Credit rule compensates offices that lend staff by preserving utilization credit for the home office and allocating a negotiated share of the margin premium.",
+            "The rule was introduced to address concerns that lending staff disadvantaged the originating office while benefiting the borrowing office.",
+            "Greg Nowak of Stamford Ridge initially resisted lending employees because of these incentives. Following the credit-sharing arrangement, he became more receptive, although he continued protecting several key employees.",
+            "Cross-office staffing credits and negotiated margin premiums are recorded in a central ledger managed by Marcus Oyelaran."
+          ],
+          "gaps": [
+            "The rationale for opening the Providence Mill satellite instead of expanding existing Quincy Point capacity is not explained.",
+            "No post-opening results are provided for Providence Mill or Quincy Point, including changes in utilization, backlog, revenue, profitability, or staffing capacity.",
+            "The interview does not establish whether the Providence Mill decision improved Quincy Point's financial or operational performance.",
+            "Although Lehigh Gate's sector concentration explains the 2024 scorecard revision, the specific operational decisions made in response to its declining backlog are missing.",
+            "No measurable results demonstrate whether management actions improved Lehigh Gate's performance or reduced its sector-concentration risk.",
+            "The Home Office Credit rule is explained, but no specific staffing transaction demonstrates how the rule changed an allocation decision and affected utilization or profitability.",
+            "Greg Nowak's increased willingness to participate is described qualitatively, without supporting figures on lending volume or financial outcomes.",
+            "The interview lacks a complete example tracing an office performance problem through management diagnosis, operational decision, implementation, and measurable results."
+          ]
+        },
+        {
+          "topic": "Leadership development and succession",
+          "captured": [
+            "The Leadership Academy serves as an internal pipeline for positions requiring institutional knowledge of clients, organizational culture, and delivery standards.",
+            "Through 2026, the Academy has completed six cohorts with 94 graduates.",
+            "Of those graduates, 31 have been promoted to Associate-level positions or higher, and graduate retention stands at 91%.",
+            "The interviewee integrates leadership succession planning into regional staffing forecasts, identifying potential leadership vacancies approximately 18 months in advance.",
+            "When a future leadership gap is identified, the interviewee first considers candidates from current or upcoming Academy cohorts rather than immediately pursuing external recruitment.",
+            "Devin Marsh provides an example of internal progression, moving from project manager at Bridgewater Crossing through the Academy into Bench Coordinator and subsequently Operations Manager.",
+            "Academy cohort sizes are adjusted according to anticipated succession needs rather than maintained at a fixed annual enrollment.",
+            "The interviewee works with Nadia Okonkwo on potential cohort expansion when staffing forecasts identify multiple offices facing leadership gaps over the following two years.",
+            "The Academy is treated as a capacity-planning mechanism rather than solely a professional development program."
+          ],
+          "gaps": [
+            "The interview does not explain how Devin Marsh's leadership potential was initially identified or what selection criteria were used.",
+            "The specific training, mentoring, assignments, or development experiences that prepared Devin for leadership are not described.",
+            "The process for managing Devin's transitions into Bench Coordinator and Operations Manager remains unclear.",
+            "No specific challenges encountered during a leadership transition or actions taken to address them are documented.",
+            "The interview does not establish the measurable operational impact of Devin's promotions.",
+            "Although Academy-wide promotion and retention outcomes are provided, no specific succession case is traced from identifying a future vacancy through candidate development, appointment, and demonstrated success.",
+            "The methods used to evaluate leadership readiness and determine whether Academy graduates are prepared for particular roles remain unspecified."
+          ]
+        },
+        {
+          "topic": "Retention and culture",
+          "captured": [],
+          "gaps": [
+            "No direct interviewee response addresses retention and culture as a standalone topic.",
+            "Specific employee retention strategies and initiatives remain undocumented.",
+            "The organization's approach to building, maintaining, and evaluating workplace culture is not explained.",
+            "No detailed example shows how leadership identified and addressed an employee retention or cultural challenge.",
+            "The causes of voluntary turnover and the management actions taken following the 2021 turnover spike remain unclear.",
+            "No specific example connects a retention or culture initiative to measurable improvements in employee experience, engagement, or turnover.",
+            "The respective responsibilities of regional and office leadership for employee retention and organizational culture are not established."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "Karen Walsh",
+      "detail": "sparse",
+      "minutes": 18.0,
+      "questions": 18,
+      "reached": [
+        "Staffing across offices",
+        "Measuring and improving utilization",
+        "Office operations and performance",
+        "Leadership development and succession",
+        "Retention and culture"
+      ],
+      "planted": [
+        "Measuring and improving utilization",
+        "Retention and culture"
+      ],
+      "flagged": [
+        "Staffing across offices",
+        "Measuring and improving utilization",
+        "Office operations and performance",
+        "Leadership development and succession",
+        "Retention and culture"
+      ],
+      "not_covered": [],
+      "gaps_correct": true,
+      "within_target_minutes": true,
+      "retries": {},
+      "transcript_status": "ready",
+      "confirm_to_draft_seconds": 14.2,
+      "draft_usable": true,
+      "credited_topics": [
+        "Staffing across offices",
+        "Measuring and improving utilization",
+        "Office operations and performance",
+        "Leadership development and succession",
+        "Retention and culture"
+      ],
+      "summary": [
+        {
+          "topic": "Staffing across offices",
+          "captured": [
+            "Cross-office staffing decisions are driven by work volume and complexity.",
+            "A key consideration is whether demand is sustained or represents a temporary spike.",
+            "Marcus Oyelaran leads a 45-minute coordination call every Wednesday at 8:30 a.m., with a representative from each office.",
+            "The interviewee evaluates staffing needs using Priya's demand model, which includes backlog months and pipeline probability by office, aggregated quarterly.",
+            "Demand projections are compared against current headcount and known attrition risks identified through Tom Beaudry's retention data."
+          ],
+          "gaps": [
+            "No specific example of a project or staffing decision involving multiple offices.",
+            "Unclear how the demand model, headcount, and attrition data translate into decisions to share staff across offices.",
+            "No explanation of how available staff are identified, selected, assigned, or coordinated between offices.",
+            "The role of Marcus's weekly coordination call in making and implementing staffing decisions remains unclear.",
+            "No explanation of how temporary demand spikes versus sustained demand lead to different staffing responses.",
+            "No concrete outcome, measurable impact, or lessons learned from a cross-office staffing decision."
+          ]
+        },
+        {
+          "topic": "Measuring and improving utilization",
+          "captured": [
+            "The interviewee stated that they do not directly participate in measuring or improving utilization.",
+            "The interviewee could not provide an example of using demand or staffing data to address utilization imbalances."
+          ],
+          "gaps": [
+            "No description of how utilization is measured, monitored, or evaluated.",
+            "No explanation of how utilization targets are established or how underutilization is identified.",
+            "No specific example of an office experiencing low utilization and the actions taken to improve it.",
+            "No explanation of how demand forecasts or staffing information are used to improve utilization.",
+            "No identification of the individuals or teams responsible for utilization management.",
+            "No utilization improvement outcomes, performance results, or lessons learned."
+          ]
+        },
+        {
+          "topic": "Office operations and performance",
+          "captured": [
+            "Office performance is evaluated using utilization, backlog months, trailing 12-month voluntary turnover, realization, project manager span-of-care, and internal promotion rate.",
+            "The interviewee emphasized that performance metrics cannot be interpreted uniformly across eight offices with different books of business.",
+            "The Home Office Credit rule provides an incentive for cross-office staffing: when an employee works on another office's project, their home office retains a portion of the utilization credit and receives a negotiated share of the project margin.",
+            "Backlog months is calculated by dividing contracted, awarded work by the average monthly billing rate.",
+            "Backlog months indicates how long an office could continue operating at its current staffing level without securing additional projects."
+          ],
+          "gaps": [
+            "No concrete example of an office performance issue identified through the metrics and how leadership responded.",
+            "Unclear how metrics are weighted, compared, or interpreted across offices with different business mixes.",
+            "No explanation of how backlog months are evaluated alongside utilization, realization, turnover, and other performance indicators.",
+            "No specific example demonstrating how the Home Office Credit rule influenced an actual cross-office staffing decision.",
+            "Unclear how utilization credit and margin-sharing percentages are negotiated or determined.",
+            "No explanation of how performance findings translate into operational decisions, resource allocation, or corrective actions.",
+            "No specific decision, rationale, measurable outcome, or lesson learned demonstrating how office performance is managed."
+          ]
+        },
+        {
+          "topic": "Leadership development and succession",
+          "captured": [
+            "The interviewee views internal leadership development as a supply pipeline for positions that are difficult to fill through external recruitment.",
+            "Internal leadership candidates bring institutional knowledge of clients, organizational culture, and delivery standards.",
+            "The interviewee tracks internal leadership development because relying exclusively on external hires can signal limited advancement opportunities to existing employees.",
+            "The interviewee believes insufficient internal advancement opportunities can contribute to losing valuable employees.",
+            "The interviewee mentioned a behavioral pattern in which individuals stop asking questions in meetings and begin making pronouncements, although the specific leadership implications were not explained.",
+            "When addressing interpersonal conflicts, the interviewee prefers bringing the individuals together, ideally in person, because email can worsen disagreements while face-to-face discussions can improve them."
+          ],
+          "gaps": [
+            "No concrete example of an employee being identified, developed, and promoted into a leadership role.",
+            "No explanation of the formal succession planning process or how potential successors are selected.",
+            "Unclear how leadership potential, readiness, and development progress are assessed.",
+            "No description of specific leadership development activities, mentoring arrangements, stretch assignments, or training programs.",
+            "The significance of individuals making pronouncements rather than asking questions remains unclear, including whether this represents a leadership warning sign.",
+            "No specific example showing how the interviewee addressed a leadership-related interpersonal conflict or communication problem.",
+            "Unclear how succession planning data or internal promotion rates influence leadership development decisions.",
+            "No specific leadership development decisions, promotion outcomes, retention impacts, or lessons learned."
+          ]
+        },
+        {
+          "topic": "Retention and culture",
+          "captured": [
+            "The interviewee stated that they do not typically participate directly in retention and culture matters.",
+            "The interviewee indicated that someone else usually handles these responsibilities.",
+            "The interviewee could not immediately recall a specific example of an employee staying or leaving because of career growth opportunities."
+          ],
+          "gaps": [
+            "No concrete example of an employee staying or leaving because of career development or advancement opportunities.",
+            "No specific retention risk identified through employee data or an intervention undertaken in response.",
+            "No explanation of how retention risks are assessed or translated into retention initiatives.",
+            "The interviewee's role in retention and culture decisions remains unclear, beyond indicating that others generally handle these responsibilities.",
+            "No identification of the individuals responsible for retention and culture initiatives.",
+            "No concrete example of a workplace conflict being resolved and its impact on team culture or employee retention.",
+            "No specific description of effective retention practices or cultural initiatives observed at Langan.",
+            "No documented retention outcomes, employee feedback, measurable results, or lessons learned.",
+            "The relationship between internal career advancement opportunities and actual employee retention outcomes remains unsubstantiated by a specific example."
+          ]
+        }
+      ]
+    }
+  ]
+}

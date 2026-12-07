@@ -1,0 +1,63 @@
+:root {
+  --motion-control: 120ms;
+  --motion-enter: 180ms;
+  --motion-panel: 220ms;
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+}
+
+.project-toggle .project-chevron {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+}
+.project-chevron svg { width: 14px; height: 14px; }
+.project-toggle[aria-expanded="true"] .project-chevron { transform: rotate(90deg); }
+
+@keyframes motion-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes motion-enter { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: none; } }
+@keyframes motion-panel { from { opacity: .3; translate: 18px 0; } to { opacity: 1; translate: none; } }
+@keyframes motion-highlight { from { background-color: var(--surface-hover); } to { background-color: transparent; } }
+@keyframes motion-spin { to { transform: rotate(1turn); } }
+@keyframes reply-pulse { 0%, 65%, 100% { opacity:.55; } 32% { opacity:1; transform:translateY(-2px); } }
+
+/* Mount or change of state triggers these entrances. Focus, dismissal and navigation
+   stay synchronous, including when the user has disabled motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .reply-dots i { animation:reply-pulse 1.2s ease-in-out infinite; }
+  .reply-dots i:nth-child(2) { animation-delay:150ms; }
+  .reply-dots i:nth-child(3) { animation-delay:300ms; }
+  .workspace-main > main, .auth-card, .motion-fade,
+  .detail-backdrop, .analytics-page > [aria-busy="false"] .analytics-charts,
+  .analytics-page > [aria-busy="false"] .analytics-table-scroll,
+  .embedding-map-plot[data-drawn], #admin-tab-panel {
+    animation: motion-fade var(--motion-enter) ease-out;
+  }
+  .motion-enter, .contribution-stage, .chat-welcome, .coverage-result, .workspace-empty .primary,
+  .review-assessment[open] .review-assessment-content, .sharing-done,
+  .answer-sources__grid:not([hidden]), .sidebar-project > .saved-chats,
+  .account-popover, .persona-dropdown, .sidebar-action-popover, .sidebar-project-picker,
+  .colleague-results, .sharing-preview .sharing-persona, .persona-build button {
+    animation: motion-enter var(--motion-enter) var(--motion-ease);
+  }
+  .persona-detail, .admin-panel { animation: motion-panel var(--motion-panel) var(--motion-ease); }
+  .confirmation-dialog { animation: motion-enter var(--motion-panel) var(--motion-ease); }
+  .persona-card, .project-row, .message-actions button, .admin-tabs button,
+  .contribution-steps button, .contribution-steps button > span {
+    transition: background-color var(--motion-control), border-color var(--motion-control), color var(--motion-control);
+  }
+  .persona-card:is(:hover, :focus-within) { border-color: var(--accent); }
+  .document-selection .document-rows > li { transition: opacity var(--motion-control); }
+  .project-chevron { transition: transform var(--motion-control) var(--motion-ease); }
+  .sidebar-chat-row[data-moved], .admin-table tr[data-changed] > * {
+    animation: motion-highlight 650ms ease-out;
+  }
+  .message-actions button[aria-busy="true"] svg { animation: motion-spin .8s linear infinite; }
+  .chat-sidebar:not([data-resizing]) {
+    transition:width var(--motion-panel) var(--motion-ease),
+      padding-inline var(--motion-panel) var(--motion-ease),
+      opacity var(--motion-enter) ease-out, visibility 0s;
+  }
+  .chat-sidebar.is-collapsed {
+    transition-delay:0s, 0s, 0s, var(--motion-panel);
+  }
+}

@@ -1,0 +1,159 @@
+/* one gutter between every card and one inner padding for every panel, so card edges and text edges line up */
+.analytics-page { --analytics-teal:var(--accent); --analytics-gap:20px; --analytics-pad:24px; --analytics-block:16px; min-width:0; }
+.analytics-badge { background:var(--surface-soft,var(--bg)); border:1px solid var(--border); border-radius:20px; padding:5px 10px; font-size:11px; white-space:nowrap; }
+.analytics-page select:focus-visible,.analytics-page button:focus-visible,.analytics-table-scroll:focus-visible { outline:2px solid var(--analytics-teal); outline-offset:3px; }
+
+/*
+ * page grid. the tiles are four equal columns, two-up rows split on the same middle line and the lead row gives the
+ * chart three tile columns. every gap is the same gutter, so each card edge lands on a tile edge
+ */
+.analytics-body { display:flex; flex-direction:column; gap:var(--analytics-gap); }
+.analytics-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--analytics-gap); }
+.analytics-row-lead { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.analytics-row-lead>:first-child { grid-column:span 3; }
+.analytics-row>*,.analytics-stack>* { margin:0; }
+/* a lone card, or a third one, takes the whole line */
+.analytics-row>:only-child,.analytics-row>:nth-child(3) { grid-column:1/-1; }
+/* small panels stacked in one column. the last one grows so both columns end level */
+.analytics-stack { display:flex; flex-direction:column; gap:var(--analytics-gap); min-width:0; }
+.analytics-stack>:last-child { flex:1; }
+/* on its own line (admins see adoption next to depth) the stack puts its panels side by side */
+.analytics-row>.analytics-stack:nth-child(3) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+/* metric tiles */
+.analytics-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--analytics-gap); margin:0; }
+.analytics-metrics>div { padding:var(--analytics-pad); border:1px solid var(--border); border-radius:12px; background:var(--surface-soft); }
+.analytics-metrics dt { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:500; }
+.analytics-metric-icon { display:flex; color:var(--analytics-teal); padding:7px; border-radius:8px; background:color-mix(in srgb,var(--analytics-teal) 9%,var(--surface)); }
+.analytics-metrics dd { margin:16px 0 0; font-size:34px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+
+/*
+ * panels. each one is a flex column and a size container: a stretched card puts its spare height somewhere sensible,
+ * and its insides follow the card's own width instead of the window's
+ */
+.analytics-panel { min-width:0; border:1px solid var(--border); border-radius:12px; background:var(--surface); overflow:hidden; }
+/* relative so the screen reader only tables (absolute) stay inside the card instead of widening the page on phones */
+section.analytics-panel { position:relative; display:flex; flex-direction:column; padding-bottom:calc(var(--analytics-pad) - var(--analytics-block)); container-type:inline-size; }
+section.analytics-panel>.analytics-empty { flex:1; }
+/* the closing note sits on the bottom edge of a stretched card. citations keep theirs under the list it counts */
+section.analytics-panel:not(.analytics-citations)>.analytics-panel-note:last-of-type { margin-top:auto; }
+.analytics-panel-heading { display:flex; justify-content:space-between; align-items:center; gap:8px 12px; padding:var(--analytics-pad) var(--analytics-pad) var(--analytics-block); }
+div.analytics-panel-heading { flex-wrap:wrap; }
+.analytics-panel-heading>div { min-width:0; }
+.analytics-panel-heading>svg { color:var(--muted); flex-shrink:0; }
+.analytics-panel h2 { margin:0; font-size:15px; font-weight:600; letter-spacing:-.2px; }
+.analytics-panel-note { margin:0; padding:0 var(--analytics-pad) var(--analytics-block); color:var(--muted); font-size:11px; }
+.analytics-subheading { margin:0; padding:4px var(--analytics-pad) 12px; font-size:10px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; color:var(--muted); }
+.analytics-empty { min-height:175px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--muted); font-size:12px; padding:var(--analytics-pad); }
+
+/* answer outcomes donut. it takes the spare height of a stretched card and stays centred in it */
+.analytics-outcomes { display:flex; align-items:center; justify-content:center; gap:28px; padding:4px var(--analytics-pad) var(--analytics-block); }
+section.analytics-panel>.analytics-outcomes { flex:1; }
+.analytics-donut { width:min(160px,100%); aspect-ratio:1; position:relative; flex-shrink:0; }
+.analytics-donut svg { display:block; width:100%; height:auto; fill:none; stroke-width:13; }
+.analytics-donut-track { stroke:var(--border); }
+.analytics-donut>div { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+.analytics-donut strong { font-size:29px; font-weight:600; font-variant-numeric:tabular-nums; }
+.analytics-donut span { font-size:11px; color:var(--muted); }
+.analytics-legend { display:grid; gap:20px; flex:1; max-width:190px; font-size:12px; }
+.analytics-legend>div { display:flex; justify-content:space-between; gap:16px; }
+.analytics-legend dt { display:flex; align-items:center; gap:8px; color:var(--muted); }
+.analytics-legend i { width:10px; height:10px; background:var(--analytics-teal); border-radius:50%; flex-shrink:0; }
+.analytics-legend dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+/* a narrow card (the quarter column, or a phone) puts the legend under the donut */
+@container (max-width:399px) { .analytics-outcomes { flex-direction:column; gap:var(--analytics-block); } .analytics-legend { flex:none; width:100%; max-width:240px; gap:12px; } }
+
+/* ranked lists with bars */
+.analytics-ranking { list-style:none; padding:0 var(--analytics-pad) var(--analytics-block); margin:0; display:grid; gap:16px; }
+.analytics-ranking li { display:flex; align-items:center; gap:13px; }
+.analytics-rank { color:var(--muted); font-size:11px; font-variant-numeric:tabular-nums; }
+.analytics-rank-body { flex:1; min-width:0; }
+.analytics-rank-body>div:first-child { display:flex; justify-content:space-between; gap:15px; margin-bottom:9px; font-size:12px; }
+.analytics-rank-body span { overflow-wrap:anywhere; }
+.analytics-rank-meta { margin:7px 0 0; color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+.analytics-bar { height:6px; background:var(--surface-soft,var(--bg)); border-radius:6px; overflow:hidden; }
+.analytics-bar>span { display:block; height:100%; background:var(--analytics-teal); border-radius:6px; }
+.analytics-flag { display:inline-block; margin-left:8px; padding:2px 7px; border-radius:5px; font-size:10px; font-weight:600; color:var(--error-text,var(--text)); background:var(--error-bg,var(--surface-soft)); }
+
+/* small stat boxes (interview patterns, adoption, response times, depth) */
+.analytics-pattern-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0 var(--analytics-pad) var(--analytics-block); }
+.analytics-pattern-stats>div { padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft,var(--bg)); }
+.analytics-pattern-stats dt { color:var(--muted); font-size:11px; }
+.analytics-pattern-stats dd { margin:8px 0 0; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
+.analytics-pattern-stats dd.analytics-stat-detail { margin-top:4px; color:var(--muted); font-size:11px; font-weight:400; }
+/* three boxes side by side need about 400px. a narrower card lists them as label and value rows (two-up ones: see response times) */
+@container (max-width:399px) {
+  .analytics-pattern-stats:not(.analytics-response-stats) { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .analytics-pattern-stats:not(.analytics-response-stats)>div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; padding:10px 14px; }
+  .analytics-pattern-stats:not(.analytics-response-stats) dd { margin:0; }
+  .analytics-pattern-stats:not(.analytics-response-stats) dd.analytics-stat-detail { grid-column:1/-1; margin-top:2px; }
+}
+
+/* tables (common topics, usage details, knowledge capture) */
+.analytics-panel table { width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+.analytics-panel thead { background:var(--surface-soft,var(--bg)); color:var(--muted); }
+.analytics-panel th,.analytics-panel td { padding:15px var(--analytics-pad); border-top:1px solid var(--border); line-height:1.6; }
+.analytics-panel thead th { font-size:10px; text-transform:uppercase; letter-spacing:.6px; font-weight:600; }
+.analytics-panel tbody th { font-weight:500; overflow-wrap:anywhere; }
+.analytics-panel td { font-variant-numeric:tabular-nums; }
+.analytics-panel td.analytics-table-empty { padding:32px var(--analytics-pad); text-align:center; color:var(--muted); font-size:12px; }
+.analytics-topic-value { display:flex; align-items:center; gap:20px; }
+.analytics-topic-value .analytics-bar { flex:1; height:8px; }
+.analytics-topic-value strong { min-width:30px; text-align:right; font-weight:500; }
+.analytics-topics th:first-child { width:45%; }
+.analytics-topics .analytics-bar>span { background:var(--chart-bar,var(--accent)); }
+@container (max-width:359px) { .analytics-topic-value { gap:10px; } }
+.analytics-table-scroll { overflow-x:auto; }
+.analytics-persona-users table { min-width:760px; }
+.analytics-persona-users td { white-space:nowrap; }
+.analytics-persona-users td:nth-child(2) { white-space:normal; overflow-wrap:anywhere; }
+.analytics-persona-users tbody tr:hover { background:var(--surface-soft,var(--bg)); }
+.analytics-answer-badge { display:inline-block; border-radius:5px; padding:3px 7px; background:color-mix(in srgb,var(--analytics-teal) 9%,var(--surface)); }
+.analytics-nowrap { white-space:nowrap; }
+
+/* buttons */
+.analytics-text-button { display:flex; align-items:center; gap:8px; margin:8px var(--analytics-pad); padding:8px 0; border:0; background:none; color:var(--text); font-size:12px; font-weight:600; }
+.analytics-text-button:hover { color:var(--accent); }
+.analytics-text-button svg { width:14px; height:14px; }
+.analytics-secondary-button { border:1px solid var(--border); border-radius:7px; background:var(--surface-soft); color:var(--text); padding:8px 14px; font-size:12px; font-weight:600; }
+.analytics-secondary-button:hover { background:var(--surface); border-color:var(--accent); }
+
+/* usage details and knowledge capture disclosures */
+.analytics-persona-users summary { cursor:pointer; list-style:none; align-items:center; padding:20px var(--analytics-pad); }
+.analytics-persona-users summary::-webkit-details-marker { display:none; }
+.analytics-persona-users summary strong { font-size:14px; font-weight:600; }
+.analytics-details-description { display:block; color:var(--muted); font-size:12px; margin-top:6px; }
+.analytics-persona-users[open] .analytics-details-description { display:none; }
+.analytics-persona-users[open] summary>svg { transform:rotate(90deg); }
+.analytics-persona-users summary:hover { background:var(--surface-soft); }
+.analytics-persona-users summary:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; border-radius:12px; }
+.analytics-details-actions { display:flex; justify-content:flex-end; padding:0 var(--analytics-pad) var(--analytics-block); }
+.analytics-capture table { min-width:900px; }
+.analytics-capture th { font-weight:500; }
+.analytics-capture>p { padding:18px var(--analytics-pad); margin:0; }
+.analytics-pagination { display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:16px var(--analytics-pad); font-size:12px; }
+.analytics-pagination>span { margin-right:auto; color:var(--muted); }
+.analytics-pagination button,.analytics-capture button { border:1px solid var(--border); border-radius:7px; background:var(--surface-soft); color:var(--text); padding:8px 12px; }
+
+/* notices and loading */
+.analytics-notice { margin-bottom:20px; padding:16px 20px; background:var(--surface-soft,var(--bg)); border:1px solid var(--border); border-radius:10px; font-size:13px; }
+.analytics-notice[role=alert] { color:var(--error-text); background:var(--error-bg); }
+.analytics-notice button { padding:8px 16px; margin-left:12px; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--text); }
+.analytics-skeleton { width:65%; border-radius:6px; background:var(--border); color:transparent; }
+
+/* the page grid by window width: tiles two by two and the chart on its own line, then one column */
+@media(max-width:1150px) {
+  .analytics-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .analytics-row-lead { grid-template-columns:minmax(0,1fr); }
+  .analytics-row-lead>:first-child { grid-column:auto; }
+}
+@media(max-width:900px) { .analytics-row,.analytics-row>.analytics-stack:nth-child(3) { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:700px) { .analytics-page { --analytics-gap:16px; --analytics-pad:20px; } .analytics-panel th,.analytics-panel td { padding-top:13px; padding-bottom:13px; } }
+@media(max-width:420px) { .analytics-page { --analytics-gap:12px; } .analytics-metrics>div { padding:14px; } .analytics-metrics dt { font-size:11px; } .analytics-metric-icon { display:none; } .analytics-metrics dd { font-size:28px; } }
+/* the one person / team / all documents icon in front of a persona's name, the same ones the sidebar uses */
+.analytics-page .persona-icon { display:inline-flex; vertical-align:-2px; margin-right:5px; color:var(--muted); }
+.analytics-page .persona-icon svg { width:13px; height:13px; stroke-width:1.8; }
+.analytics-page .analytics-rank-meta .persona-icon { vertical-align:-1px; margin-right:4px; }
+.analytics-page .analytics-rank-meta .persona-icon svg { width:12px; height:12px; }
+/* questions people typed are shown in <q>: curly quotes whatever the browser's default */
+.analytics-page q { quotes:"\201C" "\201D" "\2018" "\2019"; }

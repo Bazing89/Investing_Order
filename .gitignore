@@ -1,0 +1,43 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.local/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local indexes, databases and uploaded documents (may contain real company data)
+backend/data/
+storage/
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local assistant notes
+CLAUDE.md
+
+# Additional build and tool caches from dev
+dist/
+.ruff_cache/
+.mypy_cache/
+venv/
+
+# Retiree ingestion local artifacts
+AI_IngestionScript/data/
+AI_IngestionScript/*.zip
+
+# Uploaded originals, ingestion logs, and local SQLTools sessions
+# anchored with / so it only means the root data folder, not every folder named data
+# (frontend/src/data holds real code). backend/data/ is ignored above
+/data/
+*.session.sql

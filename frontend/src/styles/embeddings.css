@@ -1,0 +1,24 @@
+.embedding-map-section { display:flex; flex-direction:column; min-width:0; margin-top:32px; padding-top:28px; border-top:1px solid var(--border); }
+.embedding-map-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:24px; }
+.embedding-map-heading h2 { margin:0 0 10px; font-size:20px; }
+.embedding-map-heading p { color:var(--muted); font-size:13px; margin:0; max-width:640px; }
+.embedding-map-note { font-size:12px; color:var(--muted); margin:0 0 12px; }
+/* always dark, whatever the app theme: it matches plotly_dark */
+.embedding-map-canvas { position:relative; height:min(72vh,760px); min-height:420px; background:#111111; border:1px solid #283442; border-radius:8px; overflow:hidden; }
+.embedding-map-plot { width:100%; height:100%; }
+.embedding-map-loading { position:absolute; inset:0; display:grid; place-items:center; margin:0; padding:16px; text-align:center; color:#c8cdd6; font-size:13px; }
+@media(max-width:800px) { .embedding-map-heading { flex-direction:column; gap:8px; } .embedding-map-canvas { height:60vh; min-height:320px; } }
+.embedding-map-context { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:18px; }
+.embedding-map-heading .embedding-map-badge { background:var(--surface-soft,var(--bg)); border:1px solid var(--border); border-radius:20px; padding:5px 10px; font-size:11px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.embedding-map-controls { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.embedding-map-controls select { min-width:200px; }
+.embedding-map-controls button { min-height:42px; padding:10px 18px; border:0; border-radius:8px; background:var(--accent-fill,var(--accent)); color:var(--accent-text); font-size:12px; font-weight:600; cursor:pointer; transition:opacity .15s; }
+.embedding-map-controls button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.embedding-map-controls button:disabled { cursor:not-allowed; opacity:.55; }
+.embedding-map-progress { margin:0 0 16px; }
+.embedding-map-progress-track { height:8px; border-radius:999px; background:var(--surface-soft,var(--bg)); border:1px solid var(--border); overflow:hidden; }
+.embedding-map-progress-fill { height:100%; background:var(--accent); border-radius:inherit; transition:width .25s ease-out; }
+.embedding-map-progress p { display:flex; justify-content:space-between; gap:12px; margin:8px 0 0; font-size:12px; color:var(--muted); }
+.embedding-map-progress span { font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .embedding-map-progress-fill { transition:none; } }
+@media(max-width:800px) { .embedding-map-controls { width:100%; } .embedding-map-controls select { flex:1; min-width:0; } }

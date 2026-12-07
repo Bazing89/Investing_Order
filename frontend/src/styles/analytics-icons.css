@@ -1,0 +1,10 @@
+/* custom analytics icons (AnalyticsIcons.tsx). lines use currentColor, so each spot sets the colour */
+.analytics-icon { display:block; flex-shrink:0; }
+.analytics-icon .analytics-icon-accent { fill:var(--analytics-teal,var(--accent)); fill-opacity:.2; }
+.analytics-icon .analytics-icon-faint { stroke-opacity:.35; }
+
+/* empty state: the icon sits in a soft badge with a dashed ring, "nothing here yet" */
+.analytics-empty-badge { position:relative; display:grid; place-items:center; width:46px; height:46px; margin:6px 0 4px; border-radius:14px; color:var(--analytics-teal,var(--accent)); background:color-mix(in srgb,var(--analytics-teal,var(--accent)) 8%,var(--surface)); border:1px solid color-mix(in srgb,var(--analytics-teal,var(--accent)) 18%,var(--border)); }
+.analytics-empty-badge::before { content:""; position:absolute; inset:-7px; border:1px dashed color-mix(in srgb,var(--analytics-teal,var(--accent)) 28%,transparent); border-radius:20px; pointer-events:none; }
+.analytics-empty-badge .analytics-icon { opacity:.85; }
+.analytics-empty-badge .analytics-icon-accent { fill-opacity:.28; }

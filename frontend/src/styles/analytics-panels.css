@@ -1,0 +1,183 @@
+/*
+ * Analytics panels (components/analytics/*). Colours come from the theme variables; the analytics only ones are
+ * defined per theme here. Chart colours are at least 3:1 against --surface. Not answered marks are amber and also
+ * hatched (HatchPattern), so they never rely on colour alone next to answered (teal) and error (red).
+ * Pill and change text is at least 4.5:1 on its tinted background.
+ */
+/* spacing comes from the page tokens in analytics.css (--analytics-pad, --analytics-block). inside a panel the layout follows the panel's own width */
+:root {
+  --analytics-up:#2b7352;
+  --analytics-down:var(--error-text);
+  --analytics-warn:#875c0c;
+  --analytics-answered:var(--accent);
+  --analytics-no-answer:#c27400;
+  /* Darker than --error-text so error segments differ from answered ones in lightness, not only hue. */
+  --analytics-failed:#7a1c1c;
+}
+:root[data-theme="dark"] {
+  --analytics-up:#86d3ad;
+  --analytics-warn:#e6c27a;
+  --analytics-no-answer:#b97c14;
+  --analytics-failed:#e5484d;
+}
+
+.analytics-sr-only { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0 0 0 0) !important; white-space:nowrap !important; border:0 !important; }
+.analytics-panel-subtitle { margin:6px 0 0; color:var(--muted); font-size:12px; }
+.analytics-part-empty { margin:0; padding:0 var(--analytics-pad) var(--analytics-block); color:var(--muted); font-size:12px; }
+/* note modifiers name both classes: analytics.css loads after this file, so plain .analytics-panel-note would win */
+.analytics-panel-note.analytics-note-tight { margin-top:-8px; padding-bottom:12px; }
+
+/* Metric tiles */
+.analytics-tiles .analytics-metrics { margin-bottom:0; }
+.analytics-metrics dd.analytics-tile-detail,.analytics-metrics dd.analytics-tile-change { margin:8px 0 0; font-size:11px; font-weight:500; letter-spacing:0; color:var(--muted); }
+.analytics-metrics dd.analytics-tile-change { display:inline-block; padding:3px 8px; border-radius:20px; background:var(--surface); border:1px solid var(--border); }
+.analytics-metrics dd.analytics-change-up { color:var(--analytics-up); }
+.analytics-metrics dd.analytics-change-down { color:var(--analytics-down); }
+.analytics-metrics dd.analytics-change-new { color:var(--accent); }
+.analytics-metrics dd.analytics-change-neutral,.analytics-metrics dd.analytics-change-flat { color:var(--muted); }
+.analytics-panel-note.analytics-tiles-error { padding:10px 0 0; }
+
+/* Charts */
+.analytics-chart-legend { display:flex; flex-wrap:wrap; gap:16px; padding:0 var(--analytics-pad) 8px; font-size:11px; color:var(--muted); }
+.analytics-chart-legend span { display:flex; align-items:center; gap:6px; }
+.analytics-chart-legend i { width:10px; height:10px; border-radius:2px; }
+.analytics-swatch-answered { background:var(--analytics-answered); }
+/* Same stripes as HatchPattern, so the legend matches the bars. */
+.analytics-swatch-unanswered,.analytics-legend i.analytics-segment-no-answer {
+  background:repeating-linear-gradient(45deg,var(--analytics-no-answer) 0 2px,color-mix(in srgb,var(--analytics-no-answer) 30%,var(--surface)) 2px 4px);
+  box-shadow:inset 0 0 0 1px var(--analytics-no-answer);
+}
+.analytics-hatch-fill { fill:color-mix(in srgb,var(--analytics-no-answer) 30%,var(--surface)); }
+.analytics-hatch-line { fill:var(--analytics-no-answer); }
+.analytics-activity-chart,.analytics-weekly { padding:0 calc(var(--analytics-pad) - 6px) var(--analytics-block); }
+.analytics-activity-chart svg,.analytics-weekly svg { display:block; width:100%; height:auto; overflow:visible; }
+.analytics-chart-grid { stroke:var(--border); stroke-dasharray:3 4; }
+.analytics-chart-axis { stroke:var(--border); }
+.analytics-chart-label { fill:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+.analytics-bar-target { fill:transparent; }
+.analytics-bar-answered { fill:var(--analytics-answered); }
+/* The fill is the hatch pattern, set inline; the outline keeps the bar's edge at full contrast. */
+.analytics-bar-unanswered { fill:var(--analytics-no-answer); stroke:var(--analytics-no-answer); stroke-width:1; }
+g:hover>.analytics-bar-target { fill:var(--surface-soft); }
+/* chart text is in svg units, so it scales with the chart. these steps keep it near 10px on screen at any card width */
+@container (min-width:800px) { .analytics-activity-chart .analytics-chart-label { font-size:8px; } }
+@container (max-width:599px) { .analytics-activity-chart .analytics-chart-label { font-size:12px; } }
+@container (max-width:479px) { .analytics-activity-chart .analytics-chart-label { font-size:15px; } }
+@container (max-width:379px) { .analytics-activity-chart .analytics-chart-label { font-size:19px; } }
+@container (max-width:299px) { .analytics-activity-chart .analytics-chart-label { font-size:24px; } }
+@container (min-width:640px) { .analytics-weekly .analytics-chart-label { font-size:8px; } }
+@container (max-width:439px) { .analytics-weekly .analytics-chart-label { font-size:12px; } }
+@container (max-width:359px) { .analytics-weekly .analytics-chart-label { font-size:15px; } }
+@container (max-width:299px) { .analytics-weekly .analytics-chart-label { font-size:19px; } }
+
+/* Outcome donut segments (circle stroke and legend dot) */
+.analytics-donut .analytics-segment-answered { stroke:var(--analytics-answered); }
+.analytics-donut .analytics-segment-no-answer { stroke:var(--analytics-no-answer); }
+.analytics-donut .analytics-segment-error { stroke:var(--analytics-failed); }
+.analytics-legend i.analytics-segment-answered { background:var(--analytics-answered); }
+.analytics-legend i.analytics-segment-error { background:var(--analytics-failed); }
+
+/* Knowledge gaps */
+/* the two lists stack with a rule between them, so a short list never leaves an empty column beside a long one */
+.analytics-gaps-body>div+div { border-top:1px solid var(--border); padding-top:var(--analytics-block); }
+.analytics-gap-list { list-style:none; margin:0; padding:0 var(--analytics-pad) var(--analytics-block); display:grid; gap:14px; }
+.analytics-gap-list li { padding-bottom:14px; border-bottom:1px solid var(--border); }
+.analytics-gap-list li:last-child { border-bottom:0; padding-bottom:0; }
+.analytics-gap-main { display:flex; justify-content:space-between; gap:15px; font-size:12px; }
+.analytics-gap-main span { overflow-wrap:anywhere; }
+.analytics-gap-main strong { font-variant-numeric:tabular-nums; }
+.analytics-gap-topic { font-weight:600; }
+.analytics-gap-text { margin:6px 0 0; font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+
+/* Citations */
+.analytics-citation-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; padding:0 var(--analytics-pad) var(--analytics-block); }
+.analytics-citation-stats>div { padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft,var(--bg)); }
+.analytics-citation-stats dt { color:var(--muted); font-size:11px; }
+.analytics-citation-stats dd { margin:8px 0 0; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+.analytics-uncited { list-style:none; margin:0; padding:0 var(--analytics-pad) var(--analytics-block); display:grid; gap:10px; font-size:12px; }
+.analytics-uncited li { display:flex; justify-content:space-between; gap:12px; overflow-wrap:anywhere; }
+.analytics-uncited .analytics-rank-meta { margin:0; text-align:right; }
+@container (max-width:419px) { .analytics-citation-stats { grid-template-columns:minmax(0,1fr); } }
+
+/* Pilot measures */
+.analytics-pilot-grid { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--analytics-block); margin:0; padding:0 var(--analytics-pad) var(--analytics-block); }
+.analytics-pilot-grid>li { border:1px solid var(--border); border-radius:10px; padding:16px; }
+.analytics-pilot-title { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px 10px; margin-bottom:12px; }
+.analytics-pilot-title h3 { margin:0; font-size:13px; font-weight:600; }
+.analytics-pilot-value { display:block; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
+.analytics-pilot-muted { color:var(--muted); font-weight:500; font-size:16px; }
+.analytics-pilot-grid p { margin:8px 0 0; font-size:12px; line-height:1.5; }
+.analytics-pill { flex-shrink:0; padding:3px 9px; border-radius:20px; font-size:10px; font-weight:600; letter-spacing:.3px; white-space:nowrap; border:1px solid currentColor; }
+.analytics-pill-on-track { color:var(--analytics-up); background:color-mix(in srgb,var(--analytics-up) 10%,var(--surface)); }
+.analytics-pill-off-target { color:var(--analytics-warn); background:color-mix(in srgb,var(--analytics-warn) 10%,var(--surface)); }
+/* --muted on --surface-soft is under 4.5:1 for 10px text, so this pill uses --text and a dashed border instead. */
+.analytics-pill-no-data { color:var(--text); background:var(--surface-soft,var(--bg)); border-color:var(--border); border-style:dashed; }
+@container (max-width:599px) { .analytics-pilot-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* Review pipeline */
+.analytics-stages { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:0; padding:0 var(--analytics-pad) var(--analytics-block); }
+.analytics-stages li { display:flex; align-items:center; gap:10px; min-width:0; }
+.analytics-stage { flex:1; min-width:0; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft,var(--bg)); display:grid; gap:8px; font-size:11px; color:var(--muted); }
+.analytics-stage strong { font-size:20px; line-height:1.2; color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+.analytics-stage .analytics-bar { background:var(--surface); }
+.analytics-stage-arrow { color:var(--muted); font-size:14px; }
+.analytics-review-meta { display:flex; flex-wrap:wrap; gap:10px 28px; margin:0; padding:0 var(--analytics-pad) 12px; font-size:12px; }
+.analytics-review-meta>div { display:flex; gap:8px; }
+.analytics-review-meta dt { color:var(--muted); }
+.analytics-review-meta dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+/* four stages in a row need about 480px. narrower cards go two by two, with the label and count on one line */
+@container (max-width:479px) {
+  .analytics-stages { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .analytics-stages li:nth-child(2) .analytics-stage-arrow { display:none; }
+  .analytics-stage { grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:8px; }
+  .analytics-stage .analytics-bar { grid-column:1/-1; }
+}
+@container (max-width:299px) { .analytics-stages { grid-template-columns:minmax(0,1fr); } .analytics-stage-arrow { display:none; } }
+
+/* Response times */
+/* conversation depth uses these two-up stats too */
+.analytics-pattern-stats.analytics-response-stats { grid-template-columns:repeat(2,minmax(0,1fr)); padding-bottom:12px; }
+.analytics-panel-note.analytics-response-basis { padding-bottom:8px; color:var(--text); }
+/* two boxes side by side need about 300px, below that they become label and value rows */
+@container (max-width:299px) {
+  .analytics-pattern-stats.analytics-response-stats { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .analytics-pattern-stats.analytics-response-stats>div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; padding:10px 14px; }
+  .analytics-pattern-stats.analytics-response-stats dd { margin:0; }
+  .analytics-pattern-stats.analytics-response-stats dd.analytics-stat-detail { grid-column:1/-1; margin-top:2px; }
+}
+
+/* Retained knowledge banner */
+.analytics-retained { display:flex; align-items:center; gap:12px; margin:0; padding:14px 18px; border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border)); border-left:4px solid var(--accent); border-radius:10px; background:color-mix(in srgb,var(--accent) 8%,var(--surface)); color:var(--text); font-size:13px; line-height:1.5; }
+.analytics-retained>svg { flex-shrink:0; color:var(--accent); }
+.analytics-retained p { margin:0; }
+.analytics-retained strong { color:var(--accent); }
+
+/* Highlights */
+.analytics-highlight-list { margin:0; padding:0 var(--analytics-pad) var(--analytics-block) calc(var(--analytics-pad) + 18px); display:grid; gap:10px; font-size:13px; line-height:1.55; overflow-wrap:anywhere; }
+.analytics-highlight-list li::marker { color:var(--accent); }
+/* the twinkling sparkle sits right before the title, the close button on the right */
+.analytics-highlights-title { display:flex; align-items:center; gap:8px; }
+.analytics-highlights-title .starter-sparkle { width:18px; height:18px; }
+.analytics-wave-letter { display:inline-block; }
+.analytics-close-button { display:inline-flex; align-items:center; justify-content:center; flex:none; width:30px; height:30px; margin:-4px -6px -4px 0; padding:0; border:0; border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; }
+.analytics-close-button:hover { background:var(--surface-soft,var(--bg)); color:var(--text); }
+.analytics-close-button svg { width:16px; height:16px; }
+
+/* the intro, only while the page has .analytics-intro (the first load after it opens, AnalyticsPage.tsx),
+   so range changes that rebuild the charts don't replay it: the star pops and a wave with a shine rolls
+   through "Highlights", the activity bars grow up left to right, and the donut sweeps round from 12 o'clock
+   before its percentage fades up. it plays even with reduced motion on (short, once), only the endless
+   twinkle stops, same as the star in chat */
+.analytics-intro .analytics-highlights-title .starter-sparkle { animation:highlights-star-pop .5s cubic-bezier(.2,.8,.2,1), starter-twinkle 2.8s ease-in-out .5s infinite; }
+.analytics-intro .analytics-wave-letter { animation:highlights-wave .7s cubic-bezier(.3,.6,.3,1) calc(.3s + var(--i) * 55ms) both; }
+/* every stack's bottom is the baseline, so growing from its own bottom edge is growing from the axis */
+.analytics-intro .analytics-bar-stack { transform-box:fill-box; transform-origin:bottom; animation:analytics-bar-grow .55s cubic-bezier(.2,.8,.2,1) calc(.1s + var(--d) * .45s) both; }
+.analytics-intro .analytics-donut-reveal { animation:analytics-donut-draw .9s cubic-bezier(.45,0,.2,1) .15s both; }
+.analytics-intro .analytics-donut>div { animation:analytics-donut-label .4s ease-out .75s both; }
+@media (prefers-reduced-motion:reduce) { .analytics-intro .analytics-highlights-title .starter-sparkle { animation:highlights-star-pop .5s cubic-bezier(.2,.8,.2,1); } }
+@keyframes highlights-star-pop { 0% { opacity:0; transform:scale(.5) rotate(-60deg); } 60% { opacity:1; transform:scale(1.25) rotate(10deg); } 100% { transform:scale(1) rotate(0deg); } }
+/* each letter catches the light as the crest passes, so a shine runs left to right with the wave */
+@keyframes highlights-wave { 0%, 100% { transform:translateY(0); } 35% { transform:translateY(-5px); color:color-mix(in srgb,var(--accent) 70%,white); text-shadow:0 0 10px color-mix(in srgb,var(--accent) 45%,transparent); } 65% { transform:translateY(1px); } }
+@keyframes analytics-bar-grow { from { transform:scaleY(0); } }
+@keyframes analytics-donut-draw { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+@keyframes analytics-donut-label { from { opacity:0; transform:translateY(4px); } }

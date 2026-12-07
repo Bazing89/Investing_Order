@@ -1,0 +1,88 @@
+/* analytics page header. admins: the title on top, then one toolbar row with the admin pill on the left and the dates
+   and date range on the right. everyone else: no pill, the title takes its spot in that same row */
+.analytics-heading { container:analytics-heading / inline-size; display:grid; gap:16px; margin-bottom:28px; padding-bottom:22px; border-bottom:1px solid var(--border); }
+.content-page .analytics-heading h1 { margin-bottom:0; }
+/* the title takes focus when highlights is closed, so it only shows a ring for keyboard users */
+.analytics-heading h1:focus { outline:none; }
+.analytics-heading h1:focus-visible { outline:2px solid var(--analytics-teal); outline-offset:4px; border-radius:6px; }
+.analytics-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"scope context picker"; align-items:center; gap:12px 16px; }
+/* personal view: no pill, so the title sits in its spot, on one line with the dates and the picker,
+   and the line under the header comes up closer since there's only one row above it */
+.analytics-toolbar>h1 { grid-area:scope; justify-self:start; min-width:0; }
+.analytics-heading:has(.analytics-toolbar>h1) { padding-bottom:12px; }
+
+/* the admin pill: big enough that an admin can't mistake everyone's numbers for their own usage */
+.analytics-scope { grid-area:scope; justify-self:start; display:inline-flex; align-items:center; gap:10px; max-width:100%; min-height:42px; margin:0; padding:0 16px 0 14px; border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border)); border-radius:999px; background:color-mix(in srgb,var(--accent) 9%,var(--surface)); font-size:13px; line-height:1.3; color:var(--muted); }
+.analytics-scope svg { width:16px; height:16px; flex-shrink:0; color:var(--accent); }
+.analytics-scope strong { color:var(--text); font-weight:600; white-space:nowrap; }
+.analytics-scope span { padding-left:10px; border-left:1px solid color-mix(in srgb,var(--accent) 30%,var(--border)); }
+
+/* the dates on screen, right beside the control that picks them */
+.analytics-context { grid-area:context; justify-self:end; display:grid; justify-items:end; gap:3px; min-height:34px; margin:0; text-align:right; font-size:11px; line-height:1.35; color:var(--muted); }
+.analytics-context>span { animation:analytics-heading-fade .2s ease-out; }
+.analytics-context-dates { font-size:13px; font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* two quiet bars hold the spot while a range loads, so nothing shifts. after an error there's nothing to hold */
+.analytics-context:empty:not([aria-busy="true"]) { display:none; }
+.analytics-context[aria-busy="true"]:empty { align-content:center; animation:analytics-heading-pulse 1.2s ease-in-out infinite alternate; }
+.analytics-context[aria-busy="true"]:empty::before,.analytics-context[aria-busy="true"]:empty::after { content:""; width:128px; height:10px; border-radius:5px; background:var(--surface-soft,var(--border)); }
+.analytics-context[aria-busy="true"]:empty::after { width:190px; height:8px; }
+
+/* range control: a button style select with a calendar icon inside */
+/* the picker's parts (select, custom dates) sit straight in the toolbar grid */
+.analytics-range { display:contents; }
+.analytics-range-select { grid-area:picker; position:relative; display:flex; align-items:center; }
+.analytics-range-select>svg { position:absolute; left:14px; width:16px; height:16px; color:var(--analytics-teal); pointer-events:none; }
+.analytics-range-select select { width:196px; min-height:42px; padding-left:40px; font-size:13px; font-weight:600; }
+.analytics-range-select select:hover:not(:disabled) { background-color:var(--surface-soft,var(--surface)); }
+.analytics-range-label { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* custom dates: a small panel anchored under the select, kept in the flow so it never covers the page */
+.analytics-range-dates { position:relative; grid-column:1/-1; grid-row:2; justify-self:end; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; width:min(100%,380px); padding:12px 14px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface); animation:analytics-heading-drop .2s ease-out; }
+/* notch pointing up at the select's chevron */
+.analytics-range-dates::before { content:""; position:absolute; top:-6px; right:16px; width:10px; height:10px; border:solid var(--border); border-width:1px 0 0 1px; background:inherit; transform:rotate(45deg); }
+.analytics-range-dates label { display:grid; gap:6px; min-width:0; font-size:12px; font-weight:600; color:var(--muted); }
+.analytics-range-dates input { width:100%; min-width:0; min-height:40px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface-soft,var(--bg)); color:var(--text); font:inherit; font-size:13px; font-weight:500; font-variant-numeric:tabular-nums; }
+.analytics-range-dates input:hover { border-color:var(--muted); }
+.analytics-range-dates input:focus-visible { outline:2px solid var(--analytics-teal); outline-offset:2px; }
+.analytics-range-dates input[aria-invalid="true"] { border-color:var(--error-text,var(--border)); }
+.analytics-range-dates input::-webkit-calendar-picker-indicator { cursor:pointer; opacity:.7; }
+.analytics-range-problem { grid-column:1/-1; display:flex; align-items:flex-start; gap:6px; margin:0; font-size:12px; font-weight:500; line-height:1.4; color:var(--error-text,var(--text)); }
+.analytics-range-problem svg { flex-shrink:0; margin-top:1px; }
+
+/* chrome can grow the panel open instead of popping it in, which eases the page down too */
+@supports (interpolate-size:allow-keywords) {
+  .analytics-range-dates { interpolate-size:allow-keywords; overflow:clip; overflow-clip-margin:10px; transition:height .2s ease-out,padding-block .2s ease-out; }
+  @starting-style { .analytics-range-dates { height:0; padding-block:0; } }
+}
+
+@keyframes analytics-heading-fade { from { opacity:0; } }
+@keyframes analytics-heading-drop { from { opacity:0; transform:translateY(-4px); } }
+@keyframes analytics-heading-pulse { from { opacity:.45; } }
+
+/* tablet: pill and select still share a row, the dates sit under the select as one line */
+@container analytics-heading (max-width:820px) {
+  .analytics-toolbar { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"scope picker"; }
+  .analytics-context { grid-column:1/-1; grid-row:2; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:2px 8px; min-height:18px; }
+  .analytics-context>span+span { padding-left:8px; border-left:1px solid var(--border); }
+  /* an open custom panel goes straight under the select and the dates move below it */
+  .analytics-toolbar:has(.analytics-range-dates) .analytics-context { grid-row:3; }
+}
+/* phone: everything stacks full width, the dates become a caption under the control */
+@container analytics-heading (max-width:580px) {
+  .analytics-toolbar { display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+  .analytics-scope { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1px 10px; margin-bottom:6px; padding:10px 14px; border-radius:12px; }
+  .analytics-scope svg { grid-row:1/span 2; }
+  .analytics-scope strong,.analytics-scope span { grid-column:2; }
+  .analytics-scope span { padding-left:0; border-left:0; font-size:12px; }
+  .analytics-context { order:1; display:grid; justify-items:start; text-align:left; min-height:34px; }
+  .analytics-context>span+span { padding-left:0; border-left:0; }
+  .analytics-range-select select { width:100%; }
+  .analytics-range-dates { width:100%; }
+}
+@container analytics-heading (max-width:320px) {
+  .analytics-range-dates { grid-template-columns:minmax(0,1fr); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .analytics-context>span,.analytics-context[aria-busy="true"]:empty,.analytics-range-dates { animation:none; transition:none; }
+}

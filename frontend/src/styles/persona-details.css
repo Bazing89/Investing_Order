@@ -1,0 +1,51 @@
+.persona-detail:has(> .library-detail-header) {
+  --detail-inset: clamp(20px, 4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  width: min(540px, 100%);
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border-left: 1px solid var(--border);
+}
+.library-detail-header {
+  padding: 25px var(--detail-inset) 20px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+.library-detail-kind { display: flex; align-items: center; gap: 11px; padding-right: 48px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.library-detail-kind .persona-tile { width: 34px; height: 34px; background: var(--surface); color: var(--accent); border: 1px solid var(--border); }
+.library-detail-header h2 { margin: 15px 0 10px; font-size: clamp(23px, 4vw, 29px); line-height: 1.18; overflow-wrap: anywhere; }
+.library-detail-status { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+.library-detail-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.library-detail-status[data-available="true"] { color: var(--link); }
+.library-detail-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 22px var(--detail-inset); display: flex; flex-direction: column; align-items: stretch; gap: 22px; overflow-wrap: anywhere; }
+.library-detail-body > * { flex: none; }
+.library-detail-body h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; font-size: 15px; }
+.persona-detail .library-detail-body p { margin: 0; font-size: 14px; line-height: 1.55; }
+.library-detail-knowledge { padding: 16px; border: 1px solid var(--border); border-radius: 12px; }
+.library-detail-knowledge strong { color: var(--text); }
+.library-detail-meter { height: 5px; border-radius: 4px; overflow: hidden; background: var(--surface-hover); margin: 10px 0; }
+.library-detail-meter span { display: block; height: 100%; background: var(--accent-fill); }
+.persona-detail .library-detail-note, .persona-detail .library-detail-footer p { font-size: 12px; }
+.library-detail-count { padding: 1px 7px; border-radius: 8px; background: var(--surface-soft); font-size: 12px; }
+.library-contributors { display: grid; gap: 12px; padding: 0; margin: 14px 0 0; list-style: none; }
+.library-contributors li { display: flex; gap: 10px; align-items: center; }
+.library-person-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; background: var(--surface-soft); color: var(--accent); border-radius: 50%; }
+.library-person-icon svg { width: 16px; }
+.library-contributors small { display: block; color: var(--muted); margin-top: 2px; }
+.library-detail-profile { border-block: 1px solid var(--border); }
+.library-detail-profile summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; font-weight: 600; cursor: pointer; }
+.library-detail-profile summary::-webkit-details-marker { display: none; }
+.library-detail-profile summary svg { width: 16px; }
+.library-detail-profile[open] summary svg { transform: rotate(90deg); }
+.library-profile-text { display: block; padding-bottom: 14px; line-height: 1.55; }
+.library-profile-text pre, .library-profile-text table { max-width: 100%; overflow: auto; display: block; }
+.library-detail-dates { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 0; padding-top: 14px; border-top: 1px solid var(--border); }
+.library-detail-dates dt { color: var(--muted); font-size: 12px; }
+.library-detail-dates dd { margin: 4px 0 0; font-size: 13px; }
+.library-detail-footer { padding: 14px var(--detail-inset) max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); }
+.library-detail-footer > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.library-detail-footer p { margin: 0 0 8px; }
+.persona-detail .library-detail-footer .primary, .persona-detail .sharing-form .primary { margin: 0; }
+@media (max-height: 540px) { .library-detail-header { padding-block: 12px; } .library-detail-header h2 { margin-block: 6px; } }

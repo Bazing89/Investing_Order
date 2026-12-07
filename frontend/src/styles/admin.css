@@ -1,0 +1,81 @@
+/* The admin page, built from the same pieces as the rest of the site: the Persona Library's
+   search box (.library-toolbar/.search-control), the My Knowledge step tabs, the Analytics
+   tables and notices, and the small bordered buttons of the document rows. */
+.admin-page .page-intro p { margin:6px 0 0; }
+
+/* tabs, like .contribution-steps */
+.admin-tabs { display:flex; gap:28px; margin:28px 0 8px; border-bottom:1px solid var(--border); overflow:auto; }
+.admin-tabs button { border:0; border-bottom:2px solid transparent; padding:0 0 15px; background:none; white-space:nowrap; font-size:11px; color:var(--muted); cursor:pointer; }
+.admin-tabs button:hover { color:var(--text); }
+.admin-tabs button[aria-selected=true] { color:var(--text); border-bottom-color:var(--accent); }
+
+/* search box and count, like the Persona Library toolbar */
+.admin-toolbar { margin:20px 0 15px; flex-wrap:wrap; }
+.admin-toolbar .search-control { min-width:220px; max-width:460px; }
+.admin-count, .admin-toolbar .admin-hint + button { margin-left:auto; }
+.admin-count { font-size:11px; color:var(--muted); }
+
+/* messages, like the Analytics notices */
+.admin-page .admin-notice { margin:0 0 15px; padding:12px 16px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft,var(--bg)); color:var(--text); font-size:12px; line-height:1.6; }
+.admin-page p[role=alert] { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:10px 0; color:var(--error-text); font-size:12px; line-height:1.6; }
+.admin-hint, .admin-empty { color:var(--muted); font-size:12px; line-height:1.6; margin:0; }
+
+/* small bordered buttons, like the document rows' Delete, 31px tall */
+.admin-button, .admin-table button, .admin-panel-heading button, .admin-grants button, .admin-more, .admin-toolbar button, .admin-page p[role=alert] button {
+  display:inline-flex; align-items:center; justify-content:center; height:31px; padding:0 12px; border:1px solid var(--border); border-radius:5px;
+  background:var(--surface); color:var(--text); font-size:11px; white-space:nowrap; cursor:pointer;
+}
+.admin-table button:hover:enabled, .admin-panel-heading button:hover:enabled, .admin-grants button:hover:enabled, .admin-more:hover:enabled, .admin-toolbar button:hover:enabled, .admin-page p[role=alert] button:hover:enabled { background:var(--surface-soft,var(--bg)); }
+.admin-page button:disabled { cursor:not-allowed; opacity:.55; }
+.admin-more { margin-top:12px; }
+
+/* tables, like the Analytics tables */
+.admin-table-scroll { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.admin-table { width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+.admin-table thead { background:var(--surface-soft,var(--bg)); color:var(--muted); }
+.admin-table th, .admin-table td { padding:12px 18px; border-top:1px solid var(--border); line-height:1.6; vertical-align:middle; }
+.admin-table thead th { border-top:0; font-size:10px; font-weight:600; letter-spacing:.6px; text-transform:uppercase; }
+.admin-table tbody th { font-weight:500; overflow-wrap:anywhere; }
+.admin-table tbody th small { display:block; color:var(--muted); font-size:11px; font-weight:400; }
+.admin-table tbody tr:hover { background:var(--surface-soft,var(--bg)); }
+.admin-table td.admin-empty { padding:28px 18px; text-align:center; }
+/* the same 31px as the buttons next to it (the global select is 42px) */
+.admin-table select { display:inline-flex; align-items:center; height:31px; min-height:31px; padding:0 30px 0 10px; border-radius:5px; font-size:12px; line-height:1.2; background-position:right 9px center; background-size:14px; }
+
+/* a row's buttons side by side, wrapping on a narrow screen */
+.admin-actions { display:flex; gap:8px; white-space:nowrap; }
+.admin-actions button { flex:none; }
+.admin-actions button:nth-child(2) { min-width:9rem; }
+.admin-account-status { min-width:9rem; }
+
+/* a persona's or an account's state, like the .type-tag labels */
+.admin-status.type-tag { font-size:10px; white-space:nowrap; }
+.admin-status-paused.type-tag { color:var(--error-text); background:var(--error-bg); border-color:var(--error-text); }
+
+/* panels under a table, like the Analytics panels */
+.admin-panel { margin-top:22px; padding:20px 24px; border:1px solid var(--border); border-radius:12px; background:var(--surface); display:grid; gap:12px; }
+.admin-panel .admin-panel { margin-top:0; background:var(--surface-soft,var(--bg)); }
+.admin-panel h2 { margin:0; font-size:15px; font-weight:600; letter-spacing:-.2px; }
+.admin-panel h3 { margin:4px 0 0; font-size:13px; font-weight:600; }
+.admin-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.admin-panel .primary { justify-self:start; }
+.admin-panel .primary:disabled { opacity:.55; cursor:not-allowed; }
+.admin-grants { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.admin-grants li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid var(--border); border-radius:6px; background:var(--surface); font-size:12px; }
+.admin-grants strong { font-weight:500; }
+.admin-grants small { display:block; color:var(--muted); font-size:11px; }
+
+/* the access log */
+.admin-log { list-style:none; margin:0; padding:0; border:1px solid var(--border); border-radius:12px; background:var(--surface); overflow:hidden; }
+.admin-log li { display:grid; grid-template-columns:150px 150px 1fr; gap:12px; padding:12px 18px; border-top:1px solid var(--border); font-size:12px; line-height:1.6; }
+.admin-log li:first-child { border-top:0; }
+.admin-log time, .admin-log-actor { color:var(--muted); }
+.admin-log-warning { background:var(--error-bg); }
+.admin-log-warning span:last-child { color:var(--error-text); }
+
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media(max-width:700px) {
+  .admin-log li { grid-template-columns:1fr; gap:2px; }
+  .admin-toolbar .search-control { max-width:none; }
+  .admin-count { margin-left:0; }
+}

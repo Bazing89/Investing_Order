@@ -1,0 +1,36 @@
+Retrieval on 25 answerable questions (top 5):
+method      hit@1  hit@5    MRR  sources  avg ms
+keyword      0.72   0.92   0.80     0.63     9.0
+vector       0.92   1.00   0.96     0.72     6.2
+hybrid       0.88   1.00   0.93     0.77    11.1
+prototype    0.88   1.00   0.93     0.80    10.4
+(sources = share of all expected source files found in the top results)
+
+Missed (no expected source in the top 5):
+  keyword    Q18, Q19
+  vector     none
+  hybrid     none
+  prototype  none
+
+Top cosine score per question (cutoff preview):
+method     group         n    min  median    max
+keyword    answerable   25  0.667   0.729  0.813
+keyword    edge          8  0.611   0.697  0.745
+keyword    decline      22  0.537   0.685  0.746
+keyword    off_topic     7  0.476   0.503  0.551
+keyword    no single cutoff separates on-topic from off-topic questions
+vector     answerable   25  0.669   0.739  0.813
+vector     edge          8  0.677   0.712  0.745
+vector     decline      22  0.602   0.700  0.746
+vector     off_topic     7  0.493   0.533  0.587
+vector     any cutoff above 0.587 and up to 0.602 keeps every on-topic question and refuses every off-topic one
+hybrid     answerable   25  0.669   0.736  0.813
+hybrid     edge          8  0.674   0.707  0.745
+hybrid     decline      22  0.589   0.698  0.746
+hybrid     off_topic     7  0.476   0.522  0.551
+hybrid     any cutoff above 0.551 and up to 0.589 keeps every on-topic question and refuses every off-topic one
+prototype  answerable   25  0.678   0.724  0.798
+prototype  edge          8  0.662   0.703  0.755
+prototype  decline      22  0.585   0.691  0.730
+prototype  off_topic     7  0.477   0.524  0.541
+prototype  any cutoff above 0.541 and up to 0.585 keeps every on-topic question and refuses every off-topic one

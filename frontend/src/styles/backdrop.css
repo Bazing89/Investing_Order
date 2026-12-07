@@ -1,0 +1,28 @@
+/* App-wide binary-ribbon backdrop. It is a fixed layer painted at z-index:-1
+   inside an isolated layout, so it sits above the layout's own background but
+   beneath every piece of page content. Panels, cards, bubbles and inputs keep
+   their solid surfaces and cover it. */
+:root { --binary-ink:6 18 24; --binary-strength:.16; }
+:root[data-theme="dark"] { --binary-ink:255 255 255; --binary-strength:.1; }
+.workspace[data-page="home"] { --binary-strength:.4; }
+:root[data-theme="dark"] .workspace[data-page="home"] { --binary-strength:.28; }
+
+.workspace,.auth-layout { position:relative; isolation:isolate; }
+.binary-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:var(--binary-strength);
+  transition:opacity .4s ease;
+}
+.binary-backdrop canvas { display:block; width:100%; height:100%; }
+
+/* Bars and side panels stay solid so the ribbons only show in the content area. */
+.workspace-header {
+  position:relative;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+}
+.site-footer { position:relative; }
+
+@media(prefers-reduced-motion:reduce) { .binary-backdrop { transition:none; } }
