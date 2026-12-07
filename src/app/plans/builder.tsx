@@ -24,44 +24,47 @@ import {
   workplaceLimit,
 } from "@/domain/allocation/engine";
 import { supabase } from "@/lib/supabase";
-const steps = [
-  "Household",
-  "Income",
-  "Workplace",
-  "HSA",
-  "IRA",
-  "Goals",
-  "Saving",
-  "Review",
-];
+import {
+  builderSteps as steps,
+  federalScope,
+  remainingBudgetLabel,
+  grossWagesHint,
+  budgetHint,
+  rothCatchUpNote,
+} from "@/constants/planning";
 function NumberField({
   label,
   value,
   change,
   hint,
   dollar = true,
+  error,
 }: {
   label: string;
   value: number | null;
   change: (n: number) => void;
   hint?: string;
   dollar?: boolean;
+  error?: string;
 }) {
   const [text, setText] = useState(
     value === null || !Number.isFinite(value) ? "" : String(value),
   );
   return (
-    <Field
-      label={label}
-      value={text}
-      onChange={(v) => {
-        setText(v);
-        change(v.trim() === "" ? NaN : Number(v.replace(/,/g, "")));
-      }}
-      numeric
-      prefix={dollar ? "$" : undefined}
-      hint={hint}
-    />
+    <View style={{ gap: 7 }}>
+      <Field
+        label={label}
+        value={text}
+        onChange={(v) => {
+          setText(v);
+          change(v.trim() === "" ? NaN : Number(v.replace(/,/g, "")));
+        }}
+        numeric
+        prefix={dollar ? "$" : undefined}
+        hint={hint}
+      />
+      {!!error && <Notice error>{error}</Notice>}
+    </View>
   );
 }
 export default function Builder() {
@@ -76,6 +79,9 @@ export default function Builder() {
         <Card>
           <Txt>No draft yet.</Txt>
           <Button onPress={() => store.start()}>Start a new plan</Button>
+          <Button secondary onPress={() => router.push("/plans")}>
+            Back to My plans
+          </Button>
         </Card>
       </Shell>
     );
@@ -94,7 +100,9 @@ export default function Builder() {
     const all = validate(s!);
     const required =
       step === 0
-        ? all.filter((e) => /age|household|name|near-term/.test(e))
+        ? all.filter((e) =>
+            /year-end age|household details|plan a name|near-term/.test(e),
+          )
         : step === 1
           ? all.filter((e) => /deduction|amount/.test(e))
           : step === 2
@@ -173,11 +181,13 @@ export default function Builder() {
               }
             </Txt>
           </View>
-          {errors.map((e) => (
-            <Notice key={e} error>
-              {e}
-            </Notice>
-          ))}
+          {errors
+            .filter((e) => step !== 0 || !e.includes("year-end age"))
+            .map((e) => (
+              <Notice key={e} error>
+                {e}
+              </Notice>
+            ))}
           {step === 0 && (
             <Card>
               <Field
@@ -214,8 +224,8 @@ export default function Builder() {
                 }
               />
               <Txt size={11} color={C.muted}>
-                Tax year 2026 · Other filing statuses are not supported in this
-                preview.
+                Tax year 2026 · Head of Household and Married filing separately
+                are not supported in this preview.
               </Txt>
               {s.people.map((p, i) => (
                 <View
@@ -231,7 +241,22 @@ export default function Builder() {
                     {p.name}
                   </Txt>
                   <NumberField
-                    label={`${p.name}: age at December 31, 2026`}
+                    label={
+                      i === 0
+                        ? "Your age (as of Dec 31, 2026)"
+                        : "Spouse's age (as of Dec 31, 2026)"
+                    }
+                    hint="Used for IRS catch-up limits (50+ for retirement plans, 55+ for HSAs)."
+                    error={
+                      errors.some((e) =>
+                        e.includes(`${p.name}: enter a year-end age`),
+                      ) &&
+                      (!Number.isInteger(p.age) || p.age < 18 || p.age > 100)
+                        ? i === 0
+                          ? "Enter your age as of Dec 31 (18–100)."
+                          : "Enter your spouse's age as of Dec 31 (18–100)."
+                        : undefined
+                    }
                     value={p.age || null}
                     dollar={false}
                     change={(age) => patchPerson(i, { age })}
@@ -249,13 +274,18 @@ export default function Builder() {
           {step === 1 && (
             <Card>
               <Notice>
-                Use annual gross wages before employee payroll deferrals.
+                Annual gross wages (before pre-tax 401(k)/HSA deductions).
                 Existing and committed contributions are entered separately.
               </Notice>
               {s.people.map((p, i) => (
                 <NumberField
                   key={p.id}
-                  label={`${p.name}: gross annual W-2 wages`}
+                  label={
+                    i === 0
+                      ? "Your annual gross wages (pre-tax)"
+                      : "Spouse's annual gross wages (pre-tax)"
+                  }
+                  hint={grossWagesHint}
                   value={p.wages}
                   change={(wages) => patchPerson(i, { wages })}
                 />
@@ -281,8 +311,18 @@ export default function Builder() {
                   change={(deduction) => patch({ deduction })}
                 />
               )}
+              {s.deduction !== null &&
+                Number.isFinite(s.deduction) &&
+                s.deduction < rules[s.filing].deduction && (
+                  <Notice>
+                    Your estimate is below the{" "}
+                    {money(rules[s.filing].deduction)} 2026 standard deduction.
+                    Most filers use the higher eligible deduction; confirm your
+                    situation before using this lower estimate.
+                  </Notice>
+                )}
               <Notice>
-                Complex income, credits, AMT and state taxes are outside this
+                {federalScope} Complex income and credits are outside this
                 model. If those affect your household, use this as a partial
                 planning illustration.
               </Notice>
@@ -307,12 +347,12 @@ export default function Builder() {
                           }),
                     })
                   }
-                  hint="Multiple simultaneous plans and 457(b) arrangements need manual review."
+                  hint="Governmental 457(b) plans have a separate deferral limit. This tool models one primary 401(k) or 403(b) per person; multiple plans need manual review."
                 />
                 {p.workplace && (
                   <>
                     <NumberField
-                      label="Employer match: employee salary percentage"
+                      label="Your contribution % needed for full employer match"
                       value={p.matchPercent}
                       dollar={false}
                       change={(matchPercent) =>
@@ -326,6 +366,15 @@ export default function Builder() {
                       value={p.matchRate}
                       change={(matchRate) => patchPerson(i, { matchRate })}
                     />
+                    <Txt size={12} weight="600">
+                      Employee contributions only — do not include employer
+                      match.
+                    </Txt>
+                    <Txt size={11} color={C.muted}>
+                      Employer 401(k) match does not count toward your employee
+                      deferral cap. Workplace limits apply individually to each
+                      spouse, not combined.
+                    </Txt>
                     <NumberField
                       label="Existing + committed pre-tax contributions"
                       value={p.pretaxExisting}
@@ -356,13 +405,14 @@ export default function Builder() {
                           onChange={(catchUp) => patchPerson(i, { catchUp })}
                         />
                         <NumberField
-                          label="2025 wages from this employer"
+                          label="2025 FICA wages from this employer"
                           value={p.priorWages}
                           change={(priorWages) =>
                             patchPerson(i, { priorWages })
                           }
-                          hint="Above $150,000 can require Roth catch-up treatment in 2026."
+                          hint="Use prior-year Social Security/FICA wages from the plan sponsor; confirm this amount with payroll."
                         />
+                        <Notice>{rothCatchUpNote}</Notice>
                       </>
                     )}
                     <Notice>
@@ -402,7 +452,7 @@ export default function Builder() {
                     label="Full-year HSA eligibility confirmed"
                     value={s.hsaEligible}
                     onChange={(hsaEligible) => patch({ hsaEligible })}
-                    hint="Eligible coverage all year, not enrolled in Medicare, no disqualifying coverage and not a tax dependent."
+                    hint="Confirm eligible HDHP coverage all year and no Medicare, general-purpose FSA, or non-HDHP secondary coverage. You must not be a tax dependent."
                   />
                   <NumberField
                     label="Employee HSA contributions already made or committed"
@@ -411,13 +461,15 @@ export default function Builder() {
                   />
                   <NumberField
                     label="Employer HSA contributions"
+                    hint="Employer HSA deposits count toward your annual IRS HSA limit, unlike employer 401(k) match under the employee deferral cap."
                     value={s.hsaEmployer}
                     change={(hsaEmployer) => patch({ hsaEmployer })}
                   />
                   <Notice>
                     Family coverage shares one base limit. Only the selected
                     owner’s age-55 catch-up is modeled. Spouse catch-ups and
-                    coverage changes need separate review.
+                    coverage changes need separate review. The $1,000 age-55+
+                    catch-up must be contributed to that spouse’s own HSA.
                   </Notice>
                 </>
               )}
@@ -434,7 +486,7 @@ export default function Builder() {
                   hint="Include contributions committed outside this budget; both types share one annual limit."
                 />
                 <Choices
-                  label="Traditional, SEP or SIMPLE IRA pre-tax balances?"
+                  label="Traditional, Rollover, SEP or SIMPLE IRA pre-tax balances?"
                   value={p.iraBalances}
                   options={[
                     { label: "None reported", value: "none" },
@@ -443,6 +495,13 @@ export default function Builder() {
                   ]}
                   onChange={(iraBalances) => patchPerson(i, { iraBalances })}
                 />
+                <Txt size={11} color={C.muted}>
+                  Include Traditional, Rollover, SEP, and SIMPLE IRAs; exclude
+                  401(k), 403(b), and Roth IRAs. Traditional and Roth
+                  contributions share one annual IRA cap. The pro-rata rule
+                  applies individually: one spouse’s pre-tax IRA does not affect
+                  the other spouse’s Backdoor Roth conversion.
+                </Txt>
                 <Notice>
                   Direct Roth eligibility is calculated after proposed
                   deductions. A backdoor IRA strategy is always conditional
@@ -454,10 +513,10 @@ export default function Builder() {
           {step === 5 && (
             <Card>
               <NumberField
-                label="Remaining annual investing budget"
+                label={remainingBudgetLabel}
                 value={s.budget}
                 change={(budget) => patch({ budget })}
-                hint="Contribution dollars available after existing and committed contributions. $1 pre-tax uses $1 of this budget. Zero is allowed."
+                hint={budgetHint}
               />
               <Choices
                 label="Expected retirement tax rate compared with today"
@@ -473,7 +532,7 @@ export default function Builder() {
                 label="Add an education savings goal"
                 value={s.education}
                 onChange={(education) => patch({ education })}
-                hint="A 529 goal comes after your selected brokerage target."
+                hint="Fund tax-advantaged retirement steps first, then your selected taxable brokerage target, then the 529 goal. 529 contributions are not federally tax-deductible; state tax benefits vary and are not modeled."
               />
               {s.education && (
                 <>
@@ -511,6 +570,10 @@ export default function Builder() {
                   ? "Personal plans require sign-in. Cloud uploading is a separate, explicit snapshot action in Settings."
                   : "Local preview: Supabase has not been configured. You can build a plan in this session; no account or financial data is sent to a backend."}
               </Notice>
+              <Txt color={C.muted} size={12}>
+                Clearing browser site data will remove local plans. Use Export
+                on the Checklist screen to keep a backup.
+              </Txt>
               <Txt color={C.muted} size={12}>
                 With device saving off, closing or refreshing the app clears
                 your draft. You can change your preference in Settings.
@@ -553,7 +616,33 @@ export default function Builder() {
                   edit: 2,
                 },
                 { label: "HSA coverage", value: s.hsa, edit: 3 },
-                { label: "Annual budget", value: money(s.budget), edit: 5 },
+                {
+                  label: "IRA history",
+                  value:
+                    money(s.people.reduce((sum, p) => sum + p.iraExisting, 0)) +
+                    " already made or committed",
+                  edit: 4,
+                },
+                {
+                  label: remainingBudgetLabel,
+                  value: money(s.budget),
+                  edit: 5,
+                },
+                {
+                  label: "Retirement tax outlook",
+                  value:
+                    s.preference === "lower"
+                      ? "Lower"
+                      : s.preference === "same"
+                        ? "Same or higher"
+                        : "Uncertain",
+                  edit: 5,
+                },
+                {
+                  label: "Saving preference",
+                  value: store.local ? "On this device" : "Session only",
+                  edit: 6,
+                },
               ].map((row) => (
                 <View
                   key={row.label}
@@ -577,8 +666,11 @@ export default function Builder() {
                 This preview applies Rao’s bracket-based ordering, with Roth IRA
                 before additional workplace funding in the lower and middle
                 brackets. All figures are estimates; conditional IRA dollars are
-                held for review.
+                held for review. {federalScope}
               </Notice>
+              {s.people.some((p) => p.workplace && p.age >= 50) && (
+                <Notice>{rothCatchUpNote}</Notice>
+              )}
               {validate(s).map((e) => (
                 <Notice key={e} error>
                   {e}
@@ -603,11 +695,7 @@ export default function Builder() {
               Back
             </Button>
             <Button onPress={step === 7 ? finish : next} icon="arrow">
-              {step === 7
-                ? supabase && !store.session
-                  ? "Sign in to build"
-                  : "Build my ladder"
-                : "Continue"}
+              {step === 7 ? "Save & view my plan" : "Continue"}
             </Button>
           </View>
         </View>

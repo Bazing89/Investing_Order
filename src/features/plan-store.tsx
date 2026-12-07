@@ -31,6 +31,7 @@ type Store = Data & {
   status: string;
   local: boolean;
   session: Session | null;
+  authReady: boolean;
   recoverySession: boolean;
   active: Scenario;
   cloud: boolean;
@@ -65,6 +66,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
   const cloudRevision = useRef(0),
     accountId = useRef<string | null>(null);
   const [recoverySession, setRecoverySession] = useState(false);
+  const [authReady, setAuthReady] = useState(!supabase);
   async function restore() {
     try {
       const raw = await storageTask(() => AsyncStorage.getItem(KEY));
@@ -87,6 +89,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     void Promise.resolve().then(restore);
     const listener = supabase?.auth.onAuthStateChange((_e, next) => {
       setSession(next);
+      setAuthReady(true);
       if (_e === "PASSWORD_RECOVERY") setRecoverySession(true);
       if (!next) setRecoverySession(false);
       if (
@@ -193,6 +196,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     error,
     status,
     session,
+    authReady,
     recoverySession,
     active:
       data.plans.find((p) => p.id === data.activeId) ??
@@ -282,10 +286,15 @@ export function PlanProvider({ children }: { children: ReactNode }) {
               id: s.sample ? freshScenario().id : s.id,
               sample: false,
               name: s.sample ? `${s.name} · my plan` : s.name,
+              updatedAt: new Date().toISOString(),
             }
           : freshScenario(),
       })),
-    updateDraft: (s) => setData((d) => ({ ...d, draft: s })),
+    updateDraft: (s) =>
+      setData((d) => ({
+        ...d,
+        draft: { ...s, updatedAt: new Date().toISOString() },
+      })),
     clearDraft: () => setData((d) => ({ ...d, draft: null })),
     toggle: (id) =>
       setData((d) => ({ ...d, checks: { ...d.checks, [id]: !d.checks[id] } })),

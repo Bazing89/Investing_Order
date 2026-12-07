@@ -25,6 +25,76 @@ export default function Home() {
     wide = useWide();
   const filled = r.allocations.filter((a) => a.amount > 0),
     next = r.next;
+  const inputsSummary = (
+    <Card style={{ gap: 16 }}>
+      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        <Txt size={15} weight="500">
+          Your plan inputs
+        </Txt>
+        <Icon name="plans" size={19} />
+      </View>
+      {[
+        {
+          label: "Household",
+          value:
+            s.filing === "single" ? "Single filer" : "Married filing jointly",
+        },
+        {
+          label: "Annual income",
+          value: money(
+            s.people.reduce((sum, p) => sum + p.wages, 0) + s.otherIncome,
+          ),
+        },
+        {
+          label: "Retirement tax outlook",
+          value:
+            s.preference === "lower"
+              ? "Lower than today"
+              : s.preference === "same"
+                ? "Same or higher"
+                : "Uncertain",
+        },
+        {
+          label: "Saving mode",
+          value: store.local ? "On this device" : "This session",
+        },
+      ].map((item) => (
+        <View
+          key={item.label}
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            gap: 12,
+          }}
+        >
+          <Txt size={11} color={C.muted} style={{ flex: 1 }}>
+            {item.label}
+          </Txt>
+          <Txt size={11} style={{ flex: 1, textAlign: "right" }}>
+            {item.value}
+          </Txt>
+        </View>
+      ))}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Adjust your plan inputs"
+        onPress={() => {
+          store.start(s);
+          router.push("/plans/builder");
+        }}
+        style={{
+          minHeight: 44,
+          paddingTop: 10,
+          borderTopWidth: 1,
+          borderColor: C.line,
+        }}
+      >
+        <Txt size={11} color={C.green}>
+          Adjust your inputs →
+        </Txt>
+      </Pressable>
+    </Card>
+  );
   function build() {
     store.start();
     router.push("/plans/builder");
@@ -38,6 +108,7 @@ export default function Home() {
         <View
           style={{
             flexDirection: "row",
+            flexWrap: "wrap",
             gap: 10,
             alignItems: "center",
             paddingBottom: 15,
@@ -46,16 +117,21 @@ export default function Home() {
           }}
         >
           <Badge>EXPLORE MODE</Badge>
-          <Txt size={11} color={C.muted} style={{ flex: 1 }}>
+          <Txt
+            size={12}
+            color={C.muted}
+            style={{ flex: 1, minWidth: wide ? undefined : 190 }}
+          >
             You’re viewing a fictional example. Make a plan that’s yours.
           </Txt>
           <Pressable onPress={build} accessibilityRole="button">
             <Txt size={11} color={C.green}>
-              Create my plan ↗
+              Create my plan
             </Txt>
           </Pressable>
         </View>
       )}
+      {!wide && inputsSummary}
       <View style={{ flexDirection: wide ? "row" : "column", gap: 28 }}>
         <View style={{ flex: 1.8, gap: 22 }}>
           <View style={{ gap: 6 }}>
@@ -63,21 +139,21 @@ export default function Home() {
               style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
             >
               <Txt size={13} color={C.muted}>
-                Your annual investing budget
+                Remaining 2026 investing budget
               </Txt>
               <Icon name="info" size={13} />
             </View>
             <Txt
-              size={wide ? 58 : 48}
-              weight="400"
+              variant="hero"
+              weight="700"
               style={{
-                letterSpacing: -2.7,
-                lineHeight: wide ? 70 : 60,
+                letterSpacing: -1.08,
+                lineHeight: 48,
                 fontVariant: ["tabular-nums"],
               }}
             >
               {money(Math.floor(s.budget))}
-              <Txt size={wide ? 40 : 30} color="#566052">{`.${Math.round(
+              <Txt size={28} color={C.muted}>{`.${Math.round(
                 (s.budget % 1) * 100,
               )
                 .toString()
@@ -123,12 +199,14 @@ export default function Home() {
                           ? "Roth"
                           : kind === "review"
                             ? "IRA review"
-                            : "Brokerage"}
+                            : kind === "education"
+                              ? "Education / 529"
+                              : "Taxable brokerage"}
                   </Txt>
                 </View>
               ))}
             </View>
-            <Txt size={9} color="#697669">
+            <Txt size={9} color={C.muted}>
               Cumulative allocation by account priority · not investment
               performance
             </Txt>
@@ -150,56 +228,69 @@ export default function Home() {
               }}
               icon="arrow"
             >
-              {s.sample ? "Build my own plan" : "View my plan"}
+              {s.sample ? "Create my plan" : "View my plan"}
             </Button>
             <Button secondary onPress={() => router.push("/plans/compare")}>
               Compare scenarios
             </Button>
           </View>
         </View>
-        <Card
-          style={{
-            flex: wide ? 1 : undefined,
-            backgroundColor: "#151C10",
-            borderColor: "#34432A",
-            padding: 25,
-          }}
-        >
-          <View
-            style={{ flexDirection: "row", justifyContent: "space-between" }}
+        <View style={{ flex: wide ? 1 : undefined, gap: 20 }}>
+          {wide && inputsSummary}
+          <Card
+            style={{
+              backgroundColor: C.surface,
+              borderColor: C.line,
+              padding: 25,
+            }}
           >
-            <Badge>YOUR NEXT MOVE</Badge>
-            <Icon name="up" color={C.green} size={22} />
-          </View>
-          <View style={{ gap: 8, paddingTop: 11 }}>
-            <Txt size={25} weight="500" style={{ letterSpacing: -0.7 }}>
-              {next ? next.title : "Every dollar has\na destination."}
-            </Txt>
-            <Txt size={12} color="#AFBAA5">
-              {next
-                ? `${money(next.capacity - next.amount)} of capacity remains in this step. Your next available dollar can start here.`
-                : "Your budget is allocated across your priorities. Review each step before making contributions."}
-            </Txt>
-          </View>
-          <View
-            style={{ height: 1, backgroundColor: "#34432A", marginVertical: 4 }}
-          />
-          <View style={{ flexDirection: "row", gap: 10, alignItems: "center" }}>
-            <Icon name="shield" color={C.green} size={18} />
-            <Txt size={11} color="#AFBAA5" style={{ flex: 1 }}>
-              The order matters. Your tax bracket helps shape it.
-            </Txt>
-          </View>
-          <Button
-            secondary
-            onPress={() => router.push("/plans/ladder")}
-            icon="arrow"
-            small
-          >
-            See the reasoning
-          </Button>
-        </Card>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
+            >
+              <Badge>YOUR NEXT MOVE</Badge>
+              <Icon name="up" color={C.green} size={22} />
+            </View>
+            <View style={{ gap: 8, paddingTop: 11 }}>
+              <Txt size={25} weight="500" style={{ letterSpacing: -0.7 }}>
+                {next ? next.title : "Every dollar has\na destination."}
+              </Txt>
+              <Txt size={12} color={C.muted}>
+                {next
+                  ? `${money(next.capacity - next.amount)} of capacity remains in this step. Your next available dollar can start here.`
+                  : "Your budget is allocated across your priorities. Review each step before making contributions."}
+              </Txt>
+            </View>
+            <View
+              style={{
+                height: 1,
+                backgroundColor: C.line,
+                marginVertical: 4,
+              }}
+            />
+            <View
+              style={{ flexDirection: "row", gap: 10, alignItems: "center" }}
+            >
+              <Icon name="shield" color={C.green} size={18} />
+              <Txt size={11} color={C.muted} style={{ flex: 1 }}>
+                The order matters. Your tax bracket helps shape it.
+              </Txt>
+            </View>
+            <Button
+              secondary
+              onPress={() => router.push("/plans/ladder")}
+              icon="arrow"
+              small
+            >
+              See the reasoning
+            </Button>
+          </Card>
+        </View>
       </View>
+      <Txt size={11} color={C.muted}>
+        Budget and allocations cover only your future contributions for 2026.
+        Existing or committed contributions, employer match, and employer HSA
+        deposits are excluded.
+      </Txt>
       <View style={{ flexDirection: wide ? "row" : "column", gap: 13 }}>
         {[
           {
@@ -217,10 +308,25 @@ export default function Home() {
             icon: "layers",
           },
           {
-            label: "Roth + HSA contributions",
-            value: money(r.rothHsa),
-            sub: "Planned dollars with tax advantages",
+            label: "Roth",
+            value: money(
+              r.allocations
+                .filter((a) => a.kind === "roth")
+                .reduce((sum, a) => sum + a.amount, 0),
+            ),
+            sub: "After-tax contributions",
             color: C.text,
+            icon: "shield",
+          },
+          {
+            label: "HSA",
+            value: money(
+              r.allocations
+                .filter((a) => a.kind === "hsa")
+                .reduce((sum, a) => sum + a.amount, 0),
+            ),
+            sub: "Pre-tax contributions; qualified medical withdrawals are tax-free",
+            color: C.teal,
             icon: "shield",
           },
         ].map((item) => (
@@ -255,12 +361,13 @@ export default function Home() {
             action={
               <Link href="/plans/ladder">
                 <Txt size={11} color={C.green}>
-                  View full plan ↗
+                  View full investment ladder →
                 </Txt>
               </Link>
             }
           />
           <Ladder
+            joint={s.filing === "joint"}
             result={{
               ...r,
               allocations: r.allocations.slice(0, 4),
@@ -269,69 +376,6 @@ export default function Home() {
           />
         </View>
         <View style={{ flex: wide ? 1 : undefined, gap: 20 }}>
-          <Card style={{ gap: 16 }}>
-            <View
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
-            >
-              <Txt size={15} weight="500">
-                The plan behind the numbers
-              </Txt>
-              <Icon name="plans" size={19} />
-            </View>
-            {[
-              {
-                label: "Household",
-                value:
-                  s.filing === "single"
-                    ? "Single filer"
-                    : "Married filing jointly",
-              },
-              {
-                label: "Annual income",
-                value: money(
-                  s.people.reduce((sum, p) => sum + p.wages, 0) + s.otherIncome,
-                ),
-              },
-              {
-                label: "Retirement tax outlook",
-                value:
-                  s.preference === "lower"
-                    ? "Lower than today"
-                    : s.preference === "same"
-                      ? "Same or higher"
-                      : "Uncertain",
-              },
-              {
-                label: "Saving mode",
-                value: store.local ? "On this device" : "This session",
-              },
-            ].map((item) => (
-              <View
-                key={item.label}
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  gap: 12,
-                }}
-              >
-                <Txt size={11} color={C.muted}>
-                  {item.label}
-                </Txt>
-                <Txt size={11}>{item.value}</Txt>
-              </View>
-            ))}
-            <Pressable
-              onPress={() => {
-                store.start(s);
-                router.push("/plans/builder");
-              }}
-              style={{ paddingTop: 10, borderTopWidth: 1, borderColor: C.line }}
-            >
-              <Txt size={11} color={C.green}>
-                Adjust your inputs →
-              </Txt>
-            </Pressable>
-          </Card>
           <Notice>
             These are planning estimates, not executed contributions. Check
             eligibility, payroll timing and your full tax picture before acting.

@@ -13,14 +13,20 @@ import {
   Field,
 } from "@/components/investing/ui";
 import { usePlans } from "@/features/plan-store";
+import { useRole } from "@/features/role-provider";
 import { supabase } from "@/lib/supabase";
+import appConfig from "../../app.json";
+import { rules } from "@/domain/allocation/engine";
 export default function Settings() {
+  const access = useRole();
   const store = usePlans(),
     [confirm, setConfirm] = useState(false),
     [cloudPreview, setCloudPreview] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [deleteText, setDeleteText] = useState("");
+  const storedPlans = store.local ? store.plans.length : 0;
+  const storedDrafts = store.local && store.draft ? 1 : 0;
   async function deleteCloud() {
     if (!supabase || !store.session) return;
     setBusy(true);
@@ -47,13 +53,38 @@ export default function Settings() {
         <Txt size={22}>
           {store.session?.user.email ?? "Make yourself at home."}
         </Txt>
+        {store.session && (
+          <Badge>
+            {access.loading
+              ? "Checking role…"
+              : access.isAdmin
+                ? "ADMIN"
+                : "MEMBER"}
+          </Badge>
+        )}
+        {access.isAdmin && (
+          <Button onPress={() => router.push("/admin")}>Admin console</Button>
+        )}
+        {store.session && (
+          <Button
+            secondary
+            disabled={access.loading}
+            onPress={() => void access.refresh()}
+          >
+            Refresh account role
+          </Button>
+        )}
+        {!!access.error && <Notice error>{access.error}</Notice>}
         <Txt size={12} color={C.muted}>
           {supabase
             ? store.session
               ? "Signed in. Account authentication is saved separately from your financial-data saving preference."
               : "Sign in to use your account. Financial data is not uploaded during sign-in."
-            : "You’re using the local app preview. Connect Supabase to enable registration, email verification and cloud snapshots."}
+            : "You can explore examples and create a plan without an account. Account and cloud features are not enabled in this preview."}
         </Txt>
+        {!supabase && (
+          <Badge color={C.muted}>Cloud sync not enabled in this preview</Badge>
+        )}
         {store.session ? (
           <Button
             secondary
@@ -78,6 +109,11 @@ export default function Settings() {
       </Card>
       <Card>
         <Txt size={21}>Data & saving</Txt>
+        <Txt size={12} color={C.muted}>
+          Stored on this device: {storedPlans} plan(s), {storedDrafts} draft(s).
+          Current workspace: {store.plans.length} plan(s), {store.draft ? 1 : 0}{" "}
+          draft(s).
+        </Txt>
         <Toggle
           label="Save on this device"
           value={store.local}
@@ -86,6 +122,10 @@ export default function Settings() {
           }}
           hint="Keeps plans, drafts and checklist progress after the app closes. Storage is not encrypted by the app."
         />
+        <Txt size={11} color={C.muted}>
+          Clearing browser site data removes local plans. Use Export on the
+          Checklist screen to keep a backup.
+        </Txt>
         <Txt size={12} color={C.green}>
           {store.status}
         </Txt>
@@ -175,14 +215,19 @@ export default function Settings() {
         {confirm ? (
           <>
             <Notice>
-              This clears all personal inputs from the current session and this
-              device. Export anything you need first.
+              This removes {store.plans.length} plan(s),{" "}
+              {store.draft ? "the active draft" : "no active draft"}, and{" "}
+              {Object.values(store.checks).filter(Boolean).length} review
+              checkmark(s) from this workspace. It also clears stored plans and
+              the device-saving preference on this browser/device. Your account
+              and cloud snapshots are kept. Export anything you need first.
             </Notice>
             <View style={{ flexDirection: "row", gap: 10 }}>
               <Button secondary onPress={() => setConfirm(false)}>
-                Cancel
+                Keep data
               </Button>
               <Button
+                destructive
                 onPress={async () => {
                   await store.clear();
                   setConfirm(false);
@@ -218,7 +263,8 @@ export default function Settings() {
       <Card>
         <Txt size={20}>About Investing Order</Txt>
         <Txt size={12} color={C.muted}>
-          By Rao’s Rendezvous · Version 1.0 preview
+          By Rao’s Rendezvous · App version {appConfig.expo.version} preview ·
+          Tax-rule year {rules.year}
         </Txt>
         <Txt size={12} color={C.muted}>
           Built for education and annual planning. No banking connections,

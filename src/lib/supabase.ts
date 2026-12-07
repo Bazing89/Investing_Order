@@ -2,7 +2,10 @@ import "react-native-url-polyfill/auto";
 import { createClient } from "@supabase/supabase-js";
 import { authStorage } from "./auth-storage";
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+// Prefer the publishable key; retain the legacy variable for existing installations.
+const key =
+  process.env.EXPO_PUBLIC_SUPABASE_KEY ||
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 // Authentication persistence is separate from optional financial-data storage.
 export const supabase =
   url && key

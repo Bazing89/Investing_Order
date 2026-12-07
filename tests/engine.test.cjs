@@ -238,14 +238,25 @@ test("exports reconcile budget rows and escape HTML and spreadsheet formulas", (
     const { csv, checklistHtml } = require("../src/lib/export-content.ts");
     const s = copy(presets[0]);
     s.name = "=1+1<script>alert(1)</script>";
-    const output = csv(s),
-      html = checklistHtml(s),
+    const exportedAt = new Date("2026-12-04T15:30:00.000Z");
+    const output = csv(s, exportedAt),
+      html = checklistHtml(s, exportedAt),
       r = calculate(s);
     assert.ok(output.includes("'=1+1"));
     assert.ok(output.includes(String(r.budget)));
     assert.ok(html.includes("&lt;script&gt;"));
     assert.ok(!html.includes("<script>"));
     assert.ok(output.includes("2026.1-preview"));
+    assert.ok(output.includes('"Tax Year","2026"'));
+    assert.ok(output.includes('"Export Date","2026-12-04T15:30:00.000Z"'));
+    assert.ok(html.includes("Tax Year: 2026"));
+    assert.ok(html.includes("Export Date: 2026-12-04T15:30:00.000Z"));
+    assert.ok(output.includes("Remaining 2026 investing budget"));
+    assert.ok(html.includes("Remaining 2026 investing budget"));
+    assert.ok(output.includes("Educational"));
+    assert.ok(html.includes("Educational use only"));
+    assert.ok(output.includes("Annual gross wages before payroll deductions"));
+    assert.ok(!html.includes("NaN"));
   } finally {
     Module._resolveFilename = original;
   }

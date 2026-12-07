@@ -10,26 +10,15 @@ import {
   useWindowDimensions,
 } from "react-native";
 import Svg, { Path, Circle, Rect, Line } from "react-native-svg";
-export const C = {
-  bg: "#090B0A",
-  surface: "#111512",
-  raised: "#191E1A",
-  line: "#293029",
-  text: "#F1F4EF",
-  muted: "#929D93",
-  green: "#C3F85C",
-  teal: "#72D6BA",
-  blue: "#9AB6E7",
-  purple: "#C8AEF2",
-  amber: "#ECC885",
-};
+import { dayTheme, investingColors, readableAccent } from "@/constants/theme";
+export const C = investingColors;
 export const kindColor = {
-  roth: C.green,
-  pretax: C.blue,
-  hsa: C.teal,
-  brokerage: "#A3AEA4",
-  education: C.purple,
-  review: C.amber,
+  pretax: dayTheme.colors.buckets.preTax,
+  hsa: dayTheme.colors.buckets.hsa,
+  roth: dayTheme.colors.buckets.roth,
+  brokerage: dayTheme.colors.buckets.brokerage,
+  education: dayTheme.colors.buckets.education,
+  review: dayTheme.colors.warningText,
 };
 export function Txt({
   children,
@@ -37,21 +26,65 @@ export function Txt({
   color = C.text,
   weight = "400",
   style,
+  variant,
 }: {
   children: ReactNode;
+  variant?: "heading" | "section" | "numeric" | "hero";
   size?: number;
   color?: string;
   weight?: TextStyle["fontWeight"];
   style?: TextStyle;
 }) {
+  const plain = Array.isArray(children)
+    ? children
+        .filter((v) => typeof v === "string" || typeof v === "number")
+        .join("")
+    : String(children ?? "");
+  const numeric =
+    variant === "numeric" ||
+    variant === "hero" ||
+    typeof children === "number" ||
+    /^[\s$€£+\-–→0-9.,%]+$/.test(plain);
+  const heading =
+    variant === "heading" || variant === "section" || (!numeric && size >= 18);
+  const fontSize =
+    variant === "hero"
+      ? dayTheme.type.hero
+      : variant === "heading"
+        ? dayTheme.type.title
+        : variant === "section"
+          ? dayTheme.type.section
+          : Math.max(
+              12,
+              Math.min(
+                size,
+                numeric ? 36 : heading ? (size >= 28 ? 24 : 18) : 16,
+              ),
+            );
+  const fontFamily = heading
+    ? variant === "heading" || weight === "700"
+      ? dayTheme.fonts.heading
+      : dayTheme.fonts.subheading
+    : numeric
+      ? weight === "700" || variant === "hero"
+        ? dayTheme.fonts.bold
+        : dayTheme.fonts.numeric
+      : weight === "700"
+        ? dayTheme.fonts.bold
+        : weight === "600"
+          ? dayTheme.fonts.numeric
+          : weight === "500"
+            ? dayTheme.fonts.label
+            : dayTheme.fonts.body;
   return (
     <Text
       selectable
       style={{
-        fontSize: size,
-        lineHeight: size * 1.45,
-        color,
-        fontWeight: weight,
+        fontSize,
+        lineHeight: fontSize * 1.5,
+        fontFamily,
+        fontVariant: ["tabular-nums"],
+        color: readableAccent(color),
         ...style,
       }}
     >
@@ -114,6 +147,7 @@ export function Button({
   icon,
   disabled = false,
   small = false,
+  destructive = false,
 }: {
   children: ReactNode;
   onPress: () => void;
@@ -121,11 +155,13 @@ export function Button({
   icon?: string;
   disabled?: boolean;
   small?: boolean;
+  destructive?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
+      accessibilityState={{ disabled }}
       onPress={onPress}
       style={({ pressed, hovered }) => ({
         minHeight: small ? 40 : 49,
@@ -136,21 +172,35 @@ export function Button({
           ? hovered
             ? C.raised
             : "transparent"
-          : C.green,
-        borderWidth: secondary ? 1 : 0,
+          : disabled
+            ? C.raised
+            : destructive
+              ? C.dangerSoft
+              : hovered
+                ? C.brandHover
+                : C.brand,
+        borderWidth: 1,
         borderColor: C.line,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
         gap: 10,
-        opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
+        opacity: pressed && !disabled ? 0.75 : 1,
       })}
     >
-      <Txt size={13} weight="600" color={secondary ? C.text : C.bg}>
+      <Txt
+        size={14}
+        weight="600"
+        color={disabled ? C.muted : destructive ? C.danger : C.text}
+      >
         {children}
       </Txt>
       {!!icon && (
-        <Icon name={icon} size={17} color={secondary ? C.text : C.bg} />
+        <Icon
+          name={icon}
+          size={17}
+          color={disabled ? C.muted : destructive ? C.danger : C.text}
+        />
       )}
     </Pressable>
   );
@@ -165,7 +215,7 @@ export function Card({
   return (
     <View
       style={{
-        backgroundColor: C.surface,
+        backgroundColor: C.bg,
         borderWidth: 1,
         borderColor: C.line,
         borderRadius: 16,
@@ -191,7 +241,9 @@ export function Badge({
         paddingHorizontal: 9,
         paddingVertical: 4,
         borderRadius: 6,
-        backgroundColor: `${color}12`,
+        backgroundColor: C.bg,
+        borderWidth: 1,
+        borderColor: C.line,
         alignSelf: "flex-start",
       }}
     >
@@ -220,7 +272,7 @@ export function SectionTitle({
       }}
     >
       <View style={{ flex: 1, gap: 5 }}>
-        <Txt size={22} weight="500" style={{ letterSpacing: -0.6 }}>
+        <Txt variant="section" weight="600">
           {title}
         </Txt>
         {!!subtitle && (
@@ -236,25 +288,28 @@ export function SectionTitle({
 export function Notice({
   children,
   error = false,
+  compact = false,
 }: {
   children: ReactNode;
   error?: boolean;
+  compact?: boolean;
 }) {
   return (
     <View
       accessibilityRole={error ? "alert" : undefined}
       style={{
-        padding: 16,
+        padding: compact ? 10 : 16,
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: error ? "#785344" : C.line,
+        borderColor: error ? C.danger : C.infoBorder,
+        backgroundColor: error ? C.dangerSoft : C.infoSoft,
         flexDirection: "row",
         gap: 10,
       }}
     >
-      <Icon name="info" size={18} color={error ? C.amber : C.muted} />
+      <Icon name="info" size={18} color={error ? C.danger : C.blue} />
       <View style={{ flex: 1 }}>
-        <Txt size={12} color={error ? C.amber : C.muted}>
+        <Txt size={12} color={error ? C.danger : C.blue}>
           {children}
         </Txt>
       </View>
@@ -263,6 +318,7 @@ export function Notice({
 }
 export function Field({
   label,
+  editable = true,
   value,
   onChange,
   hint,
@@ -270,8 +326,10 @@ export function Field({
   secure = false,
   prefix,
   autoComplete,
+  compact = false,
 }: {
   label: string;
+  editable?: boolean;
   value: string;
   onChange: (v: string) => void;
   hint?: string;
@@ -279,10 +337,11 @@ export function Field({
   secure?: boolean;
   prefix?: string;
   autoComplete?: "email" | "current-password" | "new-password";
+  compact?: boolean;
 }) {
   return (
-    <View style={{ gap: 8 }}>
-      <Txt size={13} weight="500">
+    <View style={{ gap: compact ? 4 : 8 }}>
+      <Txt size={14} weight="500">
         {label}
       </Txt>
       <View
@@ -292,12 +351,13 @@ export function Field({
           paddingHorizontal: 15,
           borderRadius: 9,
           borderWidth: 1,
-          borderColor: C.line,
+          borderColor: C.muted,
           backgroundColor: C.bg,
         }}
       >
         {!!prefix && <Txt color={C.muted}>{prefix}</Txt>}
         <TextInput
+          editable={editable}
           accessibilityLabel={label}
           value={value}
           onChangeText={onChange}
@@ -315,9 +375,11 @@ export function Field({
           style={{
             flex: 1,
             color: C.text,
-            padding: 14,
-            fontSize: 16,
-            minHeight: 49,
+            padding: compact ? 10 : 14,
+            fontSize: 15,
+            fontFamily: numeric ? dayTheme.fonts.numeric : dayTheme.fonts.body,
+            fontVariant: ["tabular-nums"],
+            minHeight: compact ? 44 : 49,
           }}
         />
       </View>
@@ -356,12 +418,12 @@ export function Choices<T extends string>({
               paddingHorizontal: 15,
               paddingVertical: 12,
               borderRadius: 8,
-              backgroundColor: value === o.value ? "#26341B" : C.bg,
+              backgroundColor: value === o.value ? C.brandSoft : C.bg,
               borderWidth: 1,
               borderColor: value === o.value ? C.green : C.line,
             }}
           >
-            <Txt size={12} color={value === o.value ? C.green : C.muted}>
+            <Txt size={12} color={value === o.value ? C.text : C.muted}>
               {o.label}
             </Txt>
           </Pressable>
@@ -384,8 +446,8 @@ export function Toggle({
   return (
     <View style={{ gap: 8 }}>
       <Host
-        colorScheme="dark"
-        seedColor={C.green}
+        colorScheme="light"
+        seedColor={C.brand}
         matchContents={{ vertical: true }}
         style={{ width: "100%", minHeight: 44 }}
       >

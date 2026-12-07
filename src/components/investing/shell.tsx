@@ -1,12 +1,19 @@
 import { Link, usePathname, router } from "expo-router";
-import { type ReactNode } from "react";
+import { type ReactNode, type Ref, type ElementRef } from "react";
 import { View, ScrollView, Pressable, ActivityIndicator } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { C, Txt, Icon, Button, Notice, useWide } from "./ui";
 import { usePlans } from "@/features/plan-store";
+import { federalScope } from "@/constants/planning";
 const nav = [
   { label: "Overview", mobile: "Home", href: "/", icon: "home" },
   { label: "My plans", mobile: "Plans", href: "/plans", icon: "plans" },
+  {
+    label: "Insurance review",
+    mobile: "Insurance",
+    href: "/insurance",
+    icon: "shield",
+  },
   { label: "Learn", mobile: "Learn", href: "/learn", icon: "learn" },
   {
     label: "Settings",
@@ -20,11 +27,13 @@ export function Shell({
   title,
   subtitle,
   action,
+  scrollRef,
 }: {
   children: ReactNode;
   title: string;
   subtitle?: string;
   action?: ReactNode;
+  scrollRef?: Ref<ElementRef<typeof ScrollView>>;
 }) {
   const wide = useWide(),
     pathname = usePathname(),
@@ -40,14 +49,18 @@ export function Shell({
       }}
     >
       {wide && (
-        <View
+        <ScrollView
           style={{
             width: 232,
+            flexGrow: 0,
             borderRightWidth: 1,
             borderColor: C.line,
+          }}
+          contentContainerStyle={{
+            flexGrow: 1,
             padding: 28,
-            paddingTop: 39,
-            gap: 48,
+            paddingTop: 28,
+            gap: 24,
           }}
         >
           <Link href="/" accessibilityLabel="Investing Order home">
@@ -57,11 +70,11 @@ export function Shell({
               <View style={{ transform: [{ rotate: "-15deg" }] }}>
                 <Icon name="layers" color={C.green} size={31} />
               </View>
-              <View>
+              <View style={{ flex: 1, minWidth: 0 }}>
                 <Txt weight="600" size={19} style={{ letterSpacing: -0.8 }}>
                   investing order<Txt color={C.green}>.</Txt>
                 </Txt>
-                <Txt size={9} color={C.muted} style={{ letterSpacing: 1.3 }}>
+                <Txt size={9} color={C.muted} style={{ letterSpacing: 0 }}>
                   BY RAO’S RENDEZVOUS
                 </Txt>
               </View>
@@ -83,7 +96,7 @@ export function Shell({
                       alignItems: "center",
                       borderRadius: 8,
                       backgroundColor: selected
-                        ? "#1B2514"
+                        ? C.brandSoft
                         : hovered
                           ? C.surface
                           : "transparent",
@@ -91,12 +104,12 @@ export function Shell({
                   >
                     <Icon
                       name={item.icon}
-                      color={selected ? C.green : C.muted}
+                      color={selected ? C.text : C.muted}
                     />
                     <Txt
                       size={13}
                       weight={selected ? "600" : "400"}
-                      color={selected ? C.green : C.muted}
+                      color={selected ? C.text : C.muted}
                     >
                       {item.label}
                     </Txt>
@@ -109,7 +122,9 @@ export function Shell({
             style={{
               gap: 15,
               padding: 17,
-              backgroundColor: C.surface,
+              backgroundColor: C.bg,
+              borderWidth: 1,
+              borderColor: C.line,
               borderRadius: 10,
             }}
           >
@@ -143,13 +158,13 @@ export function Shell({
                 style={{
                   width: 33,
                   height: 33,
-                  backgroundColor: "#283222",
+                  backgroundColor: C.surface,
                   borderRadius: 30,
                   justifyContent: "center",
                   alignItems: "center",
                 }}
               >
-                <Txt color={C.green} size={12}>
+                <Txt color={C.text} size={12}>
                   IO
                 </Txt>
               </View>
@@ -163,10 +178,11 @@ export function Shell({
               </View>
             </Pressable>
           </View>
-        </View>
+        </ScrollView>
       )}
       <View style={{ flex: 1 }}>
         <ScrollView
+          ref={scrollRef}
           keyboardShouldPersistTaps="handled"
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={{
@@ -203,9 +219,9 @@ export function Shell({
           >
             <View style={{ gap: 5, flex: 1 }}>
               <Txt
-                size={wide ? 28 : 25}
-                weight="500"
-                style={{ letterSpacing: -0.9 }}
+                variant="heading"
+                weight="700"
+                style={{ letterSpacing: -0.48 }}
               >
                 {title}
               </Txt>
@@ -229,7 +245,7 @@ export function Shell({
                   }}
                 >
                   <Icon name="clock" size={14} />
-                  <Txt size={11}>Tax year 2026</Txt>
+                  <Txt size={11}>2026 IRS limits</Txt>
                   <Icon name="down" size={12} />
                 </View>
               ))}
@@ -262,8 +278,8 @@ export function Shell({
               Built for clarity. Designed for your next move.
             </Txt>
             <Txt size={10} color={C.muted}>
-              Educational planning only · Federal ordinary income model · Rules
-              2026.1-preview · Independent tax review pending
+              {federalScope} Rules 2026.1-preview · Independent tax review
+              pending
             </Txt>
           </View>
         </ScrollView>
@@ -300,9 +316,9 @@ export function Shell({
                   >
                     <Icon
                       name={item.icon}
-                      color={selected ? C.green : C.muted}
+                      color={selected ? C.text : C.muted}
                     />
-                    <Txt size={10} color={selected ? C.green : C.muted}>
+                    <Txt size={10} color={selected ? C.text : C.muted}>
                       {item.mobile}
                     </Txt>
                   </Pressable>

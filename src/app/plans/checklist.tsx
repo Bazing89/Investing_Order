@@ -44,6 +44,10 @@ export default function Checklist() {
         </Button>
       }
     >
+      <Notice>
+        Checkmarks are for your personal tracking only—Investing Order does not
+        connect to your brokerage or move money.
+      </Notice>
       <Card>
         <Badge>{s.sample ? "FICTIONAL EXAMPLE" : s.name.toUpperCase()}</Badge>
         <Txt size={28}>
@@ -119,14 +123,19 @@ export default function Checklist() {
         <Txt size={22}>Take the plan with you.</Txt>
         <Txt size={12} color={C.muted}>
           Your export includes amounts, assumptions, conditional steps and
-          sources. Files contain financial information.
+          sources. Exports contain your entered income and plan details—store
+          them securely.
         </Txt>
         <Button secondary onPress={() => setPreview(!preview)}>
           {preview ? "Close export preview" : "Preview export"}
         </Button>
         {preview && (
           <View style={{ gap: 13 }}>
-            <Txt size={16}>{s.name} · 2026</Txt>
+            <Txt size={16}>{s.name} · Tax Year: 2026</Txt>
+            <Txt size={11} color={C.muted}>
+              The downloaded export includes its export date and educational-use
+              disclaimer.
+            </Txt>
             {rows.map((a) => (
               <Txt size={12} key={a.id}>
                 □ {a.owner} · {a.title}: {money(a.amount)}

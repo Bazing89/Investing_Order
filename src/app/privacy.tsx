@@ -1,11 +1,18 @@
 import { Shell } from "@/components/investing/shell";
 import { Card, Txt, Notice } from "@/components/investing/ui";
+import { ExternalLink } from "@/components/external-link";
 export default function Privacy() {
+  const privacyContact = (
+    process.env.EXPO_PUBLIC_PRIVACY_CONTACT || "tygrao@gmail.com"
+  ).trim();
+  const hasContact =
+    !!privacyContact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(privacyContact);
   return (
     <Shell
       title="Your information, with intention."
       subtitle="Preview scope and data practices"
     >
+      <Txt size={12}>Last updated: December 4, 2026</Txt>
       <Card>
         <Txt size={22}>Educational scope</Txt>
         <Txt>
@@ -14,7 +21,7 @@ export default function Privacy() {
           eligibility with a financial provider. Estimates require independent
           review before use.
         </Txt>
-        <Txt size={22}>Where your data goes</Txt>
+        <Txt size={22}>On-device only</Txt>
         <Txt>
           Calculations run on this device. With device saving off, financial
           values remain in memory for this session. Opting into device saving
@@ -22,6 +29,7 @@ export default function Privacy() {
           Clearing device data removes the app’s saved plans and drafts from
           this device.
         </Txt>
+        <Txt size={22}>Optional account sync</Txt>
         <Txt>
           When configured, Supabase authentication sends account information to
           that service. Financial scenarios are uploaded only through an
@@ -35,6 +43,17 @@ export default function Privacy() {
           deleting a cloud snapshot and deleting an account are separate
           actions.
         </Txt>
+        <Txt size={22}>Privacy questions</Txt>
+        {hasContact ? (
+          <ExternalLink href={`mailto:${privacyContact}`}>
+            <Txt>{privacyContact} ↗</Txt>
+          </ExternalLink>
+        ) : (
+          <Txt>
+            A privacy contact address will be published before production
+            launch.
+          </Txt>
+        )}
         <Notice>
           This is a development preview. Production retention periods, backups,
           account deletion operations and final service terms must be configured

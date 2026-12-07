@@ -10,15 +10,31 @@ import {
 } from "@/components/investing/ui";
 import { usePlans } from "@/features/plan-store";
 import { calculate, money, rules } from "@/domain/allocation/engine";
+import { federalScope } from "@/constants/planning";
 export default function TaxView() {
   const s = usePlans().active,
     r = calculate(s),
-    max = Math.max(1, r.baselineIncome);
+    max = Math.max(1, r.baselineIncome),
+    grossIncome = s.people.reduce((sum, p) => sum + p.wages, 0) + s.otherIncome,
+    effectiveRate = grossIncome > 0 ? (r.proposedTax / grossIncome) * 100 : 0;
   return (
     <Shell
       title="The tax picture, made clearer."
       subtitle="See the difference between your next-dollar rate and your total tax."
     >
+      <Notice>{federalScope}</Notice>
+      <Card>
+        <SectionTitle
+          title="Marginal federal rate"
+          subtitle="The federal rate applied to your next taxable dollar after modeled contributions."
+        />
+        <Txt size={28}>{Math.round(r.bracketAfter * 100)}%</Txt>
+        <SectionTitle
+          title="Estimated effective federal rate"
+          subtitle="Modeled federal income tax after contributions divided by annual gross wages and supported other income."
+        />
+        <Txt size={28}>{effectiveRate.toFixed(1)}%</Txt>
+      </Card>
       <Card>
         <SectionTitle
           title="Ordinary taxable income"
@@ -93,7 +109,9 @@ export default function TaxView() {
       </Card>
       <Card>
         <SectionTitle title="IRA eligibility is a separate calculation" />
-        <Txt size={24}>{money(r.magi)} modeled Roth IRA MAGI</Txt>
+        <Txt size={24}>
+          {money(r.magi)} Estimated MAGI (for Roth IRA eligibility)
+        </Txt>
         <Txt size={12} color={C.muted}>
           The direct Roth phaseout band is{" "}
           {money(rules[s.filing].rothPhaseout[0])}–
@@ -126,7 +144,8 @@ export default function TaxView() {
       <Notice>
         This is a limited federal ordinary income model, not a complete tax
         return. Preferential income, deductions that depend on AGI, credits,
-        AMT, NIIT and Medicare costs need separate review.
+        AMT, NIIT and Medicare costs need separate review. FICA and state/local
+        taxes are not modeled.
       </Notice>
     </Shell>
   );

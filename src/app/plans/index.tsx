@@ -15,10 +15,13 @@ import {
 import { usePlans } from "@/features/plan-store";
 import { presets } from "@/domain/scenarios/presets";
 import { calculate, money } from "@/domain/allocation/engine";
+import { builderSteps } from "@/constants/planning";
 export default function Plans() {
   const store = usePlans(),
     wide = useWide();
   const [discard, setDiscard] = useState(false);
+  const pausedStep = Math.min(7, Math.max(0, store.draft?.builderStep ?? 0));
+  const updated = store.draft ? new Date(store.draft.updatedAt) : null;
   return (
     <Shell
       title="Room for your next chapter."
@@ -43,6 +46,15 @@ export default function Plans() {
           <Txt color={C.muted} size={12}>
             Your inputs are kept while you explore. Pick up where you left off.
           </Txt>
+          <Txt size={12} color={C.muted}>
+            Paused on Step {pausedStep + 1} of 8 · {builderSteps[pausedStep]}
+          </Txt>
+          <Txt size={11} color={C.muted}>
+            Last updated:{" "}
+            {updated && Number.isFinite(updated.getTime())
+              ? updated.toLocaleString()
+              : "Not recorded"}
+          </Txt>
           <Button
             secondary
             onPress={() => router.push("/plans/builder")}
@@ -50,22 +62,28 @@ export default function Plans() {
           >
             Resume draft
           </Button>
-          <Button secondary onPress={() => setDiscard(!discard)}>
-            Discard draft
-          </Button>
+          {!discard && (
+            <Button destructive secondary onPress={() => setDiscard(true)}>
+              Discard draft
+            </Button>
+          )}
           {discard && (
             <>
               <Txt size={12} color={C.muted}>
                 Discard the current draft? Saved completed plans stay available.
               </Txt>
               <Button
+                destructive
                 secondary
                 onPress={() => {
                   store.clearDraft();
                   setDiscard(false);
                 }}
               >
-                Confirm discard
+                Discard draft
+              </Button>
+              <Button secondary onPress={() => setDiscard(false)}>
+                Keep draft
               </Button>
             </>
           )}
@@ -88,7 +106,7 @@ export default function Plans() {
               router.push("/plans/builder");
             }}
           >
-            Create my first plan
+            Create my plan
           </Button>
         </Card>
       ) : (
@@ -107,7 +125,16 @@ export default function Plans() {
                   justifyContent: "space-between",
                 }}
               >
-                <Badge>2026 · PERSONAL PLAN</Badge>
+                <View style={{ gap: 7 }}>
+                  <Badge>2026 · PERSONAL PLAN</Badge>
+                  <Badge color={C.muted}>
+                    {store.local
+                      ? store.error
+                        ? "Device save needs attention"
+                        : "Saved on this device"
+                      : "Session only"}
+                  </Badge>
+                </View>
                 <Icon name="arrow" />
               </View>
               <Txt size={24}>{s.name}</Txt>
@@ -133,7 +160,7 @@ export default function Plans() {
       )}
       <SectionTitle
         title="A little inspiration"
-        subtitle="Explore fictional households. Your own plan starts with your own inputs."
+        subtitle="Opening an example loads it in Explore mode without affecting your personal plans."
       />
       <View
         style={{
@@ -166,6 +193,7 @@ export default function Plans() {
                 </Txt>
                 <Icon name="up" size={19} />
               </View>
+              <Badge>Example</Badge>
               <Txt size={19} weight="500">
                 {s.name}
               </Txt>

@@ -16,6 +16,11 @@ import {
 import { Ladder } from "@/components/investing/ladder";
 import { usePlans } from "@/features/plan-store";
 import { calculate, money, rules } from "@/domain/allocation/engine";
+import {
+  federalScope,
+  remainingBudgetLabel,
+  rothCatchUpNote,
+} from "@/constants/planning";
 export default function LadderScreen() {
   const store = usePlans(),
     s = store.active,
@@ -47,7 +52,7 @@ export default function LadderScreen() {
       )}
       <View style={{ flexDirection: wide ? "row" : "column", gap: 15 }}>
         {[
-          { label: "Annual budget", value: money(s.budget) },
+          { label: remainingBudgetLabel, value: money(s.budget) },
           { label: "Estimated federal reduction", value: money(r.savings, 2) },
           {
             label: "Marginal bracket",
@@ -82,14 +87,14 @@ export default function LadderScreen() {
             title="A purpose for every dollar"
             subtitle="Tap a step to see its capacity, reasoning and tax arithmetic."
           />
-          <Ladder result={r} />
+          <Ladder joint={s.filing === "joint"} result={r} />
         </View>
         <View style={{ flex: wide ? 1 : undefined, gap: 16 }}>
           <Card>
             <Txt size={18}>How it adds up</Txt>
             {[
               {
-                label: "Your contributions",
+                label: "Your allocated budget",
                 value: money(
                   r.allocations.reduce((sum, a) => sum + a.amount, 0),
                 ),
@@ -97,7 +102,7 @@ export default function LadderScreen() {
               { label: "Flexible savings", value: money(r.flexible) },
               { label: "Total budget", value: money(r.budget) },
               {
-                label: "Employer match (additional)",
+                label: "Estimated employer match (outside your budget)",
                 value: money(r.employerMatch),
               },
             ].map((item) => (
@@ -119,13 +124,16 @@ export default function LadderScreen() {
           <Card>
             <Badge color={C.amber}>ASSUMPTIONS & REVIEW</Badge>
             <Txt size={12} color={C.muted}>
-              Federal ordinary income only. No credits, state taxes, AMT,
-              capital-gain stacking, NIIT or IRMAA calculation.
+              {federalScope} No credits, capital-gain stacking, or IRMAA
+              calculation.
             </Txt>
             <Txt size={12} color={C.muted}>
               Lower-bracket IRA sequencing and brokerage targets are product
               interpretations of Rao’s methodology.
             </Txt>
+            {s.people.some((p) => p.workplace && p.age >= 50) && (
+              <Notice>{rothCatchUpNote}</Notice>
+            )}
             {r.warnings.map((w) => (
               <Notice key={w}>{w}</Notice>
             ))}
@@ -164,18 +172,23 @@ export default function LadderScreen() {
           </View>
           {confirmDelete && (
             <>
+              <Txt size={20}>Delete &quot;{s.name}&quot;?</Txt>
               <Notice>
                 Remove this plan and its checklist from this workspace? Existing
                 exports and cloud snapshots are separate and will not be
                 deleted.
               </Notice>
               <Button
+                destructive
                 onPress={() => {
                   store.remove(s.id);
                   router.replace("/plans");
                 }}
               >
-                Confirm plan deletion
+                Delete plan
+              </Button>
+              <Button secondary onPress={() => setConfirmDelete(false)}>
+                Keep plan
               </Button>
             </>
           )}

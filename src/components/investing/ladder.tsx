@@ -6,7 +6,7 @@ import { C, Txt, Icon, kindColor, Badge, Notice } from "./ui";
 const treatment = {
   roth: "ROTH · AFTER TAX",
   pretax: "PRE-TAX",
-  hsa: "HSA · TAX ADVANTAGED",
+  hsa: "HSA · PRE-TAX",
   brokerage: "TAXABLE",
   education: "529 · EDUCATION",
   review: "CONDITIONAL · RESERVED",
@@ -15,10 +15,12 @@ export function LadderRow({
   row,
   index,
   next,
+  joint = false,
 }: {
   row: Allocation;
   index: number;
   next: boolean;
+  joint?: boolean;
 }) {
   const [open, setOpen] = useState(false),
     color = kindColor[row.kind],
@@ -49,7 +51,7 @@ export function LadderRow({
             justifyContent: "center",
           }}
         >
-          <Txt size={12} color={color}>
+          <Txt size={12} color={C.text}>
             {String(index + 1).padStart(2, "0")}
           </Txt>
         </View>
@@ -65,10 +67,14 @@ export function LadderRow({
               gap: 8,
             }}
           >
-            <Txt size={10} color={C.muted}>
-              {row.owner}
-            </Txt>
-            <Txt size={9} color={color}>
+            <Badge color={C.muted}>
+              {row.owner === "Household"
+                ? joint
+                  ? "Joint"
+                  : "You"
+                : row.owner}
+            </Badge>
+            <Txt size={9} color={C.muted}>
               {treatment[row.kind]}
             </Txt>
             {next && <Badge>Next dollar</Badge>}
@@ -93,6 +99,59 @@ export function LadderRow({
           <Txt size={12} color={C.muted}>
             {row.reason}
           </Txt>
+          {row.id.startsWith("match-") && (
+            <Txt size={12} color={C.muted}>
+              Employer 401(k) match does not count toward your employee deferral
+              cap. Check whether your employer offers a year-end true-up before
+              front-loading 401(k) contributions early in the year.
+            </Txt>
+          )}
+          {row.kind === "hsa" && (
+            <Txt size={12} color={C.muted}>
+              Employer HSA deposits count toward the annual HSA limit.
+              Contributions through an eligible employer cafeteria plan
+              generally avoid Social Security and Medicare taxes; 7.65% is a
+              common combined employee rate, but actual savings depend on wage
+              limits and your payroll. This app excludes FICA savings. State
+              treatment varies: California and New Jersey generally tax HSA
+              contributions and earnings.
+            </Txt>
+          )}
+          {row.kind === "roth" && row.id.startsWith("ira-") && (
+            <Txt size={12} color={C.muted}>
+              Contributions for 2026 can generally be made up to the April 2027
+              tax filing deadline. Confirm the applicable deadline with the IRS
+              and your custodian.
+            </Txt>
+          )}
+          {row.kind === "pretax" && (
+            <Txt size={12} color={C.muted}>
+              Pre-tax contributions reduce federal taxable income today;
+              distributions are generally taxed as ordinary income in
+              retirement.
+            </Txt>
+          )}
+          {row.kind === "brokerage" && (
+            <Txt size={12} color={C.muted}>
+              Taxable brokerage has no retirement age withdrawal restriction, so
+              funds can be accessible before age 59½. Most gains on investments
+              held more than one year use 0%, 15%, or 20% federal long-term
+              capital-gains rates; short-term gains generally use
+              ordinary-income rates. Special asset rates and NIIT may also
+              apply.
+            </Txt>
+          )}
+          {row.kind === "education" && (
+            <Txt size={12} color={C.muted}>
+              529 contributions are not federally deductible; state deductions
+              and credits vary and are not modeled. An eligible 529-to-Roth IRA
+              transfer may be available for the same beneficiary, subject to a
+              15-year account requirement, exclusion of recent five-year
+              contributions and earnings, annual IRA and compensation limits,
+              direct transfer rules, and a $35,000 lifetime limit. Confirm
+              eligibility before transferring.
+            </Txt>
+          )}
           <View style={{ height: 4, backgroundColor: C.line, borderRadius: 4 }}>
             <View
               style={{
@@ -114,15 +173,22 @@ export function LadderRow({
             </Txt>
           )}
           <Txt size={11} color={C.muted}>
-            Modeled tax: {money(row.taxBefore, 2)} → {money(row.taxAfter, 2)} ·
-            Reduction: {money(row.taxBefore - row.taxAfter, 2)}
+            Modeled federal income tax: {money(row.taxBefore, 2)} →{" "}
+            {money(row.taxAfter, 2)} · Reduction:{" "}
+            {money(row.taxBefore - row.taxAfter, 2)}
           </Txt>
         </View>
       )}
     </View>
   );
 }
-export function Ladder({ result }: { result: Result }) {
+export function Ladder({
+  result,
+  joint = false,
+}: {
+  result: Result;
+  joint?: boolean;
+}) {
   return (
     <View>
       {result.errors.map((e) => (
@@ -134,6 +200,7 @@ export function Ladder({ result }: { result: Result }) {
         <LadderRow
           key={row.id}
           row={row}
+          joint={joint}
           index={i}
           next={row.id === result.next?.id}
         />

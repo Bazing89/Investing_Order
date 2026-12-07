@@ -12,7 +12,9 @@ export default function Callback() {
     let active = true;
     async function process() {
       if (!supabase) {
-        setStatus("Account services are not configured.");
+        setStatus(
+          "Account services are not available in this preview. You can continue exploring without an account.",
+        );
         setFailed(true);
         return;
       }
@@ -78,6 +80,9 @@ export default function Callback() {
         <Txt>{status}</Txt>
         {failed && (
           <>
+            <Button onPress={() => router.replace("/")}>
+              Return to Overview
+            </Button>
             <Notice>
               On another device? Restart the email flow on the device where you
               want to continue.
