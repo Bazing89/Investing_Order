@@ -13,6 +13,7 @@ import {
   useWide,
 } from "@/components/investing/ui";
 import { usePlans } from "@/features/plan-store";
+import { DEFAULT_TAX_YEAR } from "@/domain/tax/rules";
 import { presets } from "@/domain/scenarios/presets";
 import { calculate, money } from "@/domain/allocation/engine";
 import { builderSteps } from "@/constants/planning";
@@ -91,7 +92,7 @@ export default function Plans() {
       )}
       <SectionTitle
         title="My plans"
-        subtitle={`${store.plans.length} personal ${store.plans.length === 1 ? "plan" : "plans"} · Tax year 2026`}
+        subtitle={`${store.plans.length} personal ${store.plans.length === 1 ? "plan" : "plans"} · Tax year ${DEFAULT_TAX_YEAR}`}
       />
       {!store.plans.length ? (
         <Card style={{ padding: 35, alignItems: "center" }}>
@@ -126,7 +127,7 @@ export default function Plans() {
                 }}
               >
                 <View style={{ gap: 7 }}>
-                  <Badge>2026 · PERSONAL PLAN</Badge>
+                  <Badge>{s.year} · PERSONAL PLAN</Badge>
                   <Badge color={C.muted}>
                     {store.local
                       ? store.error

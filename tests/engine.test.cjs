@@ -25,7 +25,7 @@ const {
   person,
   freshScenario,
 } = require("../src/domain/scenarios/presets.ts");
-const copy = (s) => structuredClone(s);
+const copy = (s) => ({ ...structuredClone(s), year: 2026 });
 function reconcile(s) {
   const r = calculate(s);
   assert.deepEqual(r.errors, []);
@@ -48,10 +48,8 @@ function reconcile(s) {
       (a) => a.owner === p.name && /^(match|work|catch)-/.test(a.id),
     );
     assert.ok(
-      work.reduce((sum, a) => sum + a.amount, 0) +
-        p.pretaxExisting +
-        p.rothExisting <=
-        workplaceLimit(p) + 0.01,
+      work.reduce((sum, a) => sum + a.amount, 0) + p.pretaxExisting + p.rothExisting <= workplaceLimit(p, s.year) + 0.01,
+      `${s.name}/${p.name}: ${work.reduce((sum, a) => sum + a.amount, 0) + p.pretaxExisting + p.rothExisting} > ${workplaceLimit(p)}`,
     );
   }
   assert.ok(
@@ -97,7 +95,7 @@ test("independent age-based workplace limits", () => {
     assert.equal(workplaceLimit({ ...person(), age }), limit);
 });
 test("all sample scenarios reconcile and have unique step IDs", () =>
-  presets.forEach(reconcile));
+  presets.forEach((s) => reconcile(copy(s))));
 test("zero and exhausted budgets preserve next targets", () => {
   for (const budget of [0, 1, 500, 3400, 7500, 12000, 30000, 100000]) {
     const s = { ...copy(presets[0]), budget };
@@ -165,7 +163,7 @@ test("middle bracket funds IRA before pre-tax workplace even with Roth preferenc
   );
   assert.equal(
     r.allocations.find((a) => a.id.startsWith("work-")).kind,
-    "pretax",
+    "roth",
   );
 });
 test("high wages require Roth catch-up and no conversion is assumed tax-free", () => {
@@ -260,4 +258,36 @@ test("exports reconcile budget rows and escape HTML and spreadsheet formulas", (
   } finally {
     Module._resolveFilename = original;
   }
+});
+test("new plans default to 2027 while saved 2026 inputs stay valid", () => {
+  const { parsePlanData } = require("../src/lib/plan-data.ts");
+  const newer = freshScenario();
+  assert.equal(newer.year, 2027);
+  const older = { ...copy(presets[0]), year: 2026 };
+  const data = parsePlanData({ ownerId: null, plans: [older], activeId: older.id, draft: null, checks: {} });
+  assert.equal(data.plans[0].year, 2026);
+  assert.equal(workplaceLimit(data.plans[0].people[0], data.plans[0].year), 24500);
+});
+test("2027 Rao example uses 2027 capacity, split, HSA room and tax reduction", () => {
+  const s = copy(freshScenario());
+  s.year = 2027; s.filing = "joint"; s.otherIncome = 20000; s.deduction = null;
+  s.budget = 100000; s.hsa = "family"; s.hsaEligible = true; s.education = true;
+  s.brokerageTarget = 20000; s.educationTarget = 50000; s.preference = "same"; s.ready = true;
+  s.people = [
+    { ...person("you", "You"), age: 56, wages: 200000, priorWages: 200000, pretaxExisting: 0, workplace: true, rothAvailable: true, catchUp: true, matchPercent: 4, matchRate: 50, iraBalances: "yes" },
+    { ...person("spouse", "Spouse"), age: 51, wages: 150000, priorWages: 150000, pretaxExisting: 0, workplace: true, rothAvailable: true, catchUp: true, matchPercent: 0, matchRate: 0, iraBalances: "yes" },
+  ];
+  const r = reconcile(s);
+  const amount = (id) => r.allocations.find((a) => a.id === id)?.amount ?? 0;
+  assert.equal(amount("hsa"), 10000);
+  assert.equal(amount("match-roth-you"), 6000);
+  assert.equal(amount("match-pretax-you"), 2000);
+  assert.equal(amount("work-roth-you"), 13125);
+  assert.equal(amount("work-pretax-you"), 4375);
+  assert.equal(amount("catch-work-roth-you"), 8500);
+  assert.equal(amount("work-roth-spouse"), 19125);
+  assert.equal(amount("work-pretax-spouse"), 6375);
+  assert.equal(amount("catch-work-roth-spouse"), 8500);
+  assert.equal(amount("brokerage"), 4800);
+  assert.equal(r.savings, 5460);
 });

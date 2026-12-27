@@ -1,3 +1,4 @@
+import type { TaxYear } from "../tax/rules";
 export type Person = {
   id: string;
   name: string;
@@ -18,7 +19,7 @@ export type Scenario = {
   id: string;
   name: string;
   builderStep?: number;
-  year: 2026;
+  year: TaxYear;
   filing: "single" | "joint";
   people: Person[];
   otherIncome: number;

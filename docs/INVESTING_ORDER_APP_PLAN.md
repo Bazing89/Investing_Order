@@ -117,7 +117,7 @@ The article says to lean pre-tax when the expected retirement rate is lower, lea
 
 ### Translate article examples into balanced comparisons
 
-Use the article’s low-income conversion window, bracket shaving, and asset-location concepts as learning modules. Avoid turning phrases such as “Roth first, always” into an unconditional guarantee. Show assumptions about future withdrawal rates and the specific eligibility or tax-cliff exception.
+Use the article’s low-income conversion window, bracket shaving, and asset-location concepts as learning modules. Avoid turning a Roth preference into an unconditional guarantee. Show assumptions about future withdrawal rates and the specific eligibility or tax-cliff exception.
 
 If adding a Roth-versus-pre-tax growth illustration later, compare equal economic cost and account for the handling of the pre-tax deduction. Do not present equal nominal contributions with different out-of-pocket costs as a complete strategy comparison. Conversion and gain-harvesting modules must share a single income calculation so the same headroom is not counted twice.
 
@@ -186,11 +186,12 @@ Implement a pure TypeScript domain layer, independent of Expo, navigation, stora
 
 ### Proposed bracket strategy
 
-- **10%–12%:** use Roth treatment for workplace contributions, subject to the supported exceptions. After match/HSA, the proposed MVP funds permitted Roth IRA space, then remaining Roth workplace room. The article establishes the Roth preference but leaves the workplace-pivot amount unspecified; confirm this sequencing interpretation in editorial review.
-- **22%–24%:** reserve eligible IRA space, then direct pre-tax workplace dollars toward the next lower bracket boundary. If that boundary cannot be reached, explain the partial reduction. Use the retirement-bracket preference only for remaining room after this step.
-- **32%–37%:** favor pre-tax workplace base contributions, handle any mandatory Roth catch-up slice separately, then eligible IRA space.
-- Re-evaluate the marginal position as deductions accumulate. Do not continue treating every dollar as if it saved tax at the initial highest rate.
-- For dual-plan households, prioritize each match, then use a documented stable tie-breaker for equivalent opportunities; let users adjust the household split within lawful capacities.
+- **10%–12%:** regular workplace contributions are Roth after match/HSA; permitted IRA steps keep their existing order.
+- **22%–24%:** split every regular workplace dollar, including the match step, by retirement outlook: 75/25 Roth/pre-tax when the expected retirement rate is the same or higher, 50/50 when uncertain, and 25/75 when lower. Catch-up remains Roth when available. Pre-tax deductions stop when taxable income reaches the top of the 12% bracket.
+- **32%–37%:** regular workplace contributions are pre-tax, including match steps; required Roth catch-up contributions remain Roth.
+- If a plan has no Roth option, use pre-tax. If required Roth catch-up is unavailable, leave that catch-up unallocated and show the warning.
+- Re-evaluate the marginal position as deductions accumulate. Employer match dollars remain outside the employee budget.
+
 
 Use the article’s seven named steps as the baseline display, with retirement steps reordered or merged when a scenario requires it. Brokerage remains before education. Show unused or completed steps explicitly, and show remaining flexible savings outside the seven steps. A single capacity ledger prevents duplicate funding across workplace steps.
 

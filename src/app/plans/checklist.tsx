@@ -38,6 +38,7 @@ export default function Checklist() {
     <Shell
       title="Turn your plan into next steps."
       subtitle="A checklist for review and execution. Nothing is contributed automatically."
+      taxYear={s.year}
       action={
         <Button small secondary onPress={() => router.push("/plans/ladder")}>
           Back to ladder
@@ -131,7 +132,7 @@ export default function Checklist() {
         </Button>
         {preview && (
           <View style={{ gap: 13 }}>
-            <Txt size={16}>{s.name} · Tax Year: 2026</Txt>
+            <Txt size={16}>{s.name} · Tax Year: {s.year}</Txt>
             <Txt size={11} color={C.muted}>
               The downloaded export includes its export date and educational-use
               disclaimer.
@@ -146,7 +147,7 @@ export default function Checklist() {
               {money(r.flexible)}
             </Txt>
             <Notice>
-              Rules 2026.1-preview · Educational use · Independent tax review
+              Rules {s.year}.1-preview · Educational use · Independent tax review
               pending. Export works from your current session even if cloud
               saving fails.
             </Notice>

@@ -18,6 +18,7 @@
   "catchUp": 8000,
   "superCatchUp": 11250,
   "rothCatchUpWages": 150000,
+  "compensationLimit": 360000,
   "ira": 7500,
   "iraCatchUp": 1100,
   "hsaSingle": 4400,

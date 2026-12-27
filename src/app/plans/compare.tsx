@@ -14,7 +14,8 @@ import {
   useWide,
 } from "@/components/investing/ui";
 import { usePlans } from "@/features/plan-store";
-import { calculate, money, rules } from "@/domain/allocation/engine";
+import { calculate, money } from "@/domain/allocation/engine";
+import { rulesFor } from "@/domain/tax/rules";
 import type { Allocation, Result, Scenario } from "@/domain/allocation/types";
 import {
   remainingBudgetLabel,
@@ -45,6 +46,7 @@ export default function Compare() {
     }),
     [base, income, spouseIncome, budget, preference],
   );
+  const rules = rulesFor(changed.year);
   const original = calculate(base),
     result = calculate(changed);
   const total = (r: Result, kind: Allocation["kind"]) =>
@@ -67,6 +69,7 @@ export default function Compare() {
     <Shell
       title="A different move. A clearer view."
       subtitle="Adjust a few assumptions to see how your investing order shifts. Your original plan stays intact."
+      taxYear={changed.year}
     >
       <View style={{ flexDirection: wide ? "row" : "column", gap: 22 }}>
         <Card style={{ flex: 1 }}>
@@ -103,8 +106,8 @@ export default function Compare() {
               </Txt>
             )}
           <Field
-            label={remainingBudgetLabel}
-            hint={budgetHint}
+            label={remainingBudgetLabel(changed.year)}
+            hint={budgetHint(changed.year)}
             numeric
             prefix="$"
             value={budget}
@@ -149,8 +152,8 @@ export default function Compare() {
           </View>
           {[
             {
-              label: remainingBudgetLabel,
-              hint: "Your future contributions for 2026; excludes contributions already made or committed outside this budget and employer deposits.",
+              label: remainingBudgetLabel(changed.year),
+              hint: `Your future contributions for ${changed.year}; excludes contributions already made or committed outside this budget and employer deposits.`,
               a: money(original.budget),
               b: money(result.budget),
             },
@@ -291,6 +294,7 @@ export default function Compare() {
                     </Txt>
                   </View>
                 )}
+              {result.bracketBefore >= 0.22 && result.bracketBefore <= 0.24 && total(result, "pretax") > 0 && <View style={{ gap: 8 }}><Txt size={20}>Why pre-tax contributions still appear</Txt><Txt color={C.muted}>At a {Math.round(result.bracketBefore * 100)}% marginal federal bracket, part of your 401(k) goes in pre-tax to lower this year&apos;s tax. The rest is Roth.</Txt></View>}
               {iraReview && (
                 <View style={{ gap: 8 }}>
                   <Badge color={C.amber}>REVIEW NEEDED</Badge>

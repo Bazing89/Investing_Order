@@ -1,0 +1,26 @@
+{
+  "year": 2027,
+  "version": "2027.1-preview",
+  "verifiedAt": "2026-12-23",
+  "reviewStatus": "Source-checked; independent tax review pending",
+  "rates": [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37],
+  "single": { "thresholds": [12800, 52025, 109125, 208325, 264550, 661375], "deduction": 16600, "rothPhaseout": [158000, 173000] },
+  "joint": { "thresholds": [25600, 104050, 218250, 416650, 529100, 793650], "deduction": 33200, "rothPhaseout": [250000, 260000] },
+  "workplace": 25500,
+  "catchUp": 8500,
+  "superCatchUp": 11750,
+  "rothCatchUpWages": 155000,
+  "compensationLimit": 375000,
+  "ira": 7500,
+  "iraCatchUp": 1100,
+  "hsaSingle": 4500,
+  "hsaFamily": 9000,
+  "hsaCatchUp": 1000,
+  "sources": [
+    { "title": "2027 federal brackets & deductions · Rev. Proc. 2026-35 §3.01, §3.15", "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" },
+    { "title": "Retirement limits · Notice 2026-66", "url": "https://www.irs.gov/pub/irs-drop/n-26-66.pdf" },
+    { "title": "HSA limits · Rev. Proc. 2026-24", "url": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf" },
+    { "title": "IRA eligibility & phaseout worksheet · Publication 590-A", "url": "https://www.irs.gov/publications/p590a" },
+    { "title": "HSA eligibility · Publication 969", "url": "https://www.irs.gov/publications/p969" }
+  ]
+}

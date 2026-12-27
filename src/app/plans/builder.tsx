@@ -17,11 +17,12 @@ import {
 import { usePlans } from "@/features/plan-store";
 import { person } from "@/domain/scenarios/presets";
 import type { Person, Scenario } from "@/domain/allocation/types";
+import { rulesFor, taxYears, type TaxYear } from "@/domain/tax/rules";
 import {
   validate,
-  rules,
   money,
   workplaceLimit,
+  hsaRoom,
 } from "@/domain/allocation/engine";
 import { supabase } from "@/lib/supabase";
 import {
@@ -47,8 +48,9 @@ function NumberField({
   dollar?: boolean;
   error?: string;
 }) {
+  const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
   const [text, setText] = useState(
-    value === null || !Number.isFinite(value) ? "" : String(value),
+    value === null || !Number.isFinite(value) ? "" : format(value),
   );
   return (
     <View style={{ gap: 7 }}>
@@ -58,6 +60,10 @@ function NumberField({
         onChange={(v) => {
           setText(v);
           change(v.trim() === "" ? NaN : Number(v.replace(/,/g, "")));
+        }}
+        onBlur={() => {
+          const parsed = Number(text.replace(/,/g, ""));
+          setText(text.trim() === "" || !Number.isFinite(parsed) ? "" : format(parsed));
         }}
         numeric
         prefix={dollar ? "$" : undefined}
@@ -78,7 +84,7 @@ export default function Builder() {
       <Shell title="Build your plan">
         <Card>
           <Txt>No draft yet.</Txt>
-          <Button onPress={() => store.start()}>Start a new plan</Button>
+          <Button onPress={() => store.start()}>Start a new plan to determine tax-efficient investing order</Button>
           <Button secondary onPress={() => router.push("/plans")}>
             Back to My plans
           </Button>
@@ -87,6 +93,12 @@ export default function Builder() {
     );
   const patch = (change: Partial<Scenario>) =>
     store.updateDraft({ ...s, ...change });
+  const rules = rulesFor(s.year);
+  function changeYear(year: TaxYear) {
+    if (year === s!.year) return;
+    const wasStandard = s!.deduction === rules[s!.filing].deduction;
+    patch({ year, deduction: wasStandard ? rulesFor(year)[s!.filing].deduction : s!.deduction });
+  }
   const patchPerson = (i: number, change: Partial<Person>) =>
     patch({
       people: s.people.map((p, j) => (j === i ? { ...p, ...change } : p)),
@@ -131,6 +143,7 @@ export default function Builder() {
     <Shell
       title="Make your next dollar count."
       subtitle="A few details today. A clearer plan for the year."
+      taxYear={s.year}
       action={
         <Button small secondary onPress={() => router.push("/plans")}>
           Continue later
@@ -195,6 +208,7 @@ export default function Builder() {
                 value={s.name}
                 onChange={(name) => patch({ name })}
               />
+              <Choices label="Tax year" value={String(s.year)} options={taxYears.map((y) => ({ label: String(y), value: String(y) }))} onChange={(v) => changeYear(Number(v) as TaxYear)} />
               <Choices
                 label="Filing status"
                 value={s.filing}
@@ -224,7 +238,7 @@ export default function Builder() {
                 }
               />
               <Txt size={11} color={C.muted}>
-                Tax year 2026 · Head of Household and Married filing separately
+                Head of Household and Married filing separately
                 are not supported in this preview.
               </Txt>
               {s.people.map((p, i) => (
@@ -243,8 +257,8 @@ export default function Builder() {
                   <NumberField
                     label={
                       i === 0
-                        ? "Your age (as of Dec 31, 2026)"
-                        : "Spouse's age (as of Dec 31, 2026)"
+                        ? `Your age (as of Dec 31, ${s.year})`
+                        : `Spouse's age (as of Dec 31, ${s.year})`
                     }
                     hint="Used for IRS catch-up limits (50+ for retirement plans, 55+ for HSAs)."
                     error={
@@ -316,7 +330,7 @@ export default function Builder() {
                 s.deduction < rules[s.filing].deduction && (
                   <Notice>
                     Your estimate is below the{" "}
-                    {money(rules[s.filing].deduction)} 2026 standard deduction.
+                    {money(rules[s.filing].deduction)} {s.year} standard deduction.
                     Most filers use the higher eligible deduction; confirm your
                     situation before using this lower estimate.
                   </Notice>
@@ -333,7 +347,7 @@ export default function Builder() {
               <Card key={p.id}>
                 <Badge>{p.name.toUpperCase()}</Badge>
                 <Toggle
-                  label="I have one 401(k) or 403(b)"
+                  label={i === 0 ? "I have one 401(k) or 403(b)" : "My spouse has one 401(k) or 403(b)"}
                   value={p.workplace}
                   onChange={(workplace) =>
                     patchPerson(i, {
@@ -352,13 +366,13 @@ export default function Builder() {
                 {p.workplace && (
                   <>
                     <NumberField
-                      label="Your contribution % needed for full employer match"
+                      label={i === 0 ? "Your contribution % needed for full employer match" : "Spouse's contribution % needed for full employer match"}
                       value={p.matchPercent}
                       dollar={false}
                       change={(matchPercent) =>
                         patchPerson(i, { matchPercent })
                       }
-                      hint="For a dollar-for-dollar match on the first 4%, enter 4 below and 100 in the next field. Use 0 for no match."
+                      hint="For a dollar-for-dollar match on the first 4%, enter 4 here and 100 in the next field. Use 0 for no match."
                     />
                     <NumberField
                       label="Employer match rate (%)"
@@ -391,7 +405,7 @@ export default function Builder() {
                       }
                     />
                     <Toggle
-                      label="My plan offers Roth contributions"
+                      label={i === 0 ? "My plan offers Roth contributions" : "Spouse's plan offers Roth contributions"}
                       value={p.rothAvailable}
                       onChange={(rothAvailable) =>
                         patchPerson(i, { rothAvailable })
@@ -400,23 +414,23 @@ export default function Builder() {
                     {p.age >= 50 && (
                       <>
                         <Toggle
-                          label="My plan permits age-based catch-up contributions"
+                          label={i === 0 ? "My plan permits age-based catch-up contributions" : "Spouse's plan permits age-based catch-up contributions"}
                           value={p.catchUp}
                           onChange={(catchUp) => patchPerson(i, { catchUp })}
                         />
                         <NumberField
-                          label="2025 FICA wages from this employer"
+                          label={`${s.year - 1} FICA wages from this employer`}
                           value={p.priorWages}
                           change={(priorWages) =>
                             patchPerson(i, { priorWages })
                           }
                           hint="Use prior-year Social Security/FICA wages from the plan sponsor; confirm this amount with payroll."
                         />
-                        <Notice>{rothCatchUpNote}</Notice>
+                        <Notice>{rothCatchUpNote(s.year)}</Notice>
                       </>
                     )}
                     <Notice>
-                      Uses a simple single-tier match on your full W-2 salary.
+                      {`Uses a simple single-tier match on W-2 salary up to the ${s.year} IRS compensation limit of ${money(rules.compensationLimit)}. `}
                       Check eligible salary, match true-up, vesting and
                       remaining payroll opportunities before executing.
                     </Notice>
@@ -439,6 +453,7 @@ export default function Builder() {
               />
               {s.hsa !== "none" && (
                 <>
+                  {s.hsa === "review" ? <Notice>Partial-year or uncertain coverage is not calculated here, so this plan will not put money in an HSA. Choose Self-only or Family once you know your coverage.</Notice> : <>
                   <Choices
                     label="HSA account owner"
                     value={s.hsaOwner}
@@ -454,6 +469,7 @@ export default function Builder() {
                     onChange={(hsaEligible) => patch({ hsaEligible })}
                     hint="Confirm eligible HDHP coverage all year and no Medicare, general-purpose FSA, or non-HDHP secondary coverage. You must not be a tax dependent."
                   />
+                  {!s.hsaEligible && <Notice>Turn this on to include your HSA. Until then, this plan leaves out up to {money(hsaRoom(s))} of HSA contributions.</Notice>}
                   <NumberField
                     label="Employee HSA contributions already made or committed"
                     value={s.hsaExisting}
@@ -471,6 +487,7 @@ export default function Builder() {
                     coverage changes need separate review. The $1,000 age-55+
                     catch-up must be contributed to that spouse’s own HSA.
                   </Notice>
+                  </>}
                 </>
               )}
             </Card>
@@ -513,10 +530,10 @@ export default function Builder() {
           {step === 5 && (
             <Card>
               <NumberField
-                label={remainingBudgetLabel}
+                label={remainingBudgetLabel(s.year)}
                 value={s.budget}
                 change={(budget) => patch({ budget })}
-                hint={budgetHint}
+                hint={budgetHint(s.year)}
               />
               <Choices
                 label="Expected retirement tax rate compared with today"
@@ -528,6 +545,7 @@ export default function Builder() {
                 ]}
                 onChange={(preference) => patch({ preference })}
               />
+              <Txt size={12} color={C.muted}>This sets your Roth and pre-tax mix in the 22% and 24% brackets. Below that, your 401(k) is all Roth. Above that, it is pre-tax.</Txt>
               <Toggle
                 label="Add an education savings goal"
                 value={s.education}
@@ -582,7 +600,7 @@ export default function Builder() {
           )}
           {step === 7 && (
             <Card>
-              <Badge>TAX YEAR 2026</Badge>
+              <Badge>TAX YEAR {s.year}</Badge>
               <Txt size={23}>{s.name}</Txt>
               {[
                 {
@@ -605,7 +623,7 @@ export default function Builder() {
                         (p.workplace
                           ? Math.max(
                               0,
-                              workplaceLimit(p) -
+                              workplaceLimit(p, s.year) -
                                 p.pretaxExisting -
                                 p.rothExisting,
                             )
@@ -615,7 +633,7 @@ export default function Builder() {
                   ),
                   edit: 2,
                 },
-                { label: "HSA coverage", value: s.hsa, edit: 3 },
+                { label: "HSA coverage", value: s.hsa === "none" ? "None" : s.hsa === "self" ? `Self-only${s.hsaEligible ? "" : " · not confirmed, not funded"}` : s.hsa === "family" ? `Family${s.hsaEligible ? "" : " · not confirmed, not funded"}` : "Partial year / unsure · not funded", edit: 3 },
                 {
                   label: "IRA history",
                   value:
@@ -624,7 +642,7 @@ export default function Builder() {
                   edit: 4,
                 },
                 {
-                  label: remainingBudgetLabel,
+                  label: remainingBudgetLabel(s.year),
                   value: money(s.budget),
                   edit: 5,
                 },
@@ -662,14 +680,9 @@ export default function Builder() {
                   </Button>
                 </View>
               ))}
-              <Notice>
-                This preview applies Rao’s bracket-based ordering, with Roth IRA
-                before additional workplace funding in the lower and middle
-                brackets. All figures are estimates; conditional IRA dollars are
-                held for review. {federalScope}
-              </Notice>
+              <Notice>This preview puts your 401(k) in Roth in the 10% and 12% brackets, splits it in the 22% and 24% brackets, and uses pre-tax from 32% up. All figures are estimates; conditional IRA dollars are held for review. {federalScope}</Notice>
               {s.people.some((p) => p.workplace && p.age >= 50) && (
-                <Notice>{rothCatchUpNote}</Notice>
+                <Notice>{rothCatchUpNote(s.year)}</Notice>
               )}
               {validate(s).map((e) => (
                 <Notice key={e} error>

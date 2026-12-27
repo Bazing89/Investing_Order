@@ -1,6 +1,16 @@
-import rules from "../tax/rules/2026.json";
+import { rulesFor, type TaxYear } from "../tax/rules";
 import type { Allocation, Person, Result, Scenario } from "./types";
-export { rules };
+export { rulesFor };
+export const rules = rulesFor(2026);
+export const TIER_RULE: ("roth" | "mix" | "pretax")[] = ["roth", "roth", "mix", "mix", "pretax", "pretax", "pretax"];
+export const ROTH_SHARE: Record<Scenario["preference"], number> = { lower: 0.25, uncertain: 0.5, same: 0.75 };
+export function hsaRoom(s: Scenario) {
+  if (s.hsa !== "self" && s.hsa !== "family") return 0;
+  const rules = rulesFor(s.year);
+  const owner = s.people.find((p) => p.id === s.hsaOwner) ?? s.people[0];
+  const limit = (s.hsa === "family" ? rules.hsaFamily : rules.hsaSingle) + (owner.age >= 55 ? rules.hsaCatchUp : 0);
+  return Math.max(0, limit - s.hsaExisting - s.hsaEmployer);
+}
 export const cents = (n: number) => Math.round(n * 100);
 export const money = (n: number, decimals = 0) =>
   new Intl.NumberFormat("en-US", {
@@ -8,7 +18,8 @@ export const money = (n: number, decimals = 0) =>
     currency: "USD",
     maximumFractionDigits: decimals,
   }).format(n);
-export function tax(income: number, filing: Scenario["filing"]) {
+export function tax(income: number, filing: Scenario["filing"], year: TaxYear = 2026) {
+  const rules = rulesFor(year);
   const bounds = [0, ...rules[filing].thresholds, Infinity];
   return (
     Math.round(
@@ -20,11 +31,13 @@ export function tax(income: number, filing: Scenario["filing"]) {
     ) / 100
   );
 }
-export function bracket(income: number, filing: Scenario["filing"]) {
+export function bracket(income: number, filing: Scenario["filing"], year: TaxYear = 2026) {
+  const rules = rulesFor(year);
   const index = rules[filing].thresholds.findIndex((t) => income <= t);
   return rules.rates[index < 0 ? 6 : index];
 }
-export function workplaceLimit(p: Person) {
+export function workplaceLimit(p: Person, year: TaxYear = 2026) {
+  const rules = rulesFor(year);
   return Math.min(
     p.wages,
     rules.workplace +
@@ -39,7 +52,9 @@ export function rothLimit(
   age: number,
   magi: number,
   filing: Scenario["filing"],
+  year: TaxYear = 2026,
 ) {
+  const rules = rulesFor(year);
   const cap = rules.ira + (age >= 50 ? rules.iraCatchUp : 0);
   const [low, high] = rules[filing].rothPhaseout;
   if (magi >= high) return 0;
@@ -51,7 +66,37 @@ export function rothLimit(
     Math.max(200, Math.ceil((cap * (1 - ratio)) / 10 - 1e-10) * 10),
   );
 }
+/** How close to the line where regular 401(k) money moves from a split to all pre-tax. */
+export const PRETAX_LINE_RANGE = 5000;
+/**
+ * Which side of that line a plan is on, or null when it is not close.
+ * For a note on Results only. It must never feed into `calculate`.
+ */
+export function pretaxLineSide(s: Scenario, r: Result) {
+  if (r.errors.length) return null;
+  const affected = s.people.some(
+    (p) =>
+      p.rothAvailable &&
+      r.allocations.some(
+        (a) =>
+          a.amount > 0 &&
+          ["match", "work"].some(
+            (step) =>
+              a.id === `${step}-roth-${p.id}` ||
+              a.id === `${step}-pretax-${p.id}`,
+          ),
+      ),
+  );
+  if (!affected) return null;
+  const line = rulesFor(s.year)[s.filing].thresholds[
+    TIER_RULE.lastIndexOf("mix")
+  ];
+  const over = r.baselineIncome - line;
+  if (Math.abs(over) > PRETAX_LINE_RANGE) return null;
+  return over > 0 ? "above" : "below";
+}
 export function validate(s: Scenario): string[] {
+  const rules = rulesFor(s.year);
   const errors: string[] = [];
   if (!s.name.trim()) errors.push("Give your plan a name.");
   if (!s.ready)
@@ -119,7 +164,7 @@ export function validate(s: Scenario): string[] {
       p.matchRate > 200
     )
       errors.push(`${p.name}: check the simple match percentages.`);
-    if (p.pretaxExisting + p.rothExisting > workplaceLimit(p))
+    if (p.pretaxExisting + p.rothExisting > workplaceLimit(p, s.year))
       errors.push(
         `${p.name}: existing workplace contributions exceed modeled capacity.`,
       );
@@ -135,6 +180,7 @@ export function validate(s: Scenario): string[] {
   return errors;
 }
 export function calculate(s: Scenario): Result {
+  const rules = rulesFor(s.year);
   const errors = validate(s),
     warnings: string[] = [];
   const income = s.people.reduce((sum, p) => sum + p.wages, 0) + s.otherIncome;
@@ -145,7 +191,7 @@ export function calculate(s: Scenario): Result {
     0,
     baselineAgi - (s.deduction ?? rules[s.filing].deduction),
   );
-  const baselineTax = tax(baselineIncome, s.filing);
+  const baselineTax = tax(baselineIncome, s.filing, s.year);
   const empty: Result = {
     allocations: [],
     budget: s.budget,
@@ -155,8 +201,8 @@ export function calculate(s: Scenario): Result {
     baselineTax,
     proposedTax: baselineTax,
     savings: 0,
-    bracketBefore: bracket(baselineIncome, s.filing),
-    bracketAfter: bracket(baselineIncome, s.filing),
+    bracketBefore: bracket(baselineIncome, s.filing, s.year),
+    bracketAfter: bracket(baselineIncome, s.filing, s.year),
     rothHsa: 0,
     employerMatch: 0,
     warnings,
@@ -172,11 +218,12 @@ export function calculate(s: Scenario): Result {
   const capacity = s.people.map((p) =>
     cents(
       p.workplace
-        ? Math.max(0, workplaceLimit(p) - p.pretaxExisting - p.rothExisting)
+        ? Math.max(0, workplaceLimit(p, s.year) - p.pretaxExisting - p.rothExisting)
         : 0,
     ),
   );
   const fundedWorkplace = s.people.map(() => 0);
+  const fundedPretax = s.people.map(() => 0);
   function add(
     id: string,
     title: string,
@@ -186,8 +233,9 @@ export function calculate(s: Scenario): Result {
     reason: string,
     existing = 0,
     employerRate = 0,
+    planned = room,
   ) {
-    const amount = Math.min(remaining, Math.max(0, Math.round(room)));
+    const amount = Math.min(remaining, Math.max(0, Math.round(planned)));
     const before = Math.max(0, baselineIncome - deduction / 100);
     if (kind === "pretax" || kind === "hsa") deduction += amount;
     remaining -= amount;
@@ -205,78 +253,109 @@ export function calculate(s: Scenario): Result {
       existing,
       employer: employer / 100,
       reason,
-      taxBefore: tax(before, s.filing),
-      taxAfter: tax(Math.max(0, baselineIncome - deduction / 100), s.filing),
+      taxBefore: tax(before, s.filing, s.year),
+      taxAfter: tax(Math.max(0, baselineIncome - deduction / 100), s.filing, s.year),
     });
     return amount;
   }
-  function workplace(
-    i: number,
-    requested: number,
-    match = false,
-    forcePretax = false,
-  ) {
+  const startRate = bracket(baselineIncome, s.filing, s.year);
+  const tierRule = TIER_RULE[rules.rates.indexOf(startRate)];
+  const overLine = () => Math.max(0, cents(baselineIncome - rules[s.filing].thresholds[TIER_RULE.lastIndexOf("roth")]) - deduction);
+  function workplace(i: number, requested: number, match = false) {
     const p = s.people[i];
-    const room = Math.min(capacity[i], requested);
+    const step = match ? "match" : "work";
     const forceRothCatch = p.age >= 50 && p.priorWages > rules.rothCatchUpWages;
-    const rate = bracket(
-      Math.max(0, baselineIncome - deduction / 100),
-      s.filing,
-    );
-    let kind: Allocation["kind"] =
-      rate <= 0.12 || (rate < 0.32 && s.preference === "same")
-        ? "roth"
-        : "pretax";
-    if (forcePretax || !p.rothAvailable) kind = "pretax";
-    const baseRemaining = Math.max(
-      0,
-      cents(
-        Math.min(p.wages, rules.workplace) - p.pretaxExisting - p.rothExisting,
-      ) - fundedWorkplace[i],
-    );
-    const ordinary = Math.min(room, baseRemaining);
-    const reason = match
-      ? `Contribute up to ${p.matchPercent}% of eligible salary to receive a ${p.matchRate}% employer match. Confirm payroll timing, vesting and true-up with your plan.`
-      : kind === "pretax"
-        ? "Reduce modeled ordinary taxable income while using remaining employee deferral room. Earlier match contributions share this same limit."
-        : "Favor Roth contributions at this bracket or under your retirement-rate preference. Qualified withdrawals depend on age and holding-period rules.";
-    const a = add(
-      `${match ? "match" : "work"}-${p.id}`,
-      match
-        ? "Capture your employer match"
-        : `${kind === "roth" ? "Roth" : "Pre-tax"} workplace plan`,
-      p.name,
-      kind,
-      ordinary,
-      reason,
-      p.pretaxExisting + p.rothExisting + fundedWorkplace[i] / 100,
-      match ? p.matchRate / 100 : 0,
-    );
-    capacity[i] -= a;
-    fundedWorkplace[i] += a;
-    const catchRoom = Math.min(capacity[i], room - ordinary);
-    if (catchRoom > 0) {
-      if (forceRothCatch && !p.rothAvailable)
-        warnings.push(
-          `${p.name}: catch-up funding requires Roth availability; reserved capacity is not allocated.`,
-        );
-      else {
-        const b = add(
-          `catch-${match ? "match" : "work"}-${p.id}`,
-          "Workplace catch-up",
-          p.name,
-          forceRothCatch ? "roth" : kind,
-          catchRoom,
-          forceRothCatch
-            ? "Prior-year employer wages exceed $150,000. This modeled catch-up must use Roth treatment; confirm plan applicability."
-            : "Age-based catch-up uses remaining workplace capacity.",
-          0,
-          match ? p.matchRate / 100 : 0,
-        );
-        capacity[i] -= b;
-        fundedWorkplace[i] += b;
-      }
+    const total = Math.min(capacity[i], requested);
+    function fund(
+      kind: "roth" | "pretax",
+      room: number,
+      catchUp: boolean,
+      reason: string,
+      planned = room,
+    ) {
+      if (room <= 0) return;
+      const used = add(
+        `${catchUp ? "catch-" : ""}${step}-${kind}-${p.id}`,
+        catchUp
+          ? "Workplace catch-up"
+          : match
+            ? "Capture your employer match"
+            : `${kind === "roth" ? "Roth" : "Pre-tax"} workplace plan`,
+        p.name,
+        kind,
+        room,
+        reason,
+        catchUp ? 0 : p.pretaxExisting + p.rothExisting + fundedWorkplace[i] / 100,
+        match ? p.matchRate / 100 : 0,
+        planned,
+      );
+      capacity[i] -= used;
+      fundedWorkplace[i] += used;
+      if (kind === "pretax") fundedPretax[i] += used;
     }
+    const regularLimit = cents(Math.min(p.wages, rules.workplace));
+    const regular = Math.min(
+      total,
+      Math.max(
+        0,
+        regularLimit - cents(p.pretaxExisting + p.rothExisting) - fundedWorkplace[i],
+      ),
+    );
+    const catchUp = total - regular;
+    const pretaxShare = tierRule === "pretax" ? 1 : 1 - ROTH_SHARE[s.preference];
+    const madeSoFar = cents(p.pretaxExisting + p.rothExisting) + fundedWorkplace[i];
+    const pretaxSoFar = cents(p.pretaxExisting) + fundedPretax[i];
+    const taxedAboveLine = overLine();
+    const pretaxPart = (amount: number) =>
+      !p.rothAvailable
+        ? amount
+        : Math.min(
+            amount,
+            taxedAboveLine,
+            Math.max(0, Math.round((madeSoFar + amount) * pretaxShare) - pretaxSoFar),
+          );
+    const pretax = pretaxPart(regular);
+    const funded = Math.min(regular, remaining);
+    const pretaxFunded = pretaxPart(funded);
+    const lead = match
+      ? `Contribute up to ${p.matchPercent}% of eligible salary to receive a ${p.matchRate}% employer match. Confirm payroll timing, vesting and true-up with your plan. `
+      : "";
+    fund(
+      "roth",
+      regular - pretax,
+      false,
+      tierRule === "mix"
+        ? `${lead}This is the Roth part of your split. You pay tax now; qualified withdrawals are tax-free.`
+        : `${lead}At your bracket, contributions go in Roth. You pay tax now; qualified withdrawals are tax-free.`,
+      funded - pretaxFunded,
+    );
+    fund(
+      "pretax",
+      pretax,
+      false,
+      p.rothAvailable
+        ? tierRule === "pretax"
+          ? `${lead}At your bracket, contributions go in pre-tax to lower this year's tax.`
+          : `${lead}This is the pre-tax part of your split. It lowers this year's tax. The split follows your retirement tax outlook.`
+        : `${lead}Your plan does not offer Roth, so these dollars go in pre-tax.`,
+      pretaxFunded,
+    );
+    if (catchUp <= 0) return;
+    if (p.rothAvailable && (forceRothCatch || tierRule !== "pretax"))
+      fund(
+        "roth",
+        catchUp,
+        true,
+        forceRothCatch
+          ? `Prior-year employer wages exceed ${money(rules.rothCatchUpWages)}. This modeled catch-up must use Roth treatment; confirm plan applicability.`
+          : "Age-based catch-up uses remaining workplace capacity and goes in Roth.",
+      );
+    else if (!forceRothCatch)
+      fund("pretax", catchUp, true, "Age-based catch-up uses remaining workplace capacity.");
+    else
+      warnings.push(
+        `${p.name}: catch-up funding requires Roth availability; reserved capacity is not allocated.`,
+      );
   }
   s.people.forEach((p, i) => {
     if (p.workplace && p.matchPercent > 0 && p.matchRate > 0)
@@ -285,7 +364,7 @@ export function calculate(s: Scenario): Result {
         cents(
           Math.max(
             0,
-            (p.wages * p.matchPercent) / 100 -
+            (Math.min(p.wages, rules.compensationLimit) * p.matchPercent) / 100 -
               p.pretaxExisting -
               p.rothExisting,
           ),
@@ -326,7 +405,7 @@ export function calculate(s: Scenario): Result {
       "Only the selected HSA owner’s catch-up is modeled. A spouse’s separate HSA catch-up requires individual review.",
     );
   const high =
-    bracket(Math.max(0, baselineIncome - deduction / 100), s.filing) >= 0.32;
+    bracket(Math.max(0, baselineIncome - deduction / 100), s.filing, s.year) >= 0.32;
   if (high) s.people.forEach((_, i) => workplace(i, capacity[i]));
   // Reserve direct IRA space conservatively using current MAGI. Reconcile after workplace deductions.
   const iraRows: { i: number; room: number; used: number; direct: number }[] =
@@ -354,7 +433,7 @@ export function calculate(s: Scenario): Result {
           rothLimit(
             p.age,
             Math.max(0, baselineAgi - deduction / 100),
-            s.filing,
+            s.filing, s.year,
           ) - p.iraExisting,
         ),
       ),
@@ -371,20 +450,7 @@ export function calculate(s: Scenario): Result {
     iraRows.push({ i, room, used, direct });
   });
   if (!high) {
-    const rate = bracket(
-      Math.max(0, baselineIncome - deduction / 100),
-      s.filing,
-    );
-    if (rate >= 0.22 && rate <= 0.24) {
-      s.people.forEach((_, i) => {
-        const shave = Math.max(
-          0,
-          cents(baselineIncome - rules[s.filing].thresholds[1]) - deduction,
-        );
-        if (shave > 0) workplace(i, Math.min(capacity[i], shave), false, true);
-      });
-    }
-    s.people.forEach((_, i) => {
+        s.people.forEach((_, i) => {
       if (capacity[i] > 0) workplace(i, capacity[i]);
     });
   }
@@ -396,7 +462,7 @@ export function calculate(s: Scenario): Result {
       0,
       Math.min(
         room,
-        cents(rothLimit(p.age, finalMagi, s.filing) - p.iraExisting),
+        cents(rothLimit(p.age, finalMagi, s.filing, s.year) - p.iraExisting),
       ),
     );
     const extra = Math.max(0, finalDirect - used);
@@ -446,12 +512,8 @@ export function calculate(s: Scenario): Result {
     warnings.push(
       "Review net investment income tax separately. No NIIT estimate is included.",
     );
-  if (s.preference === "uncertain")
-    warnings.push(
-      "Uncertain retirement rate: preview favors bracket shaving, then pre-tax above 12%. Compare a Roth-leaning scenario; no universal split is assumed.",
-    );
   const proposedIncome = Math.max(0, baselineIncome - deduction / 100),
-    proposedTax = tax(proposedIncome, s.filing);
+    proposedTax = tax(proposedIncome, s.filing, s.year);
   return {
     ...empty,
     allocations,
@@ -459,7 +521,7 @@ export function calculate(s: Scenario): Result {
     proposedIncome,
     proposedTax,
     savings: Math.round((baselineTax - proposedTax) * 100) / 100,
-    bracketAfter: bracket(proposedIncome, s.filing),
+    bracketAfter: bracket(proposedIncome, s.filing, s.year),
     rothHsa: allocations
       .filter((a) => a.kind === "roth" || a.kind === "hsa")
       .reduce((sum, a) => sum + a.amount, 0),
