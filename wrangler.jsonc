@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "investingorder",
+  "name": "investing-order",
   "compatibility_date": "2026-12-26",
   "assets": {
     "directory": "./dist",

@@ -1,7 +1,7 @@
 # Cloudflare deployment
 
 This repository is an Expo Router application. The Cloudflare Worker named
-`investingorder` serves the web export as static assets; it is not the API
+`investing-order` serves the web export as static assets; it is not the API
 Worker and does not need a D1 database.
 
 ## Build and deploy
@@ -18,7 +18,7 @@ Worker and does not need a D1 database.
 
 The Expo web output is configured as `static` because a static-assets Worker
 cannot serve Expo's server-rendered output. The Wrangler configuration uses the
-existing Worker name, `investingorder`, and SPA fallback for client-side routes.
+existing production Worker name, `investing-order`, and SPA fallback for client-side routes.
 
 Do not put a Supabase service-role key in an `EXPO_PUBLIC_*` variable. Public
 client keys are included in the browser bundle by design.
