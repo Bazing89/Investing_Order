@@ -16,11 +16,13 @@ export function LadderRow({
   index,
   next,
   joint = false,
+  year = 2027,
 }: {
   row: Allocation;
   index: number;
   next: boolean;
   joint?: boolean;
+  year?: number;
 }) {
   const [open, setOpen] = useState(false),
     color = kindColor[row.kind],
@@ -119,7 +121,7 @@ export function LadderRow({
           )}
           {row.kind === "roth" && row.id.startsWith("ira-") && (
             <Txt size={12} color={C.muted}>
-              Contributions for 2026 can generally be made up to the April 2027
+              Contributions for {year} can generally be made up to the April {year + 1}
               tax filing deadline. Confirm the applicable deadline with the IRS
               and your custodian.
             </Txt>
@@ -185,10 +187,13 @@ export function LadderRow({
 export function Ladder({
   result,
   joint = false,
+  year = 2027,
 }: {
   result: Result;
   joint?: boolean;
+  year?: number;
 }) {
+  const rows = result.allocations.filter((row) => row.capacity > 0 || row.existing > 0);
   return (
     <View>
       {result.errors.map((e) => (
@@ -196,11 +201,12 @@ export function Ladder({
           {e}
         </Notice>
       ))}
-      {result.allocations.map((row, i) => (
+      {rows.map((row, i) => (
         <LadderRow
           key={row.id}
           row={row}
           joint={joint}
+          year={year}
           index={i}
           next={row.id === result.next?.id}
         />

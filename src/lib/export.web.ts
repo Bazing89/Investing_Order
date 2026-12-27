@@ -6,7 +6,7 @@ export async function exportCsv(s: Scenario) {
   );
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "investing-order-2026.csv";
+  anchor.download = `investing-order-${s.year}.csv`;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

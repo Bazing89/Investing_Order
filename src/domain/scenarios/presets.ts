@@ -1,4 +1,5 @@
 import type { Person, Scenario } from "../allocation/types";
+import { DEFAULT_TAX_YEAR } from "../tax/rules";
 export const person = (id = "you", name = "You"): Person => ({
   id,
   name,
@@ -18,7 +19,7 @@ export const person = (id = "you", name = "You"): Person => ({
 export const freshScenario = (): Scenario => ({
   id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
   name: "My investing plan",
-  year: 2026,
+  year: DEFAULT_TAX_YEAR,
   filing: "single",
   people: [
     {
@@ -38,7 +39,7 @@ export const freshScenario = (): Scenario => ({
   hsaExisting: 0,
   hsaEmployer: 0,
   hsaOwner: "you",
-  preference: "lower",
+  preference: "uncertain",
   education: false,
   brokerageTarget: null,
   educationTarget: 0,

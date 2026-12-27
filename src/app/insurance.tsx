@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { Link } from "expo-router";
 import { ProtectionNote } from "@/components/investing/protection-note";
+import { SubscribeBanner } from "@/components/home/subscribe-banner";
 import { ExternalLink } from "@/components/external-link";
 import { AttainedAgeCalculator } from "@/components/investing/attained-age-calculator";
 import { Shell } from "@/components/investing/shell";
@@ -259,6 +260,7 @@ export default function InsuranceReview() {
       <Txt size={11} color={C.muted}>
         Values stay in this screen’s session and are not uploaded.
       </Txt>
+      {result && <SubscribeBanner title="More plain-English life insurance essays" />}
     </Shell>
   );
 }

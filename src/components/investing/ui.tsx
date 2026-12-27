@@ -1,7 +1,8 @@
 import { Host, Switch } from "@expo/ui";
-import { type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Pressable,
+  Platform,
   Text,
   View,
   TextInput,
@@ -122,6 +123,10 @@ export function Icon({
     close: "m6 6 12 12M18 6 6 18",
     info: "M12 11v6M12 7v.1",
     mail: "M3 5h18v14H3zM3 5l9 8 9-8",
+    globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20",
+    play: "m8 5 11 7-11 7z",
+    spark: "m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z",
+    menu: "M4 6h16M4 12h16M4 18h16",
   };
   return (
     <Svg
@@ -192,6 +197,7 @@ export function Button({
         size={14}
         weight="600"
         color={disabled ? C.muted : destructive ? C.danger : C.text}
+        style={{ textAlign: "center", flexShrink: 1 }}
       >
         {children}
       </Txt>
@@ -327,6 +333,7 @@ export function Field({
   prefix,
   autoComplete,
   compact = false,
+  onBlur,
 }: {
   label: string;
   editable?: boolean;
@@ -338,7 +345,9 @@ export function Field({
   prefix?: string;
   autoComplete?: "email" | "current-password" | "new-password";
   compact?: boolean;
+  onBlur?: () => void;
 }) {
+  const [focused, setFocused] = useState(false);
   return (
     <View style={{ gap: compact ? 4 : 8 }}>
       <Txt size={14} weight="500">
@@ -351,8 +360,9 @@ export function Field({
           paddingHorizontal: 15,
           borderRadius: 9,
           borderWidth: 1,
-          borderColor: C.muted,
+          borderColor: focused ? C.blue : C.muted,
           backgroundColor: C.bg,
+          ...(focused ? { boxShadow: `0 0 0 1px ${C.blue}` } : {}),
         }}
       >
         {!!prefix && <Txt color={C.muted}>{prefix}</Txt>}
@@ -361,6 +371,8 @@ export function Field({
           accessibilityLabel={label}
           value={value}
           onChangeText={onChange}
+          onFocus={() => setFocused(true)}
+          onBlur={() => { setFocused(false); onBlur?.(); }}
           keyboardType={
             numeric
               ? "decimal-pad"
@@ -380,7 +392,8 @@ export function Field({
             fontFamily: numeric ? dayTheme.fonts.numeric : dayTheme.fonts.body,
             fontVariant: ["tabular-nums"],
             minHeight: compact ? 44 : 49,
-          }}
+            ...(Platform.OS === "web" ? { outlineStyle: "none" } : {}),
+          } as TextStyle}
         />
       </View>
       {!!hint && (
@@ -462,7 +475,7 @@ export function Toggle({
   );
 }
 export function useWide() {
-  return useWindowDimensions().width >= 1050;
+  return useWindowDimensions().width >= 1024;
 }
 export function AllocationChart({
   amounts,

@@ -16,7 +16,7 @@ import { usePlans } from "@/features/plan-store";
 import { useRole } from "@/features/role-provider";
 import { supabase } from "@/lib/supabase";
 import appConfig from "../../app.json";
-import { rules } from "@/domain/allocation/engine";
+import { DEFAULT_TAX_YEAR } from "@/domain/tax/rules";
 export default function Settings() {
   const access = useRole();
   const store = usePlans(),
@@ -264,7 +264,7 @@ export default function Settings() {
         <Txt size={20}>About Investing Order</Txt>
         <Txt size={12} color={C.muted}>
           By Rao’s Rendezvous · App version {appConfig.expo.version} preview ·
-          Tax-rule year {rules.year}
+          Tax-rule year {DEFAULT_TAX_YEAR}
         </Txt>
         <Txt size={12} color={C.muted}>
           Built for education and annual planning. No banking connections,

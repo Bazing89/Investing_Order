@@ -1,4 +1,5 @@
 import type { Scenario, Person } from "@/domain/allocation/types";
+import { isTaxYear } from "../domain/tax/rules";
 export type PlanData = {
   ownerId: string | null;
   plans: Scenario[];
@@ -32,7 +33,7 @@ function validPerson(v: unknown): v is Person {
 function validScenario(v: unknown): v is Scenario {
   if (!isRecord(v)) return false;
   return (
-    v.year === 2026 &&
+    isTaxYear(v.year) &&
     ["single", "joint"].includes(v.filing as string) &&
     Array.isArray(v.people) &&
     v.people.length >= 1 &&

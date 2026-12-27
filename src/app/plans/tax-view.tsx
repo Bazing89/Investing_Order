@@ -9,7 +9,8 @@ import {
   kindColor,
 } from "@/components/investing/ui";
 import { usePlans } from "@/features/plan-store";
-import { calculate, money, rules } from "@/domain/allocation/engine";
+import { calculate, money } from "@/domain/allocation/engine";
+import { rulesFor } from "@/domain/tax/rules";
 import { federalScope } from "@/constants/planning";
 export default function TaxView() {
   const s = usePlans().active,
@@ -17,10 +18,12 @@ export default function TaxView() {
     max = Math.max(1, r.baselineIncome),
     grossIncome = s.people.reduce((sum, p) => sum + p.wages, 0) + s.otherIncome,
     effectiveRate = grossIncome > 0 ? (r.proposedTax / grossIncome) * 100 : 0;
+  const rules = rulesFor(s.year);
   return (
     <Shell
       title="The tax picture, made clearer."
       subtitle="See the difference between your next-dollar rate and your total tax."
+      taxYear={s.year}
     >
       <Notice>{federalScope}</Notice>
       <Card>

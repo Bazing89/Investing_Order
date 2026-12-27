@@ -13,7 +13,7 @@ import {
   Notice,
   useWide,
 } from "@/components/investing/ui";
-import { rules } from "@/domain/allocation/engine";
+import { DEFAULT_TAX_YEAR, rulesFor } from "@/domain/tax/rules";
 import { InsuranceChecklist } from "@/components/investing/insurance-checklist";
 import { ExternalLink } from "@/components/external-link";
 import { federalScope, rothCatchUpNote } from "@/constants/planning";
@@ -41,7 +41,7 @@ const lessons = [
     topic: "roth",
     title: "Roth or pre-tax? It depends.",
     tag: "03 · THE PIVOT",
-    body: "The lower brackets generally favor Roth in Rao’s methodology. The middle brackets reserve eligible Roth IRA room before additional workplace contributions. Higher brackets generally prioritize pre-tax workplace room. The model recalculates marginal rates as deductions accumulate. Future retirement rates are a personal assumption, not a forecast. Relocating can change your retirement state tax rate, which this federal-only model does not estimate.",
+    body: "In Rao's method, the 10% and 12% brackets use Roth. The 22% and 24% brackets split between Roth and pre-tax, based on the tax rate you expect in retirement. From 32% up, contributions go in pre-tax. The model recalculates marginal rates as deductions accumulate. Future retirement rates are a personal assumption, not a forecast. Relocating can change your retirement state tax rate, which this federal-only model does not estimate.",
   },
   {
     topic: "backdoor",
@@ -61,6 +61,7 @@ export function LearnContent({
 }: {
   initialTopic?: string;
 }) {
+  const rules = rulesFor(DEFAULT_TAX_YEAR);
   const initialIndex = lessons.findIndex(
     (lesson) => lesson.topic === initialTopic,
   );
@@ -181,7 +182,7 @@ export function LearnContent({
                   <Txt size={14} color={C.muted}>
                     {lesson.body}
                   </Txt>
-                  {i === 3 && <Notice>{rothCatchUpNote}</Notice>}
+                  {i === 3 && <Notice>{rothCatchUpNote(DEFAULT_TAX_YEAR)}</Notice>}
                 </View>
               )}
             </Card>

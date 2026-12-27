@@ -15,7 +15,15 @@ import {
 } from "@/components/investing/ui";
 import { Ladder } from "@/components/investing/ladder";
 import { usePlans } from "@/features/plan-store";
-import { calculate, money, rules } from "@/domain/allocation/engine";
+import { SubscribeBanner } from "@/components/home/subscribe-banner";
+import {
+  calculate,
+  money,
+  hsaRoom,
+  PRETAX_LINE_RANGE,
+  pretaxLineSide,
+} from "@/domain/allocation/engine";
+import { rulesFor } from "@/domain/tax/rules";
 import {
   federalScope,
   remainingBudgetLabel,
@@ -27,10 +35,13 @@ export default function LadderScreen() {
     r = useMemo(() => calculate(s), [s]),
     wide = useWide();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const rules = rulesFor(s.year);
+  const lineSide = pretaxLineSide(s, r);
   return (
     <Shell
-      title={s.name}
-      subtitle="Your investment ladder · 2026 contribution plan"
+      title={s.sample ? "Investing Order" : s.name}
+      subtitle={`${s.sample ? `${s.name} · ` : ""}Your ${s.year} contribution ladder`}
+      taxYear={s.year}
       action={
         <Button
           small
@@ -52,8 +63,8 @@ export default function LadderScreen() {
       )}
       <View style={{ flexDirection: wide ? "row" : "column", gap: 15 }}>
         {[
-          { label: remainingBudgetLabel, value: money(s.budget) },
-          { label: "Estimated federal reduction", value: money(r.savings, 2) },
+          { label: remainingBudgetLabel(s.year), value: money(s.budget) },
+          { label: "Estimated federal reduction", value: money(r.savings) },
           {
             label: "Marginal bracket",
             value: `${r.bracketBefore * 100}% → ${r.bracketAfter * 100}%`,
@@ -67,9 +78,11 @@ export default function LadderScreen() {
             <Txt size={27} color={C.green}>
               {item.value}
             </Txt>
+            {item.label === "Estimated federal reduction" && r.savings === 0 && r.allocations.some((a) => a.kind === "roth" && a.amount > 0) && <Txt size={11} color={C.muted}>Roth doesn&apos;t lower this year&apos;s tax. Qualified withdrawals are tax-free.</Txt>}
           </Card>
         ))}
       </View>
+      {!s.hsaEligible && hsaRoom(s) > 0 && <Card><Notice>Your HSA is not in this plan yet. Confirm full-year eligibility to add up to {money(hsaRoom(s))}.</Notice><Button secondary onPress={() => { store.start({ ...s, builderStep: 3 }); router.push("/plans/builder"); }}>Review HSA eligibility</Button></Card>}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
         <Button icon="check" onPress={() => router.push("/plans/checklist")}>
           Execution checklist
@@ -87,7 +100,14 @@ export default function LadderScreen() {
             title="A purpose for every dollar"
             subtitle="Tap a step to see its capacity, reasoning and tax arithmetic."
           />
-          <Ladder joint={s.filing === "joint"} result={r} />
+          {lineSide && (
+            <Notice>
+              {lineSide === "below"
+                ? `You’re close to the 32% bracket. Your estimated taxable income is within ${money(PRETAX_LINE_RANGE)} of where it starts. If your income ends up higher, your regular 401(k) contributions could move from a Roth and pre-tax split to all pre-tax.`
+                : `You’re just inside the 32% bracket. Your estimated taxable income is within ${money(PRETAX_LINE_RANGE)} of where it starts. If your income ends up lower, your regular 401(k) contributions could move from all pre-tax to a Roth and pre-tax split.`}
+            </Notice>
+          )}
+          <Ladder joint={s.filing === "joint"} result={r} year={s.year} />
         </View>
         <View style={{ flex: wide ? 1 : undefined, gap: 16 }}>
           <Card>
@@ -132,7 +152,7 @@ export default function LadderScreen() {
               interpretations of Rao’s methodology.
             </Txt>
             {s.people.some((p) => p.workplace && p.age >= 50) && (
-              <Notice>{rothCatchUpNote}</Notice>
+              <Notice>{rothCatchUpNote(s.year)}</Notice>
             )}
             {r.warnings.map((w) => (
               <Notice key={w}>{w}</Notice>
@@ -194,6 +214,7 @@ export default function LadderScreen() {
           )}
         </Card>
       )}
+      <SubscribeBanner title="Want the reasoning behind each step?" />
     </Shell>
   );
 }
